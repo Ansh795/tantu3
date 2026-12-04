@@ -1,0 +1,52 @@
+/* Styling for the Gallery Module with smooth image zoom */
+.gallery-section {
+  background-color: var(--warm-white);
+}
+
+.gallery-intro {
+  max-width: 600px;
+  color: var(--charcoal);
+  font-size: 0.96rem;
+}
+
+.gallery-card {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(189, 155, 104, 0.35);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  height: 300px;
+}
+
+/* Gallery Image Zoom Effect */
+.gallery-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.gallery-card:hover .gallery-img {
+  transform: scale(1.1);
+}
+
+.gallery-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(23, 61, 50, 0.94));
+  color: var(--warm-white);
+  padding: 28px 18px 16px;
+}
+
+.gallery-overlay h5 {
+  color: var(--muted-gold);
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.gallery-overlay p {
+  font-size: 0.84rem;
+  color: var(--champagne-beige);
+}

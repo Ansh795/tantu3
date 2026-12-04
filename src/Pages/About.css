@@ -1,0 +1,77 @@
+/* Styling for the About Module */
+.about-section {
+  background-color: var(--champagne-beige);
+}
+
+.about-img-wrapper {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 14px 30px rgba(23, 61, 50, 0.14);
+}
+
+.about-img {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.about-img-wrapper:hover .about-img {
+  transform: scale(1.03);
+}
+
+.about-badge-box {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  background-color: var(--heritage-green);
+  color: var(--warm-white);
+  padding: 14px 20px;
+  border-radius: 6px;
+  border: 1px solid var(--muted-gold);
+  text-align: center;
+}
+
+.about-badge-year {
+  display: block;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--muted-gold);
+}
+
+.about-badge-text {
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.about-lead {
+  font-size: 1.08rem;
+  color: var(--heritage-green);
+}
+
+.about-text {
+  color: var(--charcoal);
+  font-size: 0.96rem;
+}
+
+.about-pillar {
+  background-color: var(--warm-white);
+  padding: 16px;
+  border-left: 3px solid var(--muted-gold);
+  border-radius: 4px;
+  height: 100%;
+}
+
+.about-pillar h5 {
+  color: var(--heritage-green);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.about-pillar p {
+  font-size: 0.88rem;
+  color: var(--charcoal);
+}

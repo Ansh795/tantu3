@@ -1,0 +1,47 @@
+/* Styling for the Testimonials Module */
+.testimonials-section {
+  background-color: var(--champagne-beige);
+}
+
+.testimonial-card {
+  background-color: var(--warm-white);
+  border: 1px solid rgba(189, 155, 104, 0.4);
+  border-radius: 8px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(23, 61, 50, 0.1);
+}
+
+.testimonial-stars {
+  color: var(--muted-gold);
+  font-size: 1.1rem;
+  letter-spacing: 3px;
+  margin-bottom: 14px;
+}
+
+.testimonial-quote {
+  color: var(--charcoal);
+  font-size: 0.94rem;
+  font-style: italic;
+}
+
+.testimonial-author {
+  border-top: 1px solid rgba(189, 155, 104, 0.3);
+}
+
+.testimonial-author h5 {
+  color: var(--heritage-green);
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.testimonial-author small {
+  color: var(--muted-gold);
+  font-weight: 500;
+}

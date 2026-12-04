@@ -1,38 +1,80 @@
-.App {
-  text-align: center;
+/* Shared section helpers and simple CSS animations */
+
+.section-padding {
+  padding: 80px 0;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.section-subtitle {
+  color: var(--muted-gold);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.section-title {
+  color: var(--heritage-green);
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 16px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.gold-divider {
+  width: 64px;
+  height: 3px;
+  background-color: var(--muted-gold);
+  margin-bottom: 24px;
 }
 
-.App-link {
-  color: #61dafb;
+/* Primary TANTU button with smooth hover lift */
+.btn-tantu-primary {
+  background-color: var(--heritage-green);
+  color: var(--warm-white);
+  border: 2px solid var(--heritage-green);
+  padding: 10px 26px;
+  font-weight: 500;
+  border-radius: 4px;
+  transition: all 0.3s ease;
 }
 
-@keyframes App-logo-spin {
+.btn-tantu-primary:hover {
+  background-color: var(--muted-gold);
+  border-color: var(--muted-gold);
+  color: var(--charcoal);
+  transform: translateY(-2px);
+}
+
+/* Outline gold button */
+.btn-tantu-gold {
+  background-color: var(--muted-gold);
+  color: var(--charcoal);
+  border: 2px solid var(--muted-gold);
+  padding: 10px 26px;
+  font-weight: 600;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.btn-tantu-gold:hover {
+  background-color: transparent;
+  color: var(--warm-white);
+  border-color: var(--muted-gold);
+  transform: translateY(-2px);
+}
+
+/* Simple fade-in animation */
+@keyframes fadeInUp {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
+    transform: translateY(22px);
   }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translateY(0);
   }
+}
+
+.fade-in-section {
+  animation: fadeInUp 0.8s ease-out both;
 }

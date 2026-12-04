@@ -1,0 +1,123 @@
+/* Styling for the Home Hero Banner Module */
+.home-hero {
+  background: linear-gradient(135deg, #173D32 0%, #0f2921 100%);
+  color: var(--warm-white);
+  min-height: 88vh;
+  padding: 70px 0;
+  position: relative;
+}
+
+.hero-badge {
+  display: inline-block;
+  border: 1px solid var(--muted-gold);
+  color: var(--muted-gold);
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 30px;
+}
+
+.hero-title {
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--warm-white);
+}
+
+.hero-title-accent {
+  display: block;
+  color: var(--muted-gold);
+  font-weight: 500;
+  font-style: italic;
+  font-size: 2.3rem;
+  margin-top: 6px;
+}
+
+.hero-description {
+  color: var(--champagne-beige);
+  font-size: 1.02rem;
+  max-width: 570px;
+  opacity: 0.92;
+}
+
+.btn-hero-outline {
+  border: 2px solid var(--champagne-beige);
+  color: var(--warm-white);
+  padding: 10px 26px;
+  font-weight: 500;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.btn-hero-outline:hover {
+  background-color: var(--warm-white);
+  color: var(--heritage-green);
+  transform: translateY(-2px);
+}
+
+.hero-stats {
+  border-top: 1px solid rgba(189, 155, 104, 0.3);
+}
+
+.stat-number {
+  color: var(--muted-gold);
+  font-size: 1.9rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.stat-label {
+  color: var(--champagne-beige);
+  font-size: 0.82rem;
+  opacity: 0.88;
+}
+
+.hero-image-frame {
+  position: relative;
+  border: 2px solid var(--muted-gold);
+  border-radius: 10px;
+  padding: 10px;
+  background-color: rgba(255, 253, 248, 0.04);
+}
+
+.hero-banner-img {
+  border-radius: 6px;
+  width: 100%;
+  height: 430px;
+  object-fit: cover;
+}
+
+.hero-caption-card {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  right: 24px;
+  background-color: rgba(23, 61, 50, 0.92);
+  border-left: 4px solid var(--muted-gold);
+  padding: 12px 16px;
+  border-radius: 4px;
+  color: var(--warm-white);
+  font-size: 0.88rem;
+}
+
+.caption-gold {
+  display: block;
+  color: var(--muted-gold);
+  font-weight: 600;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.4rem;
+  }
+  .hero-title-accent {
+    font-size: 1.7rem;
+  }
+  .hero-banner-img {
+    height: 320px;
+  }
+}

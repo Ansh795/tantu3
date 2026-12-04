@@ -1,0 +1,93 @@
+/* Styling for the Product Module */
+.product-section {
+  background-color: var(--champagne-beige);
+}
+
+.product-intro {
+  max-width: 620px;
+  color: var(--charcoal);
+  font-size: 0.96rem;
+}
+
+.category-btn {
+  border: 1px solid var(--heritage-green);
+  color: var(--heritage-green);
+  background-color: var(--warm-white);
+  font-size: 0.86rem;
+  padding: 6px 16px;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+
+.category-btn:hover,
+.category-btn.active {
+  background-color: var(--heritage-green);
+  color: var(--warm-white);
+}
+
+/* Product Card Hover Effect */
+.product-card {
+  background-color: var(--warm-white);
+  border: 1px solid rgba(189, 155, 104, 0.35);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--muted-gold);
+  box-shadow: 0 16px 32px rgba(23, 61, 50, 0.16);
+}
+
+.product-img-box {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--champagne-beige);
+}
+
+.product-img {
+  height: 290px;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.product-card:hover .product-img {
+  transform: scale(1.05);
+}
+
+.product-category-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background-color: var(--heritage-green);
+  color: var(--muted-gold);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+}
+
+.product-name {
+  color: var(--heritage-green);
+  font-size: 1.38rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.product-desc {
+  color: var(--charcoal);
+  font-size: 0.89rem;
+}
+
+.product-price {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--heritage-green);
+}
+
+.product-alert {
+  max-width: 560px;
+}

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bgS" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5EFE3"/>
+      <stop offset="100%" stop-color="#EAE0CE"/>
+    </linearGradient>
+    <linearGradient id="ivory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#F2E9D8"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bgS)"/>
+  <circle cx="300" cy="300" r="225" fill="#173D32" opacity="0.06"/>
+  <!-- Stand -->
+  <rect x="292" y="480" width="16" height="70" fill="#BD9B68" rx="4"/>
+  <ellipse cx="300" cy="552" rx="70" ry="12" fill="#173D32" opacity="0.22"/>
+  <!-- Neck -->
+  <path d="M270 86 L330 86 L324 128 L276 128 Z" fill="#D5C4A8"/>
+  <ellipse cx="300" cy="86" rx="30" ry="8" fill="#BD9B68"/>
+  <!-- Long Sherwani Silhouette -->
+  <path d="M266 118 L180 162 L145 340 L188 350 L215 220 L196 490 L292 490 L300 415 L308 490 L404 490 L385 220 L412 350 L455 340 L420 162 L334 118 Z" fill="url(#ivory)" stroke="#BD9B68" stroke-width="2.5"/>
+  <!-- Embroidered Collar -->
+  <path d="M266 114 Q300 128 334 114 L338 142 Q300 156 262 142 Z" fill="#FFFDF8" stroke="#BD9B68" stroke-width="3"/>
+  <path d="M274 128 L326 128" stroke="#BD9B68" stroke-width="2" stroke-dasharray="4 4"/>
+  <!-- Gold Zari Front Embroidery Trim -->
+  <path d="M294 150 L294 415" stroke="#BD9B68" stroke-width="2"/>
+  <path d="M306 150 L306 415" stroke="#BD9B68" stroke-width="2"/>
+  <circle cx="300" cy="182" r="6" fill="#BD9B68"/>
+  <circle cx="300" cy="222" r="6" fill="#BD9B68"/>
+  <circle cx="300" cy="262" r="6" fill="#BD9B68"/>
+  <circle cx="300" cy="302" r="6" fill="#BD9B68"/>
+  <circle cx="300" cy="342" r="6" fill="#BD9B68"/>
+  <circle cx="300" cy="382" r="6" fill="#BD9B68"/>
+  <!-- Heritage Green Stole / Pocket Accent -->
+  <path d="M332 216 L360 198 L374 216 Z" fill="#173D32" stroke="#BD9B68" stroke-width="1.5"/>
+  <!-- Cuffs Zari Border -->
+  <rect x="147" y="324" width="42" height="14" rx="2" fill="#FFFDF8" stroke="#BD9B68" stroke-width="2"/>
+  <rect x="411" y="324" width="42" height="14" rx="2" fill="#FFFDF8" stroke="#BD9B68" stroke-width="2"/>
+</svg>

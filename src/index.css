@@ -1,13 +1,31 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* Global theme variables and base styles for TANTU */
+:root {
+  --heritage-green: #173D32;
+  --champagne-beige: #F5EFE3;
+  --muted-gold: #BD9B68;
+  --warm-white: #FFFDF8;
+  --charcoal: #292929;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* Smooth scrolling for single-page navigation links */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--warm-white);
+  color: var(--charcoal);
+  line-height: 1.6;
+}
+
+/* Elegant serif font for brand titles and section headings */
+h1, h2, h3, h4, .brand-serif {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* Offset anchor sections so sticky navbar does not cover headings */
+section {
+  scroll-margin-top: 76px;
 }

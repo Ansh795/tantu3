@@ -1,0 +1,38 @@
+/* Styling for the Bootstrap 5 FAQs Accordion */
+.faqs-section {
+  background-color: var(--warm-white);
+}
+
+.tantu-accordion .accordion-item {
+  background-color: var(--champagne-beige);
+  border: 1px solid rgba(189, 155, 104, 0.45);
+  border-radius: 6px !important;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.tantu-accordion .accordion-button {
+  background-color: var(--champagne-beige);
+  color: var(--heritage-green);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  padding: 18px 22px;
+  box-shadow: none;
+}
+
+.tantu-accordion .accordion-button:not(.collapsed) {
+  background-color: var(--heritage-green);
+  color: var(--warm-white);
+}
+
+.tantu-accordion .accordion-button::after {
+  filter: sepia(100%) saturate(200%) hue-rotate(10deg);
+}
+
+.tantu-accordion .accordion-body {
+  background-color: var(--warm-white);
+  color: var(--charcoal);
+  font-size: 0.94rem;
+  padding: 18px 22px;
+}

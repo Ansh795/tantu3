@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5EFE3"/>
+      <stop offset="100%" stop-color="#E8DEC9"/>
+    </linearGradient>
+    <linearGradient id="coat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E4D3F"/>
+      <stop offset="100%" stop-color="#13332A"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="300" r="220" fill="#FFFDF8" opacity="0.55"/>
+  <!-- Mannequin Stand -->
+  <rect x="292" y="455" width="16" height="90" fill="#BD9B68" rx="4"/>
+  <ellipse cx="300" cy="548" rx="68" ry="12" fill="#173D32" opacity="0.25"/>
+  <!-- Mannequin Neck -->
+  <path d="M268 100 L332 100 L325 142 L275 142 Z" fill="#D8C8AE"/>
+  <ellipse cx="300" cy="100" rx="32" ry="9" fill="#BD9B68"/>
+  <!-- Bandhgala Coat -->
+  <path d="M265 132 L180 175 L145 340 L190 350 L215 230 L205 465 L395 465 L385 230 L410 350 L455 340 L420 175 L335 132 Z" fill="url(#coat)" stroke="#BD9B68" stroke-width="2.5"/>
+  <!-- Mandarin Collar -->
+  <path d="M266 125 Q300 138 334 125 L338 152 Q300 165 262 152 Z" fill="#173D32" stroke="#BD9B68" stroke-width="2.5"/>
+  <!-- Center Placket & Brass Buttons -->
+  <line x1="300" y1="158" x2="300" y2="450" stroke="#BD9B68" stroke-width="2"/>
+  <circle cx="300" cy="195" r="7" fill="#BD9B68"/>
+  <circle cx="300" cy="240" r="7" fill="#BD9B68"/>
+  <circle cx="300" cy="285" r="7" fill="#BD9B68"/>
+  <circle cx="300" cy="330" r="7" fill="#BD9B68"/>
+  <circle cx="300" cy="375" r="7" fill="#BD9B68"/>
+  <!-- Pocket Square -->
+  <path d="M335 232 L362 212 L378 232 Z" fill="#FFFDF8" stroke="#BD9B68" stroke-width="1.5"/>
+  <line x1="330" y1="234" x2="380" y2="234" stroke="#BD9B68" stroke-width="2.5"/>
+  <!-- Subtle Side Pockets -->
+  <line x1="224" y1="340" x2="275" y2="340" stroke="#BD9B68" stroke-width="2"/>
+  <line x1="325" y1="340" x2="376" y2="340" stroke="#BD9B68" stroke-width="2"/>
+</svg>

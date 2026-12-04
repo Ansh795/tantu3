@@ -1,0 +1,14 @@
+{
+  "name": "tantu-backend",
+  "version": "1.0.0",
+  "description": "Simple Node.js, Express.js, and MongoDB backend for TANTU - The Art of Tailoring",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5"
+  }
+}

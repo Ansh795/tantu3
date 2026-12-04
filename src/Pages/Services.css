@@ -1,0 +1,58 @@
+/* Styling for the Services Module */
+.services-section {
+  background-color: var(--warm-white);
+}
+
+.services-intro {
+  max-width: 620px;
+  color: var(--charcoal);
+  font-size: 0.96rem;
+}
+
+.service-card {
+  background-color: var(--champagne-beige);
+  border: 1px solid rgba(189, 155, 104, 0.35);
+  border-radius: 8px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--muted-gold);
+  box-shadow: 0 12px 24px rgba(23, 61, 50, 0.12);
+}
+
+.service-number {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: var(--muted-gold);
+  display: block;
+  margin-bottom: 10px;
+}
+
+.service-title {
+  color: var(--heritage-green);
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.service-desc {
+  color: var(--charcoal);
+  font-size: 0.9rem;
+  flex-grow: 1;
+}
+
+.service-footer {
+  border-top: 1px solid rgba(23, 61, 50, 0.15);
+  padding-top: 12px;
+  margin-top: 16px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--heritage-green);
+}

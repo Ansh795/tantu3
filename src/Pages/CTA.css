@@ -1,0 +1,31 @@
+/* Styling for the CTA Module */
+.cta-section {
+  background: linear-gradient(135deg, #173D32 0%, #1d4d3f 100%);
+  color: var(--warm-white);
+  padding: 75px 0;
+  border-top: 2px solid var(--muted-gold);
+  border-bottom: 2px solid var(--muted-gold);
+}
+
+.cta-subtitle {
+  color: var(--muted-gold);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.cta-title {
+  color: var(--warm-white);
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.cta-text {
+  max-width: 620px;
+  color: var(--champagne-beige);
+  font-size: 0.98rem;
+  margin-bottom: 24px;
+}
