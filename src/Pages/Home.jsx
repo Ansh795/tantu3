@@ -60,6 +60,14 @@ function Home() {
                 <span className="caption-gold">Signature Craft</span>
                 <p className="mb-0">28-point personal measurement &amp; trial fittings</p>
               </div>
+
+              {/* Added accent image: a glimpse inside the atelier */}
+              <div className="hero-accent">
+                <img
+                  src="/images/about-atelier.jpg"
+                  alt="A glimpse inside the TANTU bespoke atelier"
+                />
+              </div>
             </div>
           </div>
         </div>

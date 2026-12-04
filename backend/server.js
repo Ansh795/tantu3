@@ -68,6 +68,12 @@ const sampleProducts = [
   },
 ];
 
+// Fallback store: used ONLY when MongoDB is not available (for example, MongoDB
+// is not installed on the machine). This keeps the website fully usable for
+// demos and testing. When MongoDB IS connected, everything is stored in MongoDB.
+let memoryMode = false;
+const memoryEnquiries = [];
+
 // Connect to MongoDB and seed default products if collection is empty
 mongoose
   .connect(MONGO_URL)
@@ -81,7 +87,11 @@ mongoose
     }
   })
   .catch((error) => {
+    memoryMode = true;
     console.error("MongoDB connection error:", error.message);
+    console.log(
+      "Running in MEMORY MODE: products and enquiries will work without MongoDB (data is kept for this session only)."
+    );
   });
 
 // Basic health check route
@@ -89,12 +99,21 @@ app.get("/api/health", (req, res) => {
   const dbConnected = mongoose.connection.readyState === 1;
   res.json({
     status: "ok",
-    database: dbConnected ? "connected" : "disconnected",
+    database: dbConnected ? "connected" : "memory-mode",
   });
 });
 
-// Route 1: Fetch all products from MongoDB
+// Route 1: Fetch all products (from MongoDB, or memory fallback if DB is offline)
 app.get("/api/products", async (req, res) => {
+  // If MongoDB is not connected, serve the built-in catalogue so the page still works
+  if (mongoose.connection.readyState !== 1) {
+    const products = sampleProducts.map((item, index) => ({
+      ...item,
+      _id: "memory_" + (index + 1),
+    }));
+    return res.status(200).json(products);
+  }
+
   try {
     const products = await Product.find();
     res.status(200).json(products);
@@ -103,16 +122,34 @@ app.get("/api/products", async (req, res) => {
   }
 });
 
-// Route 2: Save contact / appointment enquiry form data into MongoDB
+// Route 2: Save contact / appointment enquiry (to MongoDB, or memory fallback)
 app.post("/api/enquiries", async (req, res) => {
+  const { name, email, phone, service, message } = req.body;
+
+  // Simple server-side validation (runs in both modes)
+  if (!name || !email || !phone || !service || !message) {
+    return res.status(400).json({ message: "Please fill in all required fields." });
+  }
+
+  // If MongoDB is not connected, keep the enquiry in memory for this session
+  if (mongoose.connection.readyState !== 1) {
+    const enquiry = {
+      _id: "memory_" + Date.now(),
+      name,
+      email,
+      phone,
+      service,
+      message,
+      createdAt: new Date(),
+    };
+    memoryEnquiries.push(enquiry);
+    return res.status(201).json({
+      message: "Thank you! Your enquiry has been saved successfully.",
+      enquiry,
+    });
+  }
+
   try {
-    const { name, email, phone, service, message } = req.body;
-
-    // Simple server-side validation
-    if (!name || !email || !phone || !service || !message) {
-      return res.status(400).json({ message: "Please fill in all required fields." });
-    }
-
     const newEnquiry = new Enquiry({
       name,
       email,
