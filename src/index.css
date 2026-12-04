@@ -1,10 +1,10 @@
 /* Global theme variables and base styles for TANTU */
 :root {
-  --heritage-green: #173D32;
-  --champagne-beige: #F5EFE3;
-  --muted-gold: #BD9B68;
-  --warm-white: #FFFDF8;
-  --charcoal: #292929;
+  --heritage-green: #0E2A23;
+  --champagne-beige: #F5F0E3;
+  --muted-gold: #C99A3E;
+  --warm-white: #FFFFFF;
+  --charcoal: #232323;
 }
 
 /* Smooth scrolling for single-page navigation links */
