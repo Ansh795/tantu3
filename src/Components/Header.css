@@ -39,6 +39,24 @@
   color: var(--muted-gold);
 }
 
+/* Highlight the page that is currently open */
+.tantu-header .nav-link.active-nav {
+  color: var(--muted-gold);
+  font-weight: 600;
+  position: relative;
+}
+
+.tantu-header .nav-link.active-nav::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 2px;
+  height: 2px;
+  background-color: var(--muted-gold);
+  border-radius: 2px;
+}
+
 .btn-tantu-nav {
   background-color: var(--muted-gold);
   color: var(--charcoal);

@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import "./CTA.css";
 
 // CTA Module: Encourages visitors to book a personal tailoring appointment
@@ -14,9 +15,9 @@ function CTA() {
           Schedule a one-on-one session with our master cutter for fabric
           selection, styling guidance, and 28-point personal measurements.
         </p>
-        <a href="#contact" className="btn btn-tantu-gold btn-lg mt-2">
+        <Link to="/contact" className="btn btn-tantu-gold btn-lg mt-2">
           Book an Appointment
-        </a>
+        </Link>
       </div>
     </section>
   );

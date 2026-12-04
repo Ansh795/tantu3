@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import "./Home.css";
 
 // Home Module: Welcome section with brand name, tagline, banner, and call-to-action buttons
@@ -22,12 +23,12 @@ function Home() {
 
             {/* Hero Action Buttons */}
             <div className="d-flex flex-wrap gap-3 mt-4">
-              <a href="#products" className="btn btn-tantu-gold">
+              <Link to="/products" className="btn btn-tantu-gold">
                 Explore Collection
-              </a>
-              <a href="#contact" className="btn btn-hero-outline">
+              </Link>
+              <Link to="/contact" className="btn btn-hero-outline">
                 Book an Appointment
-              </a>
+              </Link>
             </div>
 
             {/* Brand Highlights */}

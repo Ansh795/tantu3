@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import "./Footer.css";
 
 // Footer Component: Displays TANTU address, contact details, quick links, and social links
@@ -22,12 +23,12 @@ function Footer() {
           <div className="col-lg-2 col-md-6">
             <h5 className="footer-heading">Explore</h5>
             <ul className="list-unstyled footer-links">
-              <li><a href="#home">Home</a></li>
-              <li><a href="#about">About Us</a></li>
-              <li><a href="#services">Services</a></li>
-              <li><a href="#products">Products</a></li>
-              <li><a href="#gallery">Gallery</a></li>
-              <li><a href="#faqs">FAQs</a></li>
+              <li><Link to="/">Home</Link></li>
+              <li><Link to="/about">About Us</Link></li>
+              <li><Link to="/services">Services</Link></li>
+              <li><Link to="/products">Products</Link></li>
+              <li><Link to="/gallery">Gallery</Link></li>
+              <li><Link to="/faqs">FAQs</Link></li>
             </ul>
           </div>
 

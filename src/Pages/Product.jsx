@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import "./Product.css";
 
 // Product Module: Loads tailoring products from Node.js + MongoDB backend
@@ -125,9 +126,9 @@ function Product() {
                       <span className="product-price">
                         &#8377;{Number(product.price).toLocaleString("en-IN")}
                       </span>
-                      <a href="#contact" className="btn btn-tantu-primary btn-sm">
+                      <Link to="/contact" className="btn btn-tantu-primary btn-sm">
                         Enquire Now
-                      </a>
+                      </Link>
                     </div>
                   </div>
                 </div>
