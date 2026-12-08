@@ -1,12 +1,17 @@
 import React, { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
+import { useCart } from "../context/CartContext";
+import { useAuth } from "../context/AuthContext";
 import "./Header.css";
 
-// Header Component: TANTU brand logo + responsive React Router navigation.
-// NavLink automatically highlights the page you are currently on.
 function Header() {
   // State to open / close the mobile hamburger menu
   const [menuOpen, setMenuOpen] = useState(false);
+
+  // Read the cart count so we can show it as a badge
+  const { count } = useCart();
+  // Read the logged-in user and logout action
+  const { user, logout } = useAuth();
 
   // When a link is clicked on mobile, close the menu again
   const closeMenu = () => setMenuOpen(false);
@@ -33,7 +38,6 @@ function Header() {
             <span className="brand-tagline">The Art of Tailoring</span>
           </Link>
 
-          {/* Mobile Hamburger Toggle Button (Bootstrap 5) */}
           <button
             className="navbar-toggler"
             type="button"
@@ -45,7 +49,6 @@ function Header() {
             <span className="navbar-toggler-icon"></span>
           </button>
 
-          {/* Navigation Links */}
           <div
             className={`collapse navbar-collapse ${menuOpen ? "show" : ""}`}
             id="tantuNavbar"
@@ -73,6 +76,44 @@ function Header() {
                 >
                   Book Fitting
                 </Link>
+              </li>
+
+              <li className="nav-item mt-2 mt-lg-0">
+                <Link
+                  to="/cart"
+                  className="nav-link cart-link"
+                  onClick={closeMenu}
+                >
+                  Cart
+                  <span className="cart-badge">{count}</span>
+                </Link>
+              </li>
+
+              {/* Login / Logout */}
+              <li className="nav-item mt-2 mt-lg-0">
+                {user ? (
+                  <span className="nav-link d-flex align-items-center gap-2">
+                    Hi, {user.name}
+                    <button
+                      type="button"
+                      className="btn btn-tantu-nav btn-sm"
+                      onClick={() => {
+                        logout();
+                        closeMenu();
+                      }}
+                    >
+                      Logout
+                    </button>
+                  </span>
+                ) : (
+                  <Link
+                    to="/login"
+                    className="btn btn-tantu-nav"
+                    onClick={closeMenu}
+                  >
+                    Login
+                  </Link>
+                )}
               </li>
             </ul>
           </div>

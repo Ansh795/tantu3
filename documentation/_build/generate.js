@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 
 const SHOTS = path.join(__dirname, "..", "screenshots");
-const OUT = path.join(__dirname, "..", "TANTU_Project_Presentation.pptx");
+const OUT = path.join(__dirname, "..", "TANTU_Project_Presentation.tmp.pptx");
 
 // ---- Theme ----
 const GREEN = "173D32";

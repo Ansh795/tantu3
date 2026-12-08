@@ -2,13 +2,11 @@ import React from "react";
 import { Link } from "react-router-dom";
 import "./Footer.css";
 
-// Footer Component: Displays TANTU address, contact details, quick links, and social links
 function Footer() {
   return (
     <footer className="tantu-footer">
       <div className="container">
         <div className="row gy-4">
-          {/* Column 1: Brand Summary */}
           <div className="col-lg-4 col-md-6">
             <h3 className="footer-brand">TANTU</h3>
             <p className="footer-subtitle">The Art of Tailoring</p>
@@ -19,7 +17,6 @@ function Footer() {
             </p>
           </div>
 
-          {/* Column 2: Quick Navigation Links */}
           <div className="col-lg-2 col-md-6">
             <h5 className="footer-heading">Explore</h5>
             <ul className="list-unstyled footer-links">
@@ -32,7 +29,6 @@ function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Atelier Address & Contact Details */}
           <div className="col-lg-3 col-md-6">
             <h5 className="footer-heading">Atelier Address</h5>
             <p className="footer-text mb-2">
@@ -51,7 +47,6 @@ function Footer() {
             </p>
           </div>
 
-          {/* Column 4: Social Media Links */}
           <div className="col-lg-3 col-md-6">
             <h5 className="footer-heading">Connect With Us</h5>
             <p className="footer-text">
@@ -87,7 +82,6 @@ function Footer() {
           </div>
         </div>
 
-        {/* Bottom Copyright Bar */}
         <hr className="footer-divider" />
         <div className="text-center footer-bottom">
           <p className="mb-0">

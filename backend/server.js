@@ -1,20 +1,27 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
+const bcrypt = require("bcryptjs");
+const jwt = require("jsonwebtoken");
 
-// Import Mongoose models for our two MongoDB collections
+// Import Mongoose models
 const Product = require("./models/Product");
 const Enquiry = require("./models/Enquiry");
+const User = require("./models/User");
 
 const app = express();
 const PORT = 5000;
+const JWT_SECRET = process.env.JWT_SECRET || "tantu_dev_secret_change_me";
 
 // Middleware
-app.use(cors()); // Allows React (port 3000) to communicate with Express (port 5000)
-app.use(express.json()); // Parses incoming JSON data from request body
+app.use(cors());
+app.use(express.json());
 
-// MongoDB connection URL (Local MongoDB Compass / Community Server)
+// MongoDB connection URL
 const MONGO_URL = "mongodb://127.0.0.1:27017/tantu_tailoring";
+
+// In-memory users (used only when MongoDB is unavailable)
+const memoryUsers = [];
 
 // Initial sample products inserted automatically if the database is empty
 const sampleProducts = [
@@ -65,6 +72,70 @@ const sampleProducts = [
     price: 6999,
     image: "/images/product-nehru.jpg",
     category: "Jackets",
+  },
+  {
+    name: "Heritage Silk Pocket Square",
+    description:
+      "Hand-rolled mulberry silk pocket square in champagne with a hand-stitched heritage green border.",
+    price: 1200,
+    image: "/images/product-pocketsquare.svg",
+    category: "Accessories",
+  },
+  {
+    name: "Hand-rolled Silk Necktie",
+    description:
+      "Classic grenadine silk tie with a textured gold weave, cut and hand-finished for a clean knot.",
+    price: 1800,
+    image: "/images/product-tie.svg",
+    category: "Accessories",
+  },
+  {
+    name: "Sterling Silver Cufflinks",
+    description:
+      "Pair of heritage-green enamel cufflinks with polished gold rims, presented in a TANTU keepsake box.",
+    price: 2500,
+    image: "/images/product-cufflinks.svg",
+    category: "Accessories",
+  },
+  {
+    name: "Gold-Piped Embroidered Stole",
+    description:
+      "Lightweight festive stole in heritage green with gold piping and a fine woven centre line.",
+    price: 2200,
+    image: "/images/product-stole.svg",
+    category: "Accessories",
+  },
+  {
+    name: "Classic Linen Blazer",
+    description:
+      "Unstructured summer blazer in pure linen with a soft shoulder and half-canvas construction.",
+    price: 12500,
+    image: "/images/product-suit.jpg",
+    category: "Bespoke Suits",
+  },
+  {
+    name: "Festive Cotton Kurta",
+    description:
+      "Everyday festive kurta in breathable cotton with a mandarin collar and neat placket.",
+    price: 2800,
+    image: "/images/product-kurta.jpg",
+    category: "Ethnic Wear",
+  },
+  {
+    name: "Royal Wedding Achkan",
+    description:
+      "Regal achkan with a structured silhouette, gold buttons and fine hand-finished edges.",
+    price: 24000,
+    image: "/images/product-sherwani.svg",
+    category: "Wedding Wear",
+  },
+  {
+    name: "Premium Oxford Shirt",
+    description:
+      "Classic Oxford weave shirt with a button-down collar, made to your exact measurements.",
+    price: 2600,
+    image: "/images/product-shirt.jpg",
+    category: "Shirts",
   },
 ];
 
@@ -122,6 +193,32 @@ app.get("/api/products", async (req, res) => {
   }
 });
 
+// Route 1b: Fetch a single product by its id (used by the Product Details page)
+app.get("/api/products/:id", async (req, res) => {
+  const { id } = req.params;
+
+  // Memory mode: ids look like "memory_1", "memory_2", ...
+  if (id.startsWith("memory_")) {
+    const index = parseInt(id.replace("memory_", ""), 10) - 1;
+    const product = sampleProducts[index];
+    if (!product) {
+      return res.status(404).json({ message: "Product not found." });
+    }
+    return res.status(200).json({ ...product, _id: id });
+  }
+
+  // MongoDB mode: look up by the real database id
+  try {
+    const product = await Product.findById(id);
+    if (!product) {
+      return res.status(404).json({ message: "Product not found." });
+    }
+    res.status(200).json(product);
+  } catch (error) {
+    res.status(500).json({ message: "Failed to load product", error: error.message });
+  }
+});
+
 // Route 2: Save contact / appointment enquiry (to MongoDB, or memory fallback)
 app.post("/api/enquiries", async (req, res) => {
   const { name, email, phone, service, message } = req.body;
@@ -165,6 +262,85 @@ app.post("/api/enquiries", async (req, res) => {
     });
   } catch (error) {
     res.status(500).json({ message: "Failed to save enquiry", error: error.message });
+  }
+});
+
+// ====================== AUTH ROUTES (Login / Register) ======================
+
+// Register a new customer account
+app.post("/api/auth/register", async (req, res) => {
+  const { name, email, password } = req.body;
+
+  if (!name || !email || !password) {
+    return res.status(400).json({ message: "Please fill in all fields." });
+  }
+  if (password.length < 6) {
+    return res.status(400).json({ message: "Password must be at least 6 characters." });
+  }
+
+  // Memory mode (MongoDB not available)
+  if (mongoose.connection.readyState !== 1) {
+    const exists = memoryUsers.find((u) => u.email === email.toLowerCase());
+    if (exists) {
+      return res.status(400).json({ message: "An account with this email already exists." });
+    }
+    const hashed = await bcrypt.hash(password, 10);
+    const user = { name, email: email.toLowerCase(), password: hashed };
+    memoryUsers.push(user);
+    const token = jwt.sign({ name, email: email.toLowerCase() }, JWT_SECRET, { expiresIn: "7d" });
+    return res.status(201).json({ message: "Account created.", token, user: { name, email: email.toLowerCase() } });
+  }
+
+  // MongoDB mode
+  try {
+    const exists = await User.findOne({ email: email.toLowerCase() });
+    if (exists) {
+      return res.status(400).json({ message: "An account with this email already exists." });
+    }
+    const user = await User.create({ name, email: email.toLowerCase(), password });
+    const token = jwt.sign({ id: user._id, name: user.name, email: user.email }, JWT_SECRET, { expiresIn: "7d" });
+    res.status(201).json({ message: "Account created.", token, user: { name: user.name, email: user.email } });
+  } catch (error) {
+    res.status(500).json({ message: "Failed to register.", error: error.message });
+  }
+});
+
+// Log in an existing customer
+app.post("/api/auth/login", async (req, res) => {
+  const { email, password } = req.body;
+
+  if (!email || !password) {
+    return res.status(400).json({ message: "Please enter email and password." });
+  }
+
+  // Memory mode
+  if (mongoose.connection.readyState !== 1) {
+    const user = memoryUsers.find((u) => u.email === email.toLowerCase());
+    if (!user) {
+      return res.status(401).json({ message: "Invalid email or password." });
+    }
+    const ok = await bcrypt.compare(password, user.password);
+    if (!ok) {
+      return res.status(401).json({ message: "Invalid email or password." });
+    }
+    const token = jwt.sign({ name: user.name, email: user.email }, JWT_SECRET, { expiresIn: "7d" });
+    return res.status(200).json({ message: "Login successful.", token, user: { name: user.name, email: user.email } });
+  }
+
+  // MongoDB mode
+  try {
+    const user = await User.findOne({ email: email.toLowerCase() });
+    if (!user) {
+      return res.status(401).json({ message: "Invalid email or password." });
+    }
+    const ok = await user.comparePassword(password);
+    if (!ok) {
+      return res.status(401).json({ message: "Invalid email or password." });
+    }
+    const token = jwt.sign({ id: user._id, name: user.name, email: user.email }, JWT_SECRET, { expiresIn: "7d" });
+    res.status(200).json({ message: "Login successful.", token, user: { name: user.name, email: user.email } });
+  } catch (error) {
+    res.status(500).json({ message: "Failed to log in.", error: error.message });
   }
 });
 

@@ -1,0 +1,31 @@
+/* Styling for the Login and Register pages */
+.auth-section {
+  background-color: var(--champagne-beige);
+  min-height: 70vh;
+}
+
+.auth-card {
+  background-color: var(--warm-white);
+  border: 1px solid rgba(189, 155, 104, 0.4);
+  border-radius: 12px;
+  padding: 36px 32px;
+  box-shadow: 0 14px 32px rgba(23, 61, 50, 0.12);
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.92rem;
+  color: var(--charcoal);
+}
+
+.auth-switch a {
+  color: var(--heritage-green);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-switch a:hover {
+  color: var(--muted-gold);
+  text-decoration: underline;
+}

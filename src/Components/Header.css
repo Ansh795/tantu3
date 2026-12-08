@@ -72,3 +72,24 @@
   color: var(--heritage-green);
   transform: translateY(-2px);
 }
+
+/* Cart link + item count badge */
+.cart-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cart-badge {
+  display: inline-block;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  line-height: 20px;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--charcoal);
+  background-color: var(--muted-gold);
+  border-radius: 10px;
+}

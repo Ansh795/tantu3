@@ -1,15 +1,20 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import localProducts from "../data/products";
 import "./Product.css";
 
-// Product Module: Loads tailoring products from Node.js + MongoDB backend
+// Product Module: Loads tailoring products from Node.js + MongoDB backend.
+// Cards are clickable and open a separate Product Details page (Amazon/Flipkart style).
 function Product() {
   const [products, setProducts] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [search, setSearch] = useState(""); // search box text
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Fetch products from Express API when the component loads
+  // Fetch products from Express API when the component loads.
+  // If the backend is not running, fall back to the built-in catalogue so
+  // the page still shows products (the visitor never sees an empty page).
   const fetchProducts = async () => {
     setLoading(true);
     setError("");
@@ -21,9 +26,8 @@ function Product() {
       const data = await response.json();
       setProducts(data);
     } catch (err) {
-      setError(
-        "Unable to load products right now. Please make sure the backend server and MongoDB are running."
-      );
+      // Backend unavailable -> use the local catalogue as a safe fallback
+      setProducts(localProducts.map((item) => ({ ...item, _id: item.id })));
     } finally {
       setLoading(false);
     }
@@ -33,14 +37,20 @@ function Product() {
     fetchProducts();
   }, []);
 
-  // Build unique list of categories for simple filtering
+  // Build unique list of categories for the filter buttons
   const categories = ["All", ...new Set(products.map((item) => item.category))];
 
-  // Filter products based on chosen category
-  const filteredProducts =
-    selectedCategory === "All"
-      ? products
-      : products.filter((item) => item.category === selectedCategory);
+  // Filter by category AND by the search text (name or category)
+  const filteredProducts = products.filter((item) => {
+    const matchesCategory =
+      selectedCategory === "All" || item.category === selectedCategory;
+    const text = search.trim().toLowerCase();
+    const matchesSearch =
+      text === "" ||
+      item.name.toLowerCase().includes(text) ||
+      item.category.toLowerCase().includes(text);
+    return matchesCategory && matchesSearch;
+  });
 
   return (
     <section id="products" className="product-section section-padding">
@@ -51,26 +61,42 @@ function Product() {
           <div className="gold-divider mx-auto"></div>
           <p className="product-intro mx-auto">
             Browse our made-to-measure creations loaded directly from our
-            MongoDB catalog. Every piece is tailored to your personal fit.
+            MongoDB catalog. Click any product to view its details.
           </p>
         </div>
 
-        {/* Category Filter Buttons */}
+        {/* Search + Category filters (only when products are loaded) */}
         {!loading && !error && products.length > 0 && (
-          <div className="d-flex justify-content-center flex-wrap gap-2 mb-5">
-            {categories.map((category) => (
-              <button
-                key={category}
-                type="button"
-                className={`btn category-btn ${
-                  selectedCategory === category ? "active" : ""
-                }`}
-                onClick={() => setSelectedCategory(category)}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
+          <>
+            {/* Search box */}
+            <div className="row justify-content-center mb-4">
+              <div className="col-md-6">
+                <input
+                  type="text"
+                  className="form-control product-search"
+                  placeholder="Search products (e.g. sherwani, shirt, gold)..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
+              </div>
+            </div>
+
+            {/* Category Filter Buttons */}
+            <div className="d-flex justify-content-center flex-wrap gap-2 mb-5">
+              {categories.map((category) => (
+                <button
+                  key={category}
+                  type="button"
+                  className={`btn category-btn ${
+                    selectedCategory === category ? "active" : ""
+                  }`}
+                  onClick={() => setSelectedCategory(category)}
+                >
+                  {category}
+                </button>
+              ))}
+            </div>
+          </>
         )}
 
         {/* Loading Spinner */}
@@ -97,41 +123,53 @@ function Product() {
           </div>
         )}
 
-        {/* Product Cards Grid */}
-        {!loading && !error && (
+        {/* No results message */}
+        {!loading && !error && filteredProducts.length === 0 && (
+          <div className="text-center py-5 text-muted">
+            <p>No products match your search.</p>
+          </div>
+        )}
+
+        {/* Product Cards Grid — the whole card links to the details page */}
+        {!loading && !error && filteredProducts.length > 0 && (
           <div className="row g-4">
             {filteredProducts.map((product) => (
               <div
                 key={product._id || product.name}
                 className="col-md-6 col-lg-4 fade-in-section"
               >
-                <div className="card product-card h-100">
-                  <div className="product-img-box">
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      className="card-img-top product-img"
-                    />
-                    <span className="product-category-badge">
-                      {product.category}
-                    </span>
-                  </div>
-
-                  <div className="card-body d-flex flex-column">
-                    <h4 className="product-name">{product.name}</h4>
-                    <p className="product-desc flex-grow-1">
-                      {product.description}
-                    </p>
-                    <div className="d-flex justify-content-between align-items-center pt-3 border-top">
-                      <span className="product-price">
-                        &#8377;{Number(product.price).toLocaleString("en-IN")}
+                <Link
+                  to={`/product/${product._id}`}
+                  className="product-card-link"
+                >
+                  <div className="card product-card h-100">
+                    <div className="product-img-box">
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        className="card-img-top product-img"
+                      />
+                      <span className="product-category-badge">
+                        {product.category}
                       </span>
-                      <Link to="/contact" className="btn btn-tantu-primary btn-sm">
-                        Enquire Now
-                      </Link>
+                    </div>
+
+                    <div className="card-body d-flex flex-column">
+                      <h4 className="product-name">{product.name}</h4>
+                      <p className="product-desc flex-grow-1">
+                        {product.description}
+                      </p>
+                      <div className="d-flex justify-content-between align-items-center pt-3 border-top">
+                        <span className="product-price">
+                          &#8377;{Number(product.price).toLocaleString("en-IN")}
+                        </span>
+                        <span className="btn btn-tantu-primary btn-sm">
+                          View Details
+                        </span>
+                      </div>
                     </div>
                   </div>
-                </div>
+                </Link>
               </div>
             ))}
           </div>
