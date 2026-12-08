@@ -23,6 +23,30 @@ const MONGO_URL = "mongodb://127.0.0.1:27017/tantu_tailoring";
 // In-memory users (used only when MongoDB is unavailable)
 const memoryUsers = [];
 
+// MySQL connection pool (XAMPP) for storing user accounts
+const mysql = require("mysql2/promise");
+let mysqlPool = null;
+let mysqlReady = false;
+(async () => {
+  try {
+    mysqlPool = mysql.createPool({
+      host: "localhost",
+      user: "root",
+      password: "",
+      database: "tantu_tailoring",
+      waitForConnections: true,
+      connectionLimit: 5,
+    });
+    const conn = await mysqlPool.getConnection();
+    conn.release();
+    mysqlReady = true;
+    console.log("Connected to MySQL (tantu_tailoring)");
+  } catch (error) {
+    mysqlReady = false;
+    console.log("MySQL not available; auth will use memory mode. (" + error.message + ")");
+  }
+})();
+
 // Initial sample products inserted automatically if the database is empty
 const sampleProducts = [
   {
@@ -266,6 +290,7 @@ app.post("/api/enquiries", async (req, res) => {
 });
 
 // ====================== AUTH ROUTES (Login / Register) ======================
+// Uses XAMPP MySQL (table: users). Falls back to memory mode if MySQL is down.
 
 // Register a new customer account
 app.post("/api/auth/register", async (req, res) => {
@@ -278,28 +303,31 @@ app.post("/api/auth/register", async (req, res) => {
     return res.status(400).json({ message: "Password must be at least 6 characters." });
   }
 
-  // Memory mode (MongoDB not available)
-  if (mongoose.connection.readyState !== 1) {
-    const exists = memoryUsers.find((u) => u.email === email.toLowerCase());
-    if (exists) {
+  const lowerEmail = email.toLowerCase();
+
+  // Memory fallback (MySQL not available)
+  if (!mysqlReady) {
+    const exists = memoryUsers.find((u) => u.email === lowerEmail);
+    if (exists) return res.status(400).json({ message: "An account with this email already exists." });
+    const hashed = await bcrypt.hash(password, 10);
+    memoryUsers.push({ name, email: lowerEmail, password: hashed });
+    const token = jwt.sign({ name, email: lowerEmail }, JWT_SECRET, { expiresIn: "7d" });
+    return res.status(201).json({ message: "Account created.", token, user: { name, email: lowerEmail } });
+  }
+
+  // MySQL mode
+  try {
+    const [rows] = await mysqlPool.query("SELECT id FROM users WHERE email = ?", [lowerEmail]);
+    if (rows.length > 0) {
       return res.status(400).json({ message: "An account with this email already exists." });
     }
     const hashed = await bcrypt.hash(password, 10);
-    const user = { name, email: email.toLowerCase(), password: hashed };
-    memoryUsers.push(user);
-    const token = jwt.sign({ name, email: email.toLowerCase() }, JWT_SECRET, { expiresIn: "7d" });
-    return res.status(201).json({ message: "Account created.", token, user: { name, email: email.toLowerCase() } });
-  }
-
-  // MongoDB mode
-  try {
-    const exists = await User.findOne({ email: email.toLowerCase() });
-    if (exists) {
-      return res.status(400).json({ message: "An account with this email already exists." });
-    }
-    const user = await User.create({ name, email: email.toLowerCase(), password });
-    const token = jwt.sign({ id: user._id, name: user.name, email: user.email }, JWT_SECRET, { expiresIn: "7d" });
-    res.status(201).json({ message: "Account created.", token, user: { name: user.name, email: user.email } });
+    const [result] = await mysqlPool.query(
+      "INSERT INTO users (name, email, password) VALUES (?, ?, ?)",
+      [name, lowerEmail, hashed]
+    );
+    const token = jwt.sign({ id: result.insertId, name, email: lowerEmail }, JWT_SECRET, { expiresIn: "7d" });
+    res.status(201).json({ message: "Account created.", token, user: { name, email: lowerEmail } });
   } catch (error) {
     res.status(500).json({ message: "Failed to register.", error: error.message });
   }
@@ -313,31 +341,28 @@ app.post("/api/auth/login", async (req, res) => {
     return res.status(400).json({ message: "Please enter email and password." });
   }
 
-  // Memory mode
-  if (mongoose.connection.readyState !== 1) {
-    const user = memoryUsers.find((u) => u.email === email.toLowerCase());
-    if (!user) {
-      return res.status(401).json({ message: "Invalid email or password." });
-    }
+  const lowerEmail = email.toLowerCase();
+
+  // Memory fallback
+  if (!mysqlReady) {
+    const user = memoryUsers.find((u) => u.email === lowerEmail);
+    if (!user) return res.status(401).json({ message: "Invalid email or password." });
     const ok = await bcrypt.compare(password, user.password);
-    if (!ok) {
-      return res.status(401).json({ message: "Invalid email or password." });
-    }
+    if (!ok) return res.status(401).json({ message: "Invalid email or password." });
     const token = jwt.sign({ name: user.name, email: user.email }, JWT_SECRET, { expiresIn: "7d" });
     return res.status(200).json({ message: "Login successful.", token, user: { name: user.name, email: user.email } });
   }
 
-  // MongoDB mode
+  // MySQL mode
   try {
-    const user = await User.findOne({ email: email.toLowerCase() });
-    if (!user) {
+    const [rows] = await mysqlPool.query("SELECT id, name, email, password FROM users WHERE email = ?", [lowerEmail]);
+    if (rows.length === 0) {
       return res.status(401).json({ message: "Invalid email or password." });
     }
-    const ok = await user.comparePassword(password);
-    if (!ok) {
-      return res.status(401).json({ message: "Invalid email or password." });
-    }
-    const token = jwt.sign({ id: user._id, name: user.name, email: user.email }, JWT_SECRET, { expiresIn: "7d" });
+    const user = rows[0];
+    const ok = await bcrypt.compare(password, user.password);
+    if (!ok) return res.status(401).json({ message: "Invalid email or password." });
+    const token = jwt.sign({ id: user.id, name: user.name, email: user.email }, JWT_SECRET, { expiresIn: "7d" });
     res.status(200).json({ message: "Login successful.", token, user: { name: user.name, email: user.email } });
   } catch (error) {
     res.status(500).json({ message: "Failed to log in.", error: error.message });
