@@ -6,30 +6,32 @@
 }
 
 .section-padding {
-  padding: 80px 0;
+  padding: 90px 0;
 }
 
 .section-subtitle {
   color: var(--muted-gold);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
-  letter-spacing: 2.5px;
+  letter-spacing: 2.8px;
   text-transform: uppercase;
   margin-bottom: 8px;
 }
 
 .section-title {
   color: var(--heritage-green);
-  font-size: 2.5rem;
+  font-size: 2.7rem;
   font-weight: 700;
   margin-bottom: 16px;
+  line-height: 1.2;
 }
 
 .gold-divider {
-  width: 64px;
+  width: 72px;
   height: 3px;
-  background-color: var(--muted-gold);
+  background: linear-gradient(90deg, var(--muted-gold), transparent);
   margin-bottom: 24px;
+  border-radius: 2px;
 }
 
 /* Primary TANTU button with smooth hover lift */
@@ -37,10 +39,11 @@
   background-color: var(--heritage-green);
   color: var(--warm-white);
   border: 2px solid var(--heritage-green);
-  padding: 10px 26px;
+  padding: 10px 28px;
   font-weight: 500;
-  border-radius: 4px;
+  border-radius: 6px;
   transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(23, 61, 50, 0.18);
 }
 
 .btn-tantu-primary:hover {
@@ -48,6 +51,7 @@
   border-color: var(--muted-gold);
   color: var(--charcoal);
   transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(189, 155, 104, 0.35);
 }
 
 /* Outline gold button */
@@ -55,10 +59,11 @@
   background-color: var(--muted-gold);
   color: var(--charcoal);
   border: 2px solid var(--muted-gold);
-  padding: 10px 26px;
+  padding: 10px 28px;
   font-weight: 600;
-  border-radius: 4px;
+  border-radius: 6px;
   transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(189, 155, 104, 0.25);
 }
 
 .btn-tantu-gold:hover {
@@ -72,7 +77,7 @@
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(22px);
+    transform: translateY(26px);
   }
   to {
     opacity: 1;
@@ -81,5 +86,20 @@
 }
 
 .fade-in-section {
-  animation: fadeInUp 0.8s ease-out both;
+  animation: fadeInUp 0.9s ease-out both;
+}
+
+/* Premium card base */
+.premium-card {
+  background-color: var(--warm-white);
+  border: 1px solid rgba(189, 155, 104, 0.3);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(23, 61, 50, 0.08);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.premium-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--muted-gold);
+  box-shadow: 0 16px 36px rgba(23, 61, 50, 0.16);
 }

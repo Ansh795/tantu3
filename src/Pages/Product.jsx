@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import localProducts from "../data/products";
+import { API_URL } from "../services/api";
 import "./Product.css";
 
 // Product Module: Loads tailoring products from Node.js + MongoDB backend.
@@ -19,7 +20,7 @@ function Product() {
     setLoading(true);
     setError("");
     try {
-      const response = await fetch("http://localhost:5000/api/products");
+      const response = await fetch(API_URL("products.php"));
       if (!response.ok) {
         throw new Error("Could not fetch products from server.");
       }

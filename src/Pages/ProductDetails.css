@@ -32,6 +32,43 @@
   object-fit: cover;
   border-radius: 8px;
   display: block;
+  transition: opacity 0.25s ease;
+}
+
+/* Thumbnail gallery below the main image */
+.pd-gallery {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.pd-thumb {
+  width: 78px;
+  height: 78px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--champagne-beige);
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.pd-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pd-thumb:hover {
+  transform: translateY(-2px);
+}
+
+.pd-thumb.active {
+  border-color: var(--muted-gold);
+  box-shadow: 0 0 0 2px rgba(189, 155, 104, 0.35);
 }
 
 .pd-category {

@@ -1,28 +1,44 @@
-/* Styling for the Home Hero Banner Module */
+/* Premium Home Hero */
 .home-hero {
-  background: linear-gradient(135deg, #173D32 0%, #0f2921 100%);
-  color: var(--warm-white);
-  min-height: 88vh;
-  padding: 70px 0;
   position: relative;
+  min-height: 92vh;
+  padding: 90px 0 60px;
+  background:
+    radial-gradient(1200px 600px at 85% 30%, rgba(189, 155, 104, 0.18), transparent 60%),
+    linear-gradient(135deg, #0f2921 0%, #173D32 55%, #1f4a3d 100%);
+  color: var(--warm-white);
+  overflow: hidden;
+}
+
+.home-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: none;
+  opacity: 0.18;
+  mix-blend-mode: luminosity;
+  pointer-events: none;
 }
 
 .hero-badge {
   display: inline-block;
   border: 1px solid var(--muted-gold);
   color: var(--muted-gold);
-  font-size: 0.8rem;
-  letter-spacing: 2px;
+  font-size: 0.78rem;
+  letter-spacing: 2.4px;
   text-transform: uppercase;
-  padding: 6px 14px;
+  padding: 7px 16px;
   border-radius: 30px;
+  background: rgba(189, 155, 104, 0.08);
+  backdrop-filter: blur(4px);
 }
 
 .hero-title {
-  font-size: 3.4rem;
+  font-size: 3.8rem;
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.1;
   color: var(--warm-white);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
 }
 
 .hero-title-accent {
@@ -30,103 +46,120 @@
   color: var(--muted-gold);
   font-weight: 500;
   font-style: italic;
-  font-size: 2.3rem;
-  margin-top: 6px;
+  font-size: 2.5rem;
+  margin-top: 8px;
 }
 
 .hero-description {
   color: var(--champagne-beige);
-  font-size: 1.02rem;
-  max-width: 570px;
-  opacity: 0.92;
+  font-size: 1.08rem;
+  max-width: 590px;
+  opacity: 0.95;
+  line-height: 1.7;
 }
 
 .btn-hero-outline {
   border: 2px solid var(--champagne-beige);
   color: var(--warm-white);
-  padding: 10px 26px;
+  padding: 11px 28px;
   font-weight: 500;
-  border-radius: 4px;
+  border-radius: 6px;
+  background: transparent;
   transition: all 0.3s ease;
+  backdrop-filter: blur(4px);
 }
 
 .btn-hero-outline:hover {
   background-color: var(--warm-white);
   color: var(--heritage-green);
   transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
 }
 
 .hero-stats {
-  border-top: 1px solid rgba(189, 155, 104, 0.3);
+  border-top: 1px solid rgba(189, 155, 104, 0.35);
+  backdrop-filter: blur(6px);
+  background: rgba(255, 253, 248, 0.04);
+  border-radius: 12px;
+  padding: 18px 12px;
 }
 
 .stat-number {
   color: var(--muted-gold);
-  font-size: 1.9rem;
+  font-size: 2rem;
   font-weight: 700;
   margin-bottom: 2px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
 }
 
 .stat-label {
   color: var(--champagne-beige);
-  font-size: 0.82rem;
-  opacity: 0.88;
+  font-size: 0.84rem;
+  opacity: 0.9;
 }
 
 .hero-image-frame {
   position: relative;
   border: 2px solid var(--muted-gold);
-  border-radius: 10px;
-  padding: 10px;
-  background-color: rgba(255, 253, 248, 0.04);
+  border-radius: 14px;
+  padding: 12px;
+  background-color: rgba(255, 253, 248, 0.06);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+  transition: transform 0.4s ease;
+}
+
+.hero-image-frame:hover {
+  transform: translateY(-4px);
 }
 
 .hero-banner-img {
-  border-radius: 6px;
+  border-radius: 8px;
   width: 100%;
-  height: 430px;
+  height: 440px;
   object-fit: cover;
 }
 
 .hero-caption-card {
   position: absolute;
-  bottom: 24px;
-  left: 24px;
-  right: 24px;
-  background-color: rgba(23, 61, 50, 0.92);
+  bottom: 26px;
+  left: 26px;
+  right: 26px;
+  background-color: rgba(23, 61, 50, 0.9);
   border-left: 4px solid var(--muted-gold);
-  padding: 12px 16px;
-  border-radius: 4px;
+  padding: 14px 18px;
+  border-radius: 6px;
   color: var(--warm-white);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
+  backdrop-filter: blur(6px);
 }
 
 .caption-gold {
   display: block;
   color: var(--muted-gold);
   font-weight: 600;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   text-transform: uppercase;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.6px;
 }
 
-/* Small accent image overlapping the hero banner (a peek inside the atelier) */
+/* Small accent image overlapping the hero banner */
 .hero-accent {
   position: absolute;
-  top: -30px;
-  left: -40px;
-  width: 160px;
-  height: 118px;
+  top: -32px;
+  left: -42px;
+  width: 168px;
+  height: 124px;
   border: 3px solid var(--muted-gold);
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
   background-color: var(--heritage-green);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
   transition: transform 0.3s ease;
 }
 
 .hero-accent:hover {
-  transform: translateY(-4px) scale(1.03);
+  transform: translateY(-5px) scale(1.04);
 }
 
 .hero-accent img {
@@ -136,21 +169,16 @@
   display: block;
 }
 
-/* Keep the layout clean on smaller screens where columns stack */
 @media (max-width: 991px) {
-  .hero-accent {
-    display: none;
-  }
+  .hero-accent { display: none; }
+  .hero-title { font-size: 2.6rem; }
+  .hero-title-accent { font-size: 1.9rem; }
+  .hero-banner-img { height: 340px; }
 }
 
 @media (max-width: 768px) {
-  .hero-title {
-    font-size: 2.4rem;
-  }
-  .hero-title-accent {
-    font-size: 1.7rem;
-  }
-  .hero-banner-img {
-    height: 320px;
-  }
+  .home-hero { min-height: auto; padding: 60px 0 40px; }
+  .hero-title { font-size: 2.2rem; }
+  .hero-title-accent { font-size: 1.6rem; }
+  .hero-banner-img { height: 280px; }
 }

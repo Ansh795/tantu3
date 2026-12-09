@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import localProducts from "../data/products";
+import { API_URL } from "../services/api";
 import "./ProductDetails.css";
 
 // ProductDetails: Opens when a customer clicks a product card.
@@ -18,6 +19,9 @@ function ProductDetails() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  // The currently shown image (for the 5-photo gallery)
+  const [activeImage, setActiveImage] = useState("");
+
   // Customer choices
   const [size, setSize] = useState("");
   const [colour, setColour] = useState("");
@@ -32,7 +36,7 @@ function ProductDetails() {
       setError("");
       try {
         const response = await fetch(
-          `http://localhost:5000/api/products/${id}`
+          API_URL(`products.php?id=${id}`)
         );
         if (!response.ok) {
           throw new Error("Product not found.");
@@ -53,6 +57,17 @@ function ProductDetails() {
     };
     fetchProduct();
   }, [id]);
+
+  // When a product loads, show its first image in the gallery
+  useEffect(() => {
+    if (product) {
+      const first =
+        product.images && product.images.length > 0
+          ? product.images[0]
+          : product.image;
+      setActiveImage(first);
+    }
+  }, [product]);
 
   // Decide which sizes to show based on the product category
   const getSizes = (category) => {
@@ -129,14 +144,31 @@ function ProductDetails() {
         </Link>
 
         <div className="row g-5 align-items-start mt-2">
-          {/* Left: Product image */}
+          {/* Left: Product image gallery (5 professional photos) */}
           <div className="col-lg-6 fade-in-section">
             <div className="pd-image-frame">
               <img
-                src={product.image}
+                src={activeImage || product.image}
                 alt={product.name}
                 className="pd-image"
               />
+            </div>
+
+            {/* Thumbnail gallery */}
+            <div className="pd-gallery">
+              {(product.images && product.images.length > 0
+                ? product.images
+                : [product.image]
+              ).map((img, index) => (
+                <button
+                  key={index}
+                  type="button"
+                  className={`pd-thumb ${activeImage === img ? "active" : ""}`}
+                  onClick={() => setActiveImage(img)}
+                >
+                  <img src={img} alt={`${product.name} view ${index + 1}`} />
+                </button>
+              ))}
             </div>
           </div>
 

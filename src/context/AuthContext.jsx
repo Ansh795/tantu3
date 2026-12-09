@@ -1,10 +1,10 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { API_BASE } from "../services/api";
 
-// AuthContext: keeps the logged-in user and token in one place so the
-// Header (login/logout) and the Login/Register pages share the same state.
+// AuthContext: keeps the logged-in user and token in one place.
 const AuthContext = createContext();
 
-const API = "http://localhost:5000/api/auth";
+const API = `${API_BASE}/auth`;
 
 export function AuthProvider({ children }) {
   // Load any saved session from the browser
@@ -29,7 +29,7 @@ export function AuthProvider({ children }) {
 
   // Register a new account
   const register = async (name, email, password) => {
-    const res = await fetch(`${API}/register`, {
+    const res = await fetch(`${API}/register.php`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name, email, password }),
@@ -43,7 +43,7 @@ export function AuthProvider({ children }) {
 
   // Log in
   const login = async (email, password) => {
-    const res = await fetch(`${API}/login`, {
+    const res = await fetch(`${API}/login.php`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password }),

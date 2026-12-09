@@ -56,6 +56,7 @@ const sampleProducts = [
     price: 18500,
     image: "/images/product-bandhgala.svg",
     category: "Ethnic Suits",
+    images: ["/images/ethnic-suits-1.svg", "/images/ethnic-suits-2.svg", "/images/ethnic-suits-3.svg", "/images/ethnic-suits-4.svg", "/images/ethnic-suits-5.svg"],
   },
   {
     name: "Ivory Zari Silk Sherwani",
@@ -64,6 +65,7 @@ const sampleProducts = [
     price: 26000,
     image: "/images/product-sherwani.svg",
     category: "Wedding Wear",
+    images: ["/images/wedding-wear-1.svg", "/images/wedding-wear-2.svg", "/images/wedding-wear-3.svg", "/images/wedding-wear-4.svg", "/images/wedding-wear-5.svg"],
   },
   {
     name: "Classic Charcoal Two-Piece Suit",
@@ -72,6 +74,7 @@ const sampleProducts = [
     price: 15999,
     image: "/images/product-suit.jpg",
     category: "Bespoke Suits",
+    images: ["/images/bespoke-suits-1.svg", "/images/bespoke-suits-2.svg", "/images/bespoke-suits-3.svg", "/images/bespoke-suits-4.svg", "/images/bespoke-suits-5.svg"],
   },
   {
     name: "Chambray Egyptian Cotton Shirt",
@@ -80,6 +83,7 @@ const sampleProducts = [
     price: 3499,
     image: "/images/product-shirt.jpg",
     category: "Shirts",
+    images: ["/images/shirts-1.svg", "/images/shirts-2.svg", "/images/shirts-3.svg", "/images/shirts-4.svg", "/images/shirts-5.svg"],
   },
   {
     name: "Beige Handloom Kurta Pyjama",
@@ -88,6 +92,7 @@ const sampleProducts = [
     price: 5800,
     image: "/images/product-kurta.jpg",
     category: "Ethnic Wear",
+    images: ["/images/ethnic-wear-1.svg", "/images/ethnic-wear-2.svg", "/images/ethnic-wear-3.svg", "/images/ethnic-wear-4.svg", "/images/ethnic-wear-5.svg"],
   },
   {
     name: "Emerald Velvet Nehru Jacket",
@@ -96,6 +101,7 @@ const sampleProducts = [
     price: 6999,
     image: "/images/product-nehru.jpg",
     category: "Jackets",
+    images: ["/images/jackets-1.svg", "/images/jackets-2.svg", "/images/jackets-3.svg", "/images/jackets-4.svg", "/images/jackets-5.svg"],
   },
   {
     name: "Heritage Silk Pocket Square",
@@ -104,6 +110,7 @@ const sampleProducts = [
     price: 1200,
     image: "/images/product-pocketsquare.svg",
     category: "Accessories",
+    images: ["/images/accessories-1.svg", "/images/accessories-2.svg", "/images/accessories-3.svg", "/images/accessories-4.svg", "/images/accessories-5.svg"],
   },
   {
     name: "Hand-rolled Silk Necktie",
@@ -112,6 +119,7 @@ const sampleProducts = [
     price: 1800,
     image: "/images/product-tie.svg",
     category: "Accessories",
+    images: ["/images/accessories-1.svg", "/images/accessories-2.svg", "/images/accessories-3.svg", "/images/accessories-4.svg", "/images/accessories-5.svg"],
   },
   {
     name: "Sterling Silver Cufflinks",
@@ -120,6 +128,7 @@ const sampleProducts = [
     price: 2500,
     image: "/images/product-cufflinks.svg",
     category: "Accessories",
+    images: ["/images/accessories-1.svg", "/images/accessories-2.svg", "/images/accessories-3.svg", "/images/accessories-4.svg", "/images/accessories-5.svg"],
   },
   {
     name: "Gold-Piped Embroidered Stole",
@@ -128,6 +137,7 @@ const sampleProducts = [
     price: 2200,
     image: "/images/product-stole.svg",
     category: "Accessories",
+    images: ["/images/accessories-1.svg", "/images/accessories-2.svg", "/images/accessories-3.svg", "/images/accessories-4.svg", "/images/accessories-5.svg"],
   },
   {
     name: "Classic Linen Blazer",
@@ -136,6 +146,7 @@ const sampleProducts = [
     price: 12500,
     image: "/images/product-suit.jpg",
     category: "Bespoke Suits",
+    images: ["/images/bespoke-suits-1.svg", "/images/bespoke-suits-2.svg", "/images/bespoke-suits-3.svg", "/images/bespoke-suits-4.svg", "/images/bespoke-suits-5.svg"],
   },
   {
     name: "Festive Cotton Kurta",
@@ -144,6 +155,7 @@ const sampleProducts = [
     price: 2800,
     image: "/images/product-kurta.jpg",
     category: "Ethnic Wear",
+    images: ["/images/ethnic-wear-1.svg", "/images/ethnic-wear-2.svg", "/images/ethnic-wear-3.svg", "/images/ethnic-wear-4.svg", "/images/ethnic-wear-5.svg"],
   },
   {
     name: "Royal Wedding Achkan",
@@ -152,6 +164,7 @@ const sampleProducts = [
     price: 24000,
     image: "/images/product-sherwani.svg",
     category: "Wedding Wear",
+    images: ["/images/wedding-wear-1.svg", "/images/wedding-wear-2.svg", "/images/wedding-wear-3.svg", "/images/wedding-wear-4.svg", "/images/wedding-wear-5.svg"],
   },
   {
     name: "Premium Oxford Shirt",
@@ -160,6 +173,7 @@ const sampleProducts = [
     price: 2600,
     image: "/images/product-shirt.jpg",
     category: "Shirts",
+    images: ["/images/shirts-1.svg", "/images/shirts-2.svg", "/images/shirts-3.svg", "/images/shirts-4.svg", "/images/shirts-5.svg"],
   },
 ];
 

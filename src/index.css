@@ -17,15 +17,35 @@ body {
   font-family: 'Poppins', sans-serif;
   background-color: var(--warm-white);
   color: var(--charcoal);
-  line-height: 1.6;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Premium text selection */
+::selection {
+  background-color: var(--muted-gold);
+  color: var(--heritage-green);
 }
 
 /* Elegant serif font for brand titles and section headings */
 h1, h2, h3, h4, .brand-serif {
   font-family: 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: 0.3px;
 }
 
 /* Offset anchor sections so sticky navbar does not cover headings */
 section {
   scroll-margin-top: 76px;
 }
+
+/* Focus styles for accessibility */
+a:focus, button:focus, input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--muted-gold);
+  outline-offset: 2px;
+}
+
+/* Subtle scrollbar styling */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--champagne-beige); }
+::-webkit-scrollbar-thumb { background: var(--heritage-green); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted-gold); }

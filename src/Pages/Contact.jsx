@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import "./Contact.css";
+import { API_URL } from "../services/api";
 
 // Contact Module: Displays atelier information and saves enquiry form data to MongoDB
 function Contact() {
@@ -60,7 +61,7 @@ function Contact() {
 
     setIsSubmitting(true);
     try {
-      const response = await fetch("http://localhost:5000/api/enquiries", {
+      const response = await fetch(API_URL("contact.php"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
