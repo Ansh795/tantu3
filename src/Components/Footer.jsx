@@ -32,15 +32,15 @@ function Footer() {
           <div className="col-lg-3 col-md-6">
             <h5 className="footer-heading">Atelier Address</h5>
             <p className="footer-text mb-2">
-              42, Heritage Arcade, Kala Ghoda,
+             16,vraj-complex,near-krishnahotel,
               <br />
-              Fort, Mumbai – 400001, India
+              parivar char rasta,waghodia road,vadodara,gujrat-390019,
             </p>
             <p className="footer-text mb-1">
-              <strong>Phone:</strong> +91 98204 51120
+              <strong>Phone:</strong> +91 8469131030
             </p>
             <p className="footer-text mb-1">
-              <strong>Email:</strong> atelier@tantutailors.in
+              <strong>Email:</strong> tantu@gmail.com
             </p>
             <p className="footer-text mb-0">
               <strong>Hours:</strong> Mon – Sat, 10:30 AM – 8:30 PM

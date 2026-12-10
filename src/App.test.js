@@ -57,6 +57,18 @@ test("renders the storefront and loads database products", async () => {
   expect(await screen.findByText("Royal Heritage Bandhgala Suit")).toBeInTheDocument();
 });
 
+test("opens a product photo in the gallery lightbox", async () => {
+  render(<App />);
+  fireEvent.click(screen.getAllByRole("link", { name: "Gallery" })[0]);
+
+  expect(screen.getByRole("heading", { name: "Gallery" })).toBeInTheDocument();
+  const photo = await screen.findByRole("button", {
+    name: "View Royal Heritage Bandhgala Suit",
+  });
+  fireEvent.click(photo);
+  expect(screen.getByRole("dialog", { name: "Royal Heritage Bandhgala Suit" })).toBeInTheDocument();
+});
+
 test("validates contact form and submits enquiry", async () => {
   render(<App />);
   fireEvent.click(screen.getAllByRole("link", { name: "Products" })[0]);
