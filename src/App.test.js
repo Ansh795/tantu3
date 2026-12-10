@@ -1,9 +1,9 @@
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import App from "./App";
 
 const mockProducts = [
   {
-    _id: "1",
+    id: 1,
     name: "Royal Heritage Bandhgala Suit",
     description: "Hand-tailored heritage green Jodhpuri bandhgala.",
     price: 18500,
@@ -11,7 +11,7 @@ const mockProducts = [
     category: "Ethnic Suits",
   },
   {
-    _id: "2",
+    id: 2,
     name: "Chambray Egyptian Cotton Shirt",
     description: "Made-to-measure formal shirt.",
     price: 3499,
@@ -21,14 +21,15 @@ const mockProducts = [
 ];
 
 beforeEach(() => {
+  window.scrollTo = jest.fn();
   global.fetch = jest.fn((url) => {
-    if (url.includes("/api/products")) {
+    if (url.includes("products.php")) {
       return Promise.resolve({
         ok: true,
         json: () => Promise.resolve(mockProducts),
       });
     }
-    if (url.includes("/api/enquiries")) {
+    if (url.includes("contact.php")) {
       return Promise.resolve({
         ok: true,
         json: () =>
@@ -45,58 +46,28 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-test("renders all 11 TANTU modules and navigation links", async () => {
+test("renders the storefront and loads database products", async () => {
   const { container } = render(<App />);
 
-  // Check all 11 module landmarks / sections exist
   expect(container.querySelector("header")).toBeInTheDocument();
   expect(container.querySelector("#home")).toBeInTheDocument();
-  expect(container.querySelector("#about")).toBeInTheDocument();
-  expect(container.querySelector("#services")).toBeInTheDocument();
-  expect(container.querySelector("#products")).toBeInTheDocument();
-  expect(container.querySelector("#gallery")).toBeInTheDocument();
-  expect(container.querySelector("#testimonials")).toBeInTheDocument();
-  expect(container.querySelector("#cta")).toBeInTheDocument();
-  expect(container.querySelector("#faqs")).toBeInTheDocument();
-  expect(container.querySelector("#contact")).toBeInTheDocument();
   expect(container.querySelector("footer")).toBeInTheDocument();
 
-  // Check header navigation links
-  const navHrefs = Array.from(
-    container.querySelectorAll("header nav a")
-  ).map((link) => link.getAttribute("href"));
-
-  expect(navHrefs).toEqual(
-    expect.arrayContaining([
-      "#home",
-      "#about",
-      "#services",
-      "#products",
-      "#gallery",
-      "#testimonials",
-      "#faqs",
-      "#contact",
-      "#cta",
-    ])
-  );
-
-  // Wait for mocked products to load
+  fireEvent.click(screen.getAllByRole("link", { name: "Products" })[0]);
   expect(await screen.findByText("Royal Heritage Bandhgala Suit")).toBeInTheDocument();
 });
 
 test("validates contact form and submits enquiry", async () => {
   render(<App />);
-
-  // Wait for initial product fetch to settle
+  fireEvent.click(screen.getAllByRole("link", { name: "Products" })[0]);
   await screen.findByText("Royal Heritage Bandhgala Suit");
+  fireEvent.click(screen.getByRole("link", { name: "Contact" }));
 
   const submitBtn = screen.getByRole("button", { name: /Submit Enquiry/i });
 
-  // 1. Empty form should trigger name validation
   fireEvent.click(submitBtn);
   expect(screen.getByText(/Please enter your full name\./i)).toBeInTheDocument();
 
-  // 2. Invalid email validation
   fireEvent.change(screen.getByLabelText(/Customer Name/i), {
     target: { value: "Aarav Patel" },
   });
@@ -108,7 +79,6 @@ test("validates contact form and submits enquiry", async () => {
     screen.getByText(/Please enter a valid email address\./i)
   ).toBeInTheDocument();
 
-  // 3. Invalid phone validation
   fireEvent.change(screen.getByLabelText(/Email Address/i), {
     target: { value: "aarav@example.com" },
   });
@@ -120,7 +90,6 @@ test("validates contact form and submits enquiry", async () => {
     screen.getByText(/Please enter a valid 10-digit phone number\./i)
   ).toBeInTheDocument();
 
-  // 4. Valid submission
   fireEvent.change(screen.getByLabelText(/Phone Number/i), {
     target: { value: "9876543210" },
   });
@@ -134,4 +103,22 @@ test("validates contact form and submits enquiry", async () => {
       screen.getByText(/Thank you! Your enquiry has been saved successfully\./i)
     ).toBeInTheDocument();
   });
+});
+
+test("does not show demo products when the product database is unavailable", async () => {
+  global.fetch = jest.fn(() =>
+    Promise.resolve({
+      ok: false,
+      status: 500,
+      json: () => Promise.resolve({ error: "Database unavailable. Start MySQL in XAMPP." }),
+    })
+  );
+
+  render(<App />);
+  fireEvent.click(screen.getAllByRole("link", { name: "Products" })[0]);
+
+  expect(
+    await screen.findByText("Database unavailable. Start MySQL in XAMPP.")
+  ).toBeInTheDocument();
+  expect(screen.queryByText("Royal Heritage Bandhgala Suit")).not.toBeInTheDocument();
 });

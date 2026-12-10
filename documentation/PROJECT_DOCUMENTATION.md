@@ -36,9 +36,8 @@ The website shows the shop's tailoring services and products online. Customers c
 | Frontend library | React.js |
 | Responsive design | Bootstrap 5 |
 | Page navigation | React Router DOM |
-| Backend runtime | Node.js |
-| Backend framework | Express.js |
-| Database | MongoDB (with Mongoose) |
+| Backend | PHP with PDO |
+| Database | MySQL / MariaDB (XAMPP) |
 
 ---
 
@@ -54,10 +53,13 @@ tantu3/
 │   │   ├── Header.jsx     # navigation menu (active page highlight)
 │   │   ├── Footer.jsx
 │   │   └── ScrollToTop.jsx
-│   └── Pages/             # one file per module (Home, About, ... FAQs)
+│   └── Pages/             # storefront and admin pages
 ├── backend/
-│   ├── server.js          # Express API (port 5000)
-│   └── models/            # Product.js and Enquiry.js (MongoDB schemas)
+│   ├── api/                # PHP endpoints (catalogue, auth, admin)
+│   ├── config/db.php       # PDO connection for XAMPP MySQL
+│   └── uploads/products/   # product photos uploaded by admins
+├── database/
+│   └── tantupro_db.sql     # MySQL schema and starter catalogue
 └── documentation/
     ├── TANTU_Project_Presentation.pptx   # the presentation
     ├── screenshots/         # real page screenshots
@@ -79,6 +81,7 @@ Every module has its **own separate page (route)** using React Router DOM.
 | 6 | Testimonials | `/testimonials` | Customer reviews with 5-star ratings (social proof). |
 | 7 | Contact | `/contact` | Address/phone/email + enquiry form with validation; saves to database. |
 | 8 | FAQs | `/faqs` | Common questions in a Bootstrap accordion (click to expand). |
+| 9 | Admin | `/admin` | Role-protected product catalogue, image gallery, and availability management. |
 
 **Reusable parts:** Header and Footer appear once in `Layout.jsx` (not duplicated). The CTA section is reused on the Contact page.
 
@@ -86,58 +89,71 @@ Every module has its **own separate page (route)** using React Router DOM.
 
 ## 6. Backend Architecture
 ```
-React Frontend  →  Express API (Node.js)  →  MongoDB Database
- (port 3000)        (port 5000)               (products, enquiries)
+React Frontend  →  PHP API (XAMPP / Apache)  →  MySQL / MariaDB
+ (port 3000)         (backend/api)              (products, users, orders)
 ```
-- `server.js` runs the Express server on **port 5000**.
-- **CORS** is enabled so React (port 3000) can call the API.
-- Mongoose models define the data: `Product` and `Enquiry`.
-- If the database is empty, 6 sample products are added automatically.
-- If MongoDB is not installed, the server runs in **memory mode** so the website still works for the demo (data lasts for that session only).
+- PHP connects to the `tantu_tailoring` database using PDO.
+- Product and admin changes are stored in MySQL; uploaded photos are stored in `backend/uploads/products/`.
+- Starter catalogue photos are hosted locally in `public/images/products/`; colour selections use their assigned product photos. These licensed stock images are illustrative and are not exact representations of bespoke garments.
+- The public catalogue intentionally shows a database connection error instead of demo products when MySQL or the PHP API is unavailable.
+- Admin requests require an unexpired server-stored login token and a database user with the `admin` role.
 
-### API Endpoints (all tested)
+### Main API Endpoints
 | Method | Endpoint | What it does |
 |--------|----------|--------------|
-| GET | `/api/health` | Checks server + database status |
-| GET | `/api/products` | Returns all products |
-| POST | `/api/enquiries` | Validates and saves the contact form |
+| GET | `/backend/api/products.php` | Reads the live catalogue |
+| POST | `/backend/api/auth/login.php` | Signs in a customer or administrator |
+| GET / POST / DELETE | `/backend/api/admin/products.php` | Admin-only product management and image upload |
 
 ---
 
-## 7. Database Design (MongoDB)
-**Collection: `products`**
-- name, description, price, image, category
-
-**Collection: `enquiries`**
-- name, email, phone, service, message, createdAt
+## 7. Database Design (MySQL)
+The SQL schema includes `users`, `user_sessions`, `categories`, `products`, `product_images`, `cart`, `orders`, `order_items`, `contact_messages`, `testimonials`, and `faqs`.
 
 ---
 
 ## 8. How to Run the Project
-**1. Backend (keep this terminal open):**
-```bash
-cd backend
-node server.js
-# runs on http://localhost:5000
-```
-**2. Frontend (second terminal, from the project root):**
-```bash
-npm start
-# opens http://localhost:3000
-```
-> If MongoDB is installed, data is stored permanently. If not, the backend uses memory mode automatically.
+1. In XAMPP Control Panel, start **Apache** and **MySQL**.
+2. Copy the `backend` folder into `C:\xampp\htdocs\tantu3` so Apache can serve
+   `C:\xampp\htdocs\tantu3\backend\api` (adjust the folder name as needed).
+3. Open phpMyAdmin and import `database/tantupro_db.sql` once for a fresh
+   database, then run `database/assign_product_photos.sql`. On an existing
+   TANTU database, run `database/migrate_admin_sessions.sql` and then
+   `database/assign_product_photos.sql`. The starter-catalogue migration
+   refreshes descriptions, colour options, and image rows for the 35 standard
+   products, and adds suggested, editable product specifications; back up
+   custom edits to those products before applying it.
+4. If your MySQL credentials differ from the XAMPP defaults, update
+   `backend/config/db.php` and copy the updated backend folder into XAMPP.
+5. If your XAMPP folder name differs from `tantu3`, create
+   `.env.development.local` in the React project root:
+   ```text
+   REACT_APP_API_BASE=http://localhost/<folder-name>/backend/api
+   ```
+6. From the React project root, run `npm install` once and `npm start`.
+7. Promote a registered user to administrator in phpMyAdmin:
+   ```sql
+   UPDATE users SET role = 'admin' WHERE email = 'your-email@example.com';
+   ```
+8. Log in using the promoted account. Admins are sent to `/admin`; customers can open the same login page and shop as usual.
+
+On an existing database, run `database/migrate_admin_sessions.sql` in phpMyAdmin before signing in again.
 
 ---
 
-## 9. Testing Done
-- Backend health check → `status ok`, database connected / memory-mode.
-- Products API → returned all **6 products**.
-- Contact form → enquiry **saved successfully** (real id returned).
-- All **8 page routes** open and navigate correctly.
-- Direct URL access, page refresh, and browser back/forward → **work**.
-- Active page highlight in the menu → **works**.
-- Browser console → **no errors** on any page.
-- Responsive layout → works on mobile (hamburger menu) and desktop.
+## 9. Product administration
+The admin page supports creating, editing, and deleting catalogue products; setting category, description, fabric, sizes, colours, detailed tailoring specifications, price, and availability; uploading up to five JPG/PNG/WebP images (5 MB each); and selecting a primary image. Products referenced by existing orders cannot be deleted; mark them Out of Stock instead.
+
+Admins can also edit product descriptions and detailed specs for materials,
+colourways, buttons/hardware, collar and closure, lining, fit, craftsmanship,
+and care. Starter technical details are labelled as suggestions until verified
+by the atelier. Admins can assign one uploaded or existing image to each
+declared colour; the storefront switches to that image when a shopper selects
+the colour. Existing databases need
+`database/assign_product_photos.sql` applied to refresh starter product copy,
+colour mappings, catalogue photos, and suggested specifications. See
+[`../public/images/products/SOURCES.md`](../public/images/products/SOURCES.md)
+for the stock-photo license and source notes.
 
 ---
 
@@ -147,9 +163,9 @@ Open `TANTU_Project_Presentation.pptx`, press **F5**, and use **Presenter View**
 1. **Cover:** "Good morning. I am Ansh Solanki. This is my Full Stack project, TANTU – The Art of Tailoring."
 2. **Introduction:** "TANTU is a website for a tailoring shop. 'Tantu' means thread in Sanskrit. It solves the problem of a local shop having no online presence."
 3. **Objectives:** "My goals were an online presence, showing products, better communication, and easy browsing."
-4. **Technologies:** "Frontend is React and Bootstrap. Backend is Node, Express and MongoDB."
+4. **Technologies:** "Frontend is React and Bootstrap. The backend is PHP and the data is stored in MySQL."
 5. **Each module slide:** "This is the [Home/About/...] page. [One line purpose]. The URL is [path]."
-6. **Backend slide:** "React calls the Express API, which reads and writes to MongoDB."
+6. **Backend slide:** "React calls the PHP API, which reads and writes to the MySQL database."
 7. **Testing slide:** "I tested all pages, the APIs, the contact form and the database – everything works with no console errors."
 8. **Thank You:** "Thank you. I am happy to answer questions."
 
@@ -160,14 +176,13 @@ Open `TANTU_Project_Presentation.pptx`, press **F5**, and use **Presenter View**
 ## 11. Possible Viva Questions & Answers
 - **Why React?** It is component-based, so pages are reusable and easy to manage.
 - **Why separate pages?** Using React Router so each module has its own URL and can be opened/ refreshed directly.
-- **Where is data stored?** In MongoDB (products and enquiries). Memory mode is only a fallback for demos.
-- **How does the contact form work?** It validates inputs, sends a POST to `/api/enquiries`, Express saves it, and a success message is shown.
+- **Where is data stored?** In the MySQL database `tantu_tailoring`.
+- **How are products managed?** An administrator signs in and uses `/admin`; the PHP API checks their database role and saves changes in MySQL.
 - **Is it responsive?** Yes, Bootstrap grid + media queries; the menu collapses on mobile.
 
 ---
 
 ## 12. Future Scope
-- Admin login to manage products.
 - Online payment / order booking.
 - Email notifications on new enquiries.
 - More customer photos and a real map on the Contact page.

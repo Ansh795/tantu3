@@ -68,6 +68,19 @@ function Header() {
                   </NavLink>
                 </li>
               ))}
+              {user && user.role === "admin" && (
+                <li className="nav-item">
+                  <NavLink
+                    to="/admin"
+                    onClick={closeMenu}
+                    className={({ isActive }) =>
+                      "nav-link" + (isActive ? " active-nav" : "")
+                    }
+                  >
+                    Admin
+                  </NavLink>
+                </li>
+              )}
               <li className="nav-item ms-lg-2 mt-2 mt-lg-0">
                 <Link
                   to="/contact"

@@ -1,4 +1,54 @@
-# Getting Started with Create React App
+# TANTU — The Art of Tailoring
+
+## TANTU database and admin setup
+
+The storefront reads products from the PHP + MySQL backend; it does not display
+local demo products if MySQL is stopped.
+
+1. Start **Apache** and **MySQL** in XAMPP.
+2. Copy the `backend` folder into `C:\xampp\htdocs\tantu3` so the API is at
+   `C:\xampp\htdocs\tantu3\backend\api`. (The React project can stay in its
+   current folder.)
+3. In phpMyAdmin, import `database/tantupro_db.sql` once for a fresh database,
+   then run `database/assign_product_photos.sql`. For an existing TANTU
+   database, run `database/migrate_user_phone.sql`,
+   `database/migrate_admin_sessions.sql`, and then
+   `database/assign_product_photos.sql`. The starter-catalogue migration
+   refreshes descriptions, colour options, and image rows for the 35 standard
+   products, and adds suggested, editable product specifications; back up
+   custom edits to those products before applying it.
+4. If needed, update the MySQL host, database, username, and password in
+   `backend/config/db.php`, then copy the updated backend folder to XAMPP.
+5. If your XAMPP folder is not named `tantu3`, create
+   `.env.development.local` in the React project root:
+   ```text
+   REACT_APP_API_BASE=http://localhost/tantu3/backend/api
+   ```
+6. Run `npm install` once, then `npm start`.
+7. Register a user in the app, then make that account an administrator in
+   phpMyAdmin:
+   ```sql
+   UPDATE users SET role = 'admin' WHERE email = 'your-email@example.com';
+   ```
+8. Log in again; administrator accounts open `/admin`, where products, sizes,
+   colours, detailed tailoring specifications, availability, pricing, and up
+   to five product photos can be managed.
+
+When XAMPP's MySQL service is stopped, the product pages show a database error
+and retry control instead of stale sample data. See
+[`documentation/PROJECT_DOCUMENTATION.md`](documentation/PROJECT_DOCUMENTATION.md)
+for details.
+
+Starter product descriptions, specifications, and three colour-specific
+photos for each of the 35 starter products are loaded by
+`database/assign_product_photos.sql`. The locally hosted Pexels stock photos
+are illustrative, not exact representations of bespoke garments; see
+[`public/images/products/SOURCES.md`](public/images/products/SOURCES.md) for
+licensing and source details.
+
+Button, lining, fit, care, and colourway notes begin as clearly labelled
+suggestions. Confirm their exact details with the atelier in the admin panel;
+only mark them verified after checking the actual garment and fabric swatches.
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 

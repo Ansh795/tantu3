@@ -1,12 +1,15 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext";
+import { useAuth } from "../context/AuthContext";
+import { productImageUrl } from "../services/api";
 import "./Cart.css";
 
 // Cart: Shows all products the customer added, with size, colour, quantity,
 // the grand total, and a link to the enquiry form (instead of a fake checkout).
 function Cart() {
   const { items, removeItem, updateQty, total } = useCart();
+  const { user } = useAuth();
 
   if (items.length === 0) {
     return (
@@ -38,7 +41,11 @@ function Cart() {
           <div className="col-lg-8">
             {items.map((item, index) => (
               <div key={`${item.id}-${item.size}-${item.colour}`} className="cart-item">
-                <img src={item.image} alt={item.name} className="cart-item-img" />
+                <img
+                  src={productImageUrl(item.image)}
+                  alt={item.name}
+                  className="cart-item-img"
+                />
                 <div className="cart-item-info">
                   <h5 className="cart-item-name">{item.name}</h5>
                   <p className="cart-item-meta mb-1">
@@ -92,7 +99,15 @@ function Cart() {
                 <span>Total Price</span>
                 <strong>&#8377;{Number(total).toLocaleString("en-IN")}</strong>
               </div>
-              <Link to="/contact" className="btn btn-tantu-gold w-100 mt-3">
+              <Link
+                to={user ? "/contact" : "/login"}
+                state={
+                  user
+                    ? { purchaseItems: items }
+                    : { returnTo: "/contact", purchaseItems: items }
+                }
+                className="btn btn-tantu-gold w-100 mt-3"
+              >
                 Book Fitting / Enquire
               </Link>
               <Link to="/products" className="btn btn-tantu-primary w-100 mt-2">

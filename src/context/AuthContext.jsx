@@ -28,11 +28,11 @@ export function AuthProvider({ children }) {
   }, [token]);
 
   // Register a new account
-  const register = async (name, email, password) => {
+  const register = async (name, email, password, phone) => {
     const res = await fetch(`${API}/register.php`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, email, password }),
+      body: JSON.stringify({ name, email, password, phone }),
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.message || "Registration failed.");

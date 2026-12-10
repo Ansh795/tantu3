@@ -24,7 +24,10 @@ export function CartProvider({ children }) {
   const addItem = (product, size, colour, qty) => {
     setItems((prev) => {
       const index = prev.findIndex(
-        (it) => it.id === product._id && it.size === size && it.colour === colour
+        (it) =>
+          String(it.id) === String(product.id || product._id) &&
+          it.size === size &&
+          it.colour === colour
       );
       if (index >= 0) {
         const copy = [...prev];
@@ -34,7 +37,7 @@ export function CartProvider({ children }) {
       return [
         ...prev,
         {
-          id: product._id,
+          id: product.id || product._id,
           name: product.name,
           price: product.price,
           image: product.image,

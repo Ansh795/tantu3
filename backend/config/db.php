@@ -20,7 +20,7 @@ try {
     );
 } catch (PDOException $e) {
     http_response_code(500);
-    echo json_encode(["error" => "Database connection failed: " . $e->getMessage()]);
+    echo json_encode(["error" => "Database unavailable. Start MySQL in XAMPP and check backend/config/db.php."]);
     exit;
 }
 ?>

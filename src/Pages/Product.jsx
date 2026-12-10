@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import localProducts from "../data/products";
-import { API_URL } from "../services/api";
+import { API_URL, productImageUrl } from "../services/api";
 import "./Product.css";
 
-// Product Module: Loads tailoring products from Node.js + MongoDB backend.
+// Product Module: Loads tailoring products from the PHP + MySQL catalogue.
 // Cards are clickable and open a separate Product Details page (Amazon/Flipkart style).
 function Product() {
   const [products, setProducts] = useState([]);
@@ -13,22 +12,23 @@ function Product() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Fetch products from Express API when the component loads.
-  // If the backend is not running, fall back to the built-in catalogue so
-  // the page still shows products (the visitor never sees an empty page).
+  // Never substitute local demo data: the catalogue must reflect MySQL.
   const fetchProducts = async () => {
     setLoading(true);
     setError("");
     try {
       const response = await fetch(API_URL("products.php"));
-      if (!response.ok) {
-        throw new Error("Could not fetch products from server.");
-      }
       const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || data.message || "Could not fetch products from the database.");
+      }
+      if (!Array.isArray(data)) {
+        throw new Error("The product service returned an invalid response.");
+      }
       setProducts(data);
     } catch (err) {
-      // Backend unavailable -> use the local catalogue as a safe fallback
-      setProducts(localProducts.map((item) => ({ ...item, _id: item.id })));
+      setProducts([]);
+      setError(err.message || "Could not connect to the product database.");
     } finally {
       setLoading(false);
     }
@@ -62,7 +62,7 @@ function Product() {
           <div className="gold-divider mx-auto"></div>
           <p className="product-intro mx-auto">
             Browse our made-to-measure creations loaded directly from our
-            MongoDB catalog. Click any product to view its details.
+            live product database. Click any product to view its details.
           </p>
         </div>
 
@@ -106,11 +106,11 @@ function Product() {
             <div className="spinner-border text-success" role="status">
               <span className="visually-hidden">Loading products...</span>
             </div>
-            <p className="mt-3 text-muted">Loading collection from MongoDB...</p>
+            <p className="mt-3 text-muted">Loading collection from the database...</p>
           </div>
         )}
 
-        {/* Error Message if Backend / MongoDB is Unavailable */}
+        {/* Error message if PHP or MySQL is unavailable */}
         {!loading && error && (
           <div className="alert alert-warning text-center mx-auto product-alert">
             <p className="mb-2">{error}</p>
@@ -136,17 +136,17 @@ function Product() {
           <div className="row g-4">
             {filteredProducts.map((product) => (
               <div
-                key={product._id || product.name}
+                key={product.id}
                 className="col-md-6 col-lg-4 fade-in-section"
               >
                 <Link
-                  to={`/product/${product._id}`}
+                  to={`/product/${product.id}`}
                   className="product-card-link"
                 >
                   <div className="card product-card h-100">
                     <div className="product-img-box">
                       <img
-                        src={product.image}
+                        src={productImageUrl(product.image)}
                         alt={product.name}
                         className="card-img-top product-img"
                       />
@@ -157,6 +157,13 @@ function Product() {
 
                     <div className="card-body d-flex flex-column">
                       <h4 className="product-name">{product.name}</h4>
+                      <span
+                        className={`product-availability ${
+                          product.availability === "Out of Stock" ? "unavailable" : ""
+                        }`}
+                      >
+                        {product.availability || "In Stock"}
+                      </span>
                       <p className="product-desc flex-grow-1">
                         {product.description}
                       </p>

@@ -1,16 +1,48 @@
 import React, { useState } from "react";
+import { useLocation } from "react-router-dom";
 import "./Contact.css";
 import { API_URL } from "../services/api";
+import { useAuth } from "../context/AuthContext";
 
-// Contact Module: Displays atelier information and saves enquiry form data to MongoDB
+// Contact Module: Displays atelier information and saves enquiries to MySQL.
 function Contact() {
-  // State to store form input values
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    service: "Bespoke Suit / Bandhgala",
-    message: "",
+  const { user } = useAuth();
+  const location = useLocation();
+  const purchaseMessage = (Array.isArray(location.state?.purchaseItems)
+    ? location.state.purchaseItems
+    : []
+  )
+    .map(
+      (item) =>
+        `${item.name} — Size: ${item.size}, Colour: ${item.colour}, Quantity: ${item.qty}`
+    )
+    .join("\n");
+
+  // Reuse the signed-in customer's account details and saved service preference.
+  const [formData, setFormData] = useState(() => {
+    const defaults = {
+      name: "",
+      email: "",
+      phone: "",
+      service: "Bespoke Suit / Bandhgala",
+      message: "",
+    };
+    try {
+      const savedProfile = JSON.parse(localStorage.getItem("tantu_contact_profile")) || {};
+      const profileMatchesUser =
+        user && savedProfile.email?.toLowerCase() === user.email?.toLowerCase();
+      const profile = user && !profileMatchesUser ? {} : savedProfile;
+      return {
+        ...defaults,
+        ...profile,
+        name: user?.name || profile.name || "",
+        email: user?.email || profile.email || "",
+        phone: user?.phone || profile.phone || "",
+        message: purchaseMessage,
+      };
+    } catch {
+      return defaults;
+    }
   });
 
   // State for validation/submission feedback
@@ -19,10 +51,25 @@ function Contact() {
 
   // Update form state whenever an input changes
   const handleChange = (e) => {
-    setFormData({
+    const updated = {
       ...formData,
       [e.target.name]: e.target.value,
-    });
+    };
+    setFormData(updated);
+
+    // Only retain information customers use again: identity and service.
+    // The appointment message is intentionally not copied to a new enquiry.
+    if (["name", "email", "phone", "service"].includes(e.target.name)) {
+      localStorage.setItem(
+        "tantu_contact_profile",
+        JSON.stringify({
+          name: updated.name,
+          email: updated.email,
+          phone: updated.phone,
+          service: updated.service,
+        })
+      );
+    }
   };
 
   // Validate inputs using simple JavaScript rules
@@ -48,7 +95,7 @@ function Contact() {
     return "";
   };
 
-  // Handle form submission and send data to Node.js + MongoDB backend
+  // Handle form submission and send data to the PHP API.
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatusMessage({ type: "", text: "" });
@@ -72,7 +119,7 @@ function Contact() {
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.message || "Could not submit your enquiry.");
+        throw new Error(result.message || result.error || "Could not submit your enquiry.");
       }
 
       setStatusMessage({
@@ -80,18 +127,27 @@ function Contact() {
         text: result.message || "Enquiry saved! Our master tailor will contact you shortly.",
       });
 
-      // Reset form fields after successful submission
+      // Keep reusable customer details while clearing the one-off appointment message.
       setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        service: "Bespoke Suit / Bandhgala",
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        service: formData.service,
         message: "",
       });
+      localStorage.setItem(
+        "tantu_contact_profile",
+        JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          service: formData.service,
+        })
+      );
     } catch (error) {
       setStatusMessage({
         type: "danger",
-        text: "Failed to submit enquiry. Please ensure the backend server and MongoDB are running.",
+        text: error.message || "Failed to submit enquiry. Check that the PHP API and MySQL are running.",
       });
     } finally {
       setIsSubmitting(false);
@@ -147,6 +203,13 @@ function Contact() {
           <div className="col-lg-7 fade-in-section">
             <div className="contact-form-card h-100">
               <h4 className="form-heading mb-3">Send an Enquiry</h4>
+
+              {user && !formData.phone && (
+                <p className="small text-muted" role="status">
+                  Your account does not have a phone number yet. Add it once and
+                  we’ll remember it for your next enquiry.
+                </p>
+              )}
 
               {/* Validation or Submission Alert */}
               {statusMessage.text && (

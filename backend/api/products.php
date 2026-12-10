@@ -5,10 +5,20 @@ require_once __DIR__ . "/../includes/helpers.php";
 
 // Helper to attach images to a product row
 function attachImages($pdo, &$product) {
-    $stmt = $pdo->prepare("SELECT image_path, is_primary FROM product_images WHERE product_id = ? ORDER BY is_primary DESC, id ASC");
+    decode_product_specifications($product);
+    $stmt = $pdo->prepare(
+        "SELECT image_path, variant_color, is_primary
+         FROM product_images WHERE product_id = ? ORDER BY is_primary DESC, id ASC"
+    );
     $stmt->execute([$product["id"]]);
     $imgs = $stmt->fetchAll();
     $product["images"] = array_column($imgs, "image_path");
+    $product["color_images"] = [];
+    foreach ($imgs as $image) {
+        if (!empty($image["variant_color"])) {
+            $product["color_images"][$image["variant_color"]] = $image["image_path"];
+        }
+    }
     if (empty($product["images"]) && !empty($product["image_path"])) {
         // fallback: not stored; keep primary from products table if present
     }

@@ -1,15 +1,19 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { useCart } from "../context/CartContext";
 import "./Register.css";
 
 // Register page: lets a new customer create an account.
 function Register() {
   const { register } = useAuth();
+  const { addItem } = useCart();
+  const location = useLocation();
   const navigate = useNavigate();
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [error, setError] = useState("");
@@ -20,8 +24,12 @@ function Register() {
     setError("");
 
     // Simple validation
-    if (!name.trim() || !email.trim() || !password.trim() || !confirm.trim()) {
+    if (!name.trim() || !email.trim() || !phone.trim() || !password.trim() || !confirm.trim()) {
       setError("Please fill in all fields.");
+      return;
+    }
+    if (phone.replace(/\D/g, "").length < 10) {
+      setError("Please enter a valid 10-digit phone number.");
       return;
     }
     if (password.length < 6) {
@@ -35,8 +43,23 @@ function Register() {
 
     setLoading(true);
     try {
-      await register(name.trim(), email.trim(), password);
-      navigate("/"); // go to Home after successful registration
+      await register(name.trim(), email.trim(), password, phone.trim());
+      const pendingItem = location.state?.pendingItem;
+      if (pendingItem?.product && pendingItem.size && pendingItem.colour) {
+        addItem(
+          pendingItem.product,
+          pendingItem.size,
+          pendingItem.colour,
+          Math.max(1, Number(pendingItem.quantity) || 1)
+        );
+      }
+      if (location.state?.returnTo === "/contact") {
+        navigate("/contact", {
+          state: { purchaseItems: location.state.purchaseItems },
+        });
+      } else {
+        navigate("/");
+      }
     } catch (err) {
       setError(err.message || "Registration failed. Please try again.");
     } finally {
@@ -53,6 +76,12 @@ function Register() {
               <p className="section-subtitle text-center">Join TANTU</p>
               <h2 className="section-title text-center">Create an Account</h2>
               <div className="gold-divider mx-auto"></div>
+
+              {location.state?.returnTo === "/contact" && (
+                <div className="alert alert-info" role="status">
+                  Create an account to continue with your selected product.
+                </div>
+              )}
 
               {error && (
                 <div className="alert alert-danger" role="alert">
@@ -87,6 +116,22 @@ function Register() {
                     placeholder="e.g., arjun@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
+                    required
+                  />
+                </div>
+
+                <div className="mb-3">
+                  <label htmlFor="regPhone" className="form-label">
+                    Phone Number *
+                  </label>
+                  <input
+                    type="tel"
+                    id="regPhone"
+                    className="form-control tantu-input"
+                    placeholder="e.g., 9876543210"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    maxLength={30}
                     required
                   />
                 </div>
@@ -131,7 +176,7 @@ function Register() {
               </form>
 
               <p className="auth-switch">
-                Already have an account? <Link to="/login">Login here</Link>
+                Already have an account? <Link to="/login" state={location.state}>Login here</Link>
               </p>
             </div>
           </div>

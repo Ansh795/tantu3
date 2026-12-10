@@ -1,19 +1,71 @@
 import React, { useEffect, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
-import localProducts from "../data/products";
-import { API_URL } from "../services/api";
+import { useAuth } from "../context/AuthContext";
+import { API_URL, productImageUrl } from "../services/api";
+import { uniqueCommaSeparatedValues } from "../utils/productOptions";
 import "./ProductDetails.css";
 
+const colourSwatches = {
+  "Heritage Green": "#245744",
+  Emerald: "#08734f",
+  Charcoal: "#454545",
+  Grey: "#858585",
+  Black: "#242321",
+  Ivory: "#f4efdf",
+  Gold: "#c5a15a",
+  Maroon: "#762f3d",
+  Champagne: "#dfc9a1",
+  "Champagne Beige": "#dfc9a1",
+  "Muted Gold": "#c5a15a",
+  Teal: "#137d7b",
+  Navy: "#26395b",
+  Burgundy: "#792d3c",
+  "Midnight Blue": "#202d4d",
+  "Light Grey": "#b7b9b8",
+  White: "#fff",
+  Blue: "#527ca9",
+  "Sky Blue": "#84b8dc",
+  "Light Blue": "#a5c9e6",
+  "Pale Pink": "#e6b3bd",
+  Beige: "#d8c6a5",
+  Crimson: "#a6283b",
+  "Grey/White": "linear-gradient(135deg, #777 0 50%, #fff 50%)",
+  "Blue/White": "linear-gradient(135deg, #4875a6 0 50%, #fff 50%)",
+  "Charcoal/Orange/White":
+    "linear-gradient(135deg, #292929 0 34%, #dc882e 34% 67%, #f5f2e9 67%)",
+  Brown: "#754b35",
+  Cream: "#f3ead6",
+  Purple: "#73528d",
+  "Ochre Check": "#b88a4d",
+  Silver: "#bdc2c7",
+  Multicolor:
+    "conic-gradient(#2c6e49, #e1b54a, #a3263e, #316ca5, #73528d, #2c6e49)",
+};
+
+function getColourSwatch(colour) {
+  return { background: colourSwatches[colour] || "#dedbd3" };
+}
+
+function findColourForImage(product, image) {
+  if (!product?.color_images) return "";
+  const target = productImageUrl(image);
+  const match = Object.entries(product.color_images).find(
+    ([, variantImage]) => productImageUrl(variantImage) === target
+  );
+  return match?.[0] || "";
+}
+
 // ProductDetails: Opens when a customer clicks a product card.
-// It reads the product id from the URL, fetches that product from the
-// Express + MongoDB backend, and lets the customer choose size, colour
+// It reads the product id from the URL, fetches that product from MySQL,
+// and lets the customer choose size, colour
 // and quantity before adding it to the cart.
 function ProductDetails() {
   // useParams() gives us the :id value from the URL (/product/:id)
   const { id } = useParams();
   const navigate = useNavigate();
   const { addItem } = useCart();
+  const { user } = useAuth();
 
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -28,8 +80,7 @@ function ProductDetails() {
   const [quantity, setQuantity] = useState(1);
   const [message, setMessage] = useState("");
 
-  // Fetch the selected product's information from the backend.
-  // If the backend is not running, fall back to the built-in catalogue.
+  // Fetch the selected product from the same database-backed catalogue.
   useEffect(() => {
     const fetchProduct = async () => {
       setLoading(true);
@@ -38,19 +89,14 @@ function ProductDetails() {
         const response = await fetch(
           API_URL(`products.php?id=${id}`)
         );
-        if (!response.ok) {
-          throw new Error("Product not found.");
-        }
         const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.error || data.message || "Product not found.");
+        }
         setProduct(data);
       } catch (err) {
-        // Backend unavailable -> look in the local catalogue instead
-        const local = localProducts.find((item) => item.id === id);
-        if (local) {
-          setProduct(local);
-        } else {
-          setError("Could not load this product. Please try again.");
-        }
+        setProduct(null);
+        setError(err.message || "Could not load this product. Please try again.");
       } finally {
         setLoading(false);
       }
@@ -65,9 +111,20 @@ function ProductDetails() {
         product.images && product.images.length > 0
           ? product.images[0]
           : product.image;
-      setActiveImage(first);
+      setActiveImage(productImageUrl(first));
+      setSize("");
+      setColour("");
+      setQuantity(1);
+      setMessage("");
     }
   }, [product]);
+
+  useEffect(() => {
+    const variantImage = product?.color_images?.[colour];
+    if (variantImage) {
+      setActiveImage(productImageUrl(variantImage));
+    }
+  }, [colour, product]);
 
   // Decide which sizes to show based on the product category
   const getSizes = (category) => {
@@ -78,16 +135,12 @@ function ProductDetails() {
     return ["XS", "S", "M", "L", "XL", "XXL"];
   };
 
-  // A small fixed colour palette shown as swatches
-  const colours = [
-    { name: "Heritage Green", hex: "#173D32" },
-    { name: "Champagne Beige", hex: "#E7DBC4" },
-    { name: "Charcoal", hex: "#292929" },
-    { name: "Muted Gold", hex: "#BD9B68" },
-  ];
-
   // Add to Cart: check that size and colour are selected first
   const handleAddToCart = (buyNow = false) => {
+    if (product.availability === "Out of Stock") {
+      setMessage("This product is currently out of stock.");
+      return;
+    }
     if (!size) {
       setMessage("Please select a size first.");
       return;
@@ -97,9 +150,28 @@ function ProductDetails() {
       return;
     }
     setMessage("");
+    const purchaseItems = [
+      {
+        name: product.name,
+        size,
+        colour,
+        qty: quantity,
+      },
+    ];
+    if (!user) {
+      navigate("/login", {
+        state: {
+          returnTo: "/contact",
+          pendingItem: { product, size, colour, quantity },
+          purchaseItems,
+        },
+      });
+      return;
+    }
+
     addItem(product, size, colour, quantity);
     if (buyNow) {
-      navigate("/cart");
+      navigate("/contact", { state: { purchaseItems } });
     } else {
       setMessage("Added to cart successfully.");
     }
@@ -133,7 +205,35 @@ function ProductDetails() {
     );
   }
 
-  const sizes = getSizes(product.category);
+  const configuredSizes = Array.isArray(product.sizes)
+    ? product.sizes
+    : (product.sizes || "").split(",");
+  const sizes = configuredSizes.map((value) => value.trim()).filter(Boolean);
+  const colours = uniqueCommaSeparatedValues(product.colors);
+  const specifications =
+    product.specifications &&
+    typeof product.specifications === "object" &&
+    !Array.isArray(product.specifications)
+      ? product.specifications
+      : {};
+  const specificationRows = [
+    ["Material & composition", specifications.materialDetails || product.fabric],
+    ["Buttons / hardware", specifications.buttonsHardware],
+    ["Collar / neckline & closure", specifications.necklineClosure],
+    ["Lining & construction", specifications.liningConstruction],
+    ["Fit & dimensions", specifications.fitDimensions],
+    ["Craftsmanship & finish", specifications.craftsmanship],
+    ["Care instructions", specifications.careInstructions],
+  ].filter(([, value]) => typeof value === "string" && value.trim());
+  const savedColourDetail = specifications.colourwayDetails?.[colour] || "";
+  const matchingColourPrefix = [
+    `${colour} shade option`,
+    `pattern option ${colour}`,
+  ].find((prefix) => savedColourDetail.toLowerCase().startsWith(prefix.toLowerCase()));
+  const selectedColourDetail = matchingColourPrefix
+    ? savedColourDetail.slice(matchingColourPrefix.length).replace(/^[;,:.\s-]+/, "")
+    : savedColourDetail ||
+      `Confirm the ${colour} fabric tone and trim against a physical swatch.`;
 
   return (
     <section className="pd-section section-padding">
@@ -143,12 +243,12 @@ function ProductDetails() {
           &larr; Back to Products
         </Link>
 
-        <div className="row g-5 align-items-start mt-2">
-          {/* Left: Product image gallery (5 professional photos) */}
+        <div className="row g-4 align-items-start mt-2">
+          {/* Left: Product image gallery */}
           <div className="col-lg-6 fade-in-section">
             <div className="pd-image-frame">
               <img
-                src={activeImage || product.image}
+                src={activeImage || productImageUrl(product.image)}
                 alt={product.name}
                 className="pd-image"
               />
@@ -163,13 +263,26 @@ function ProductDetails() {
                 <button
                   key={index}
                   type="button"
-                  className={`pd-thumb ${activeImage === img ? "active" : ""}`}
-                  onClick={() => setActiveImage(img)}
+                  className={`pd-thumb ${
+                    activeImage === productImageUrl(img) ? "active" : ""
+                  }`}
+                  onClick={() => {
+                    setActiveImage(productImageUrl(img));
+                    const selectedColour = findColourForImage(product, img);
+                    if (selectedColour) setColour(selectedColour);
+                  }}
                 >
-                  <img src={img} alt={`${product.name} view ${index + 1}`} />
+                  <img
+                    src={productImageUrl(img)}
+                    alt={`${product.name} view ${index + 1}`}
+                  />
                 </button>
               ))}
             </div>
+            <p className="pd-photo-note">
+              Licensed stock photography is illustrative; your bespoke garment
+              is made to your selected specifications.
+            </p>
           </div>
 
           {/* Right: Product information and choices */}
@@ -179,13 +292,16 @@ function ProductDetails() {
             <p className="pd-price">
               &#8377;{Number(product.price).toLocaleString("en-IN")}
             </p>
+            <p className={`pd-stock ${product.availability === "Out of Stock" ? "unavailable" : ""}`}>
+              {product.availability || "In Stock"}
+            </p>
             <p className="pd-desc">{product.description}</p>
 
             {/* Size selection */}
             <div className="pd-block">
               <h6 className="pd-label">Select Size</h6>
               <div className="d-flex flex-wrap gap-2">
-                {sizes.map((s) => (
+                {(sizes.length ? sizes : getSizes(product.category)).map((s) => (
                   <button
                     key={s}
                     type="button"
@@ -201,21 +317,24 @@ function ProductDetails() {
             {/* Colour selection */}
             <div className="pd-block">
               <h6 className="pd-label">Select Colour</h6>
-              <div className="d-flex flex-wrap gap-3">
-                {colours.map((c) => (
+              <div className="pd-colour-options" role="group" aria-label="Select colour">
+                {(colours.length
+                  ? colours
+                  : ["Heritage Green", "Champagne Beige", "Charcoal", "Muted Gold"]
+                ).map((c) => (
                   <button
-                    key={c.name}
+                    key={c}
                     type="button"
-                    title={c.name}
-                    className={`pd-swatch ${
-                      colour === c.name ? "selected" : ""
-                    }`}
-                    style={{ backgroundColor: c.hex }}
-                    onClick={() => setColour(c.name)}
-                  ></button>
+                    className={`pd-colour-option ${colour === c ? "selected" : ""}`}
+                    onClick={() => setColour(c)}
+                    aria-label={`Select ${c} colour`}
+                    aria-pressed={colour === c}
+                  >
+                    <span className="pd-colour-dot" style={getColourSwatch(c)} aria-hidden="true" />
+                    <span>{c}</span>
+                  </button>
                 ))}
               </div>
-              {colour && <small className="pd-colour-name">{colour}</small>}
             </div>
 
             {/* Quantity selector */}
@@ -238,6 +357,41 @@ function ProductDetails() {
               </div>
             </div>
 
+            <section className="pd-spec-card" aria-labelledby="pd-spec-title">
+              <h3 id="pd-spec-title">Product details</h3>
+              {Object.keys(specifications).length > 0 && (
+                <p className="pd-spec-status">
+                  {specifications.isSuggested === false
+                    ? "Atelier-confirmed specifications"
+                    : "Suggested specifications — confirm exact details with the atelier"}
+                </p>
+              )}
+              <dl className="pd-spec-grid">
+                <div>
+                  <dt>Size options</dt>
+                  <dd>{sizes.length ? sizes.join(" · ") : "Contact the atelier"}</dd>
+                </div>
+                <div className="pd-spec-wide">
+                  <dt>Selected colour details</dt>
+                  <dd className="pd-spec-colourways">
+                    {colour ? (
+                      <small>{selectedColourDetail}</small>
+                    ) : (
+                      <span className="pd-spec-prompt">
+                        Select a colour to view its details.
+                      </span>
+                    )}
+                  </dd>
+                </div>
+                {specificationRows.map(([label, value]) => (
+                  <div key={label} className="pd-spec-row">
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+
             {/* Feedback message */}
             {message && <p className="pd-message">{message}</p>}
 
@@ -247,6 +401,7 @@ function ProductDetails() {
                 type="button"
                 className="btn btn-tantu-primary"
                 onClick={() => handleAddToCart(false)}
+                disabled={product.availability === "Out of Stock"}
               >
                 Add to Cart
               </button>
@@ -254,6 +409,7 @@ function ProductDetails() {
                 type="button"
                 className="btn btn-tantu-gold"
                 onClick={() => handleAddToCart(true)}
+                disabled={product.availability === "Out of Stock"}
               >
                 Buy Now
               </button>

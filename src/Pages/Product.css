@@ -82,6 +82,18 @@
   font-size: 0.89rem;
 }
 
+.product-availability {
+  align-self: flex-start;
+  margin-bottom: 8px;
+  color: var(--heritage-green);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.product-availability.unavailable {
+  color: #a33b34;
+}
+
 .product-price {
   font-size: 1.2rem;
   font-weight: 700;

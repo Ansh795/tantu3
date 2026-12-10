@@ -23,6 +23,7 @@ import FAQs from "./Pages/FAQs";
 import CTA from "./Pages/CTA";
 import Login from "./Pages/Login";
 import Register from "./Pages/Register";
+import AdminPanel from "./Pages/AdminPanel";
 
 // Main App: React Router DOM gives every module its own page URL.
 function App() {
@@ -44,6 +45,7 @@ function App() {
               <Route path="/faqs" element={<FAQs />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
+              <Route path="/admin" element={<AdminPanel />} />
             </Route>
           </Routes>
         </BrowserRouter>

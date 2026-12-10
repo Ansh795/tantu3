@@ -1,11 +1,14 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { useCart } from "../context/CartContext";
 import "./Login.css";
 
 // Login page: lets a customer log in with email and password.
 function Login() {
   const { login } = useAuth();
+  const { addItem } = useCart();
+  const location = useLocation();
   const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
@@ -25,8 +28,28 @@ function Login() {
 
     setLoading(true);
     try {
-      await login(email.trim(), password);
-      navigate("/"); // go to Home after successful login
+      const data = await login(email.trim(), password);
+      if (data.user.role === "admin") {
+        navigate("/admin");
+        return;
+      }
+
+      const pendingItem = location.state?.pendingItem;
+      if (pendingItem?.product && pendingItem.size && pendingItem.colour) {
+        addItem(
+          pendingItem.product,
+          pendingItem.size,
+          pendingItem.colour,
+          Math.max(1, Number(pendingItem.quantity) || 1)
+        );
+      }
+      if (location.state?.returnTo === "/contact") {
+        navigate("/contact", {
+          state: { purchaseItems: location.state.purchaseItems },
+        });
+      } else {
+        navigate("/");
+      }
     } catch (err) {
       setError(err.message || "Login failed. Please try again.");
     } finally {
@@ -43,6 +66,12 @@ function Login() {
               <p className="section-subtitle text-center">Welcome Back</p>
               <h2 className="section-title text-center">Login to TANTU</h2>
               <div className="gold-divider mx-auto"></div>
+
+              {location.state?.returnTo === "/contact" && (
+                <div className="alert alert-info" role="status">
+                  Log in to continue with your selected product.
+                </div>
+              )}
 
               {error && (
                 <div className="alert alert-danger" role="alert">
@@ -92,7 +121,7 @@ function Login() {
 
               <p className="auth-switch">
                 Don't have an account?{" "}
-                <Link to="/register">Create one here</Link>
+                <Link to="/register" state={location.state}>Create one here</Link>
               </p>
             </div>
           </div>
