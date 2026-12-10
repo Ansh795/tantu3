@@ -17,7 +17,6 @@ import Product from "./Pages/Product";
 import ProductDetails from "./Pages/ProductDetails";
 import Cart from "./Pages/Cart";
 import Gallery from "./Pages/Gallery";
-import Testimonials from "./Pages/Testimonials";
 import Contact from "./Pages/Contact";
 import FAQs from "./Pages/FAQs";
 import CTA from "./Pages/CTA";
@@ -40,7 +39,6 @@ function App() {
               <Route path="/product/:id" element={<ProductDetails />} />
               <Route path="/cart" element={<Cart />} />
               <Route path="/gallery" element={<Gallery />} />
-              <Route path="/testimonials" element={<Testimonials />} />
               <Route path="/contact" element={<><Contact /><CTA /></>} />
               <Route path="/faqs" element={<FAQs />} />
               <Route path="/login" element={<Login />} />

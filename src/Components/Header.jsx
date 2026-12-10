@@ -23,7 +23,6 @@ function Header() {
     { label: "Services", path: "/services" },
     { label: "Products", path: "/products" },
     { label: "Gallery", path: "/gallery" },
-    { label: "Testimonials", path: "/testimonials" },
     { label: "FAQs", path: "/faqs" },
     { label: "Contact", path: "/contact" },
   ];

@@ -57,6 +57,26 @@ test("renders the storefront and loads database products", async () => {
   expect(await screen.findByText("Royal Heritage Bandhgala Suit")).toBeInTheDocument();
 });
 
+test("home More Info opens the About page with mission and vision", () => {
+  render(<App />);
+
+  fireEvent.click(screen.getAllByRole("link", { name: "Home" })[0]);
+  fireEvent.click(screen.getByRole("link", { name: "More Info" }));
+
+  expect(screen.getByRole("heading", { name: "The story behind TANTU" })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "Our mission & vision" })).toBeInTheDocument();
+  expect(screen.getByText("The goals behind every stitch")).toBeInTheDocument();
+});
+
+test("shows testimonials on Home without a standalone navigation page", () => {
+  render(<App />);
+  fireEvent.click(screen.getAllByRole("link", { name: "Home" })[0]);
+
+  expect(screen.getByRole("heading", { name: "Words From Our Patrons" })).toBeInTheDocument();
+  expect(screen.getByText(/My wedding Sherwani fit flawlessly/)).toBeInTheDocument();
+  expect(screen.queryByRole("link", { name: "Testimonials" })).not.toBeInTheDocument();
+});
+
 test("opens a product photo in the gallery lightbox", async () => {
   render(<App />);
   fireEvent.click(screen.getAllByRole("link", { name: "Gallery" })[0]);
