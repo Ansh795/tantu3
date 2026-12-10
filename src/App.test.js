@@ -77,6 +77,32 @@ test("shows testimonials on Home without a standalone navigation page", () => {
   expect(screen.queryByRole("link", { name: "Testimonials" })).not.toBeInTheDocument();
 });
 
+test("shows photo-led services with matching product navigation", () => {
+  render(<App />);
+  fireEvent.click(screen.getAllByRole("link", { name: "Services" })[0]);
+
+  expect(screen.getByRole("heading", { name: "Our Tailoring Services" })).toBeInTheDocument();
+  expect(screen.getByRole("img", { name: "A tailor carefully working on a garment" })).toBeInTheDocument();
+  expect(screen.getAllByRole("link", { name: "Book a Consultation" }).length).toBeGreaterThan(0);
+  expect(screen.queryByText("Enquire", { exact: true })).not.toBeInTheDocument();
+});
+
+test("service card opens the matching products", async () => {
+  render(<App />);
+  fireEvent.click(screen.getAllByRole("link", { name: "Services" })[0]);
+  fireEvent.click(
+    screen.getByRole("link", {
+      name: "View products for Bespoke Suits & Bandhgalas",
+    })
+  );
+
+  expect(
+    await screen.findByText("Bespoke Suits & Bandhgalas", { exact: true })
+  ).toBeInTheDocument();
+  expect(await screen.findByText("Royal Heritage Bandhgala Suit")).toBeInTheDocument();
+  expect(screen.queryByText("Chambray Egyptian Cotton Shirt")).not.toBeInTheDocument();
+});
+
 test("opens a product photo in the gallery lightbox", async () => {
   render(<App />);
   fireEvent.click(screen.getAllByRole("link", { name: "Gallery" })[0]);

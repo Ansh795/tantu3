@@ -53,6 +53,10 @@ function Register() {
           Math.max(1, Number(pendingItem.quantity) || 1)
         );
       }
+      if (location.state?.returnTo === "/cart") {
+        navigate("/cart");
+        return;
+      }
       if (location.state?.returnTo === "/contact") {
         navigate("/contact", {
           state: { purchaseItems: location.state.purchaseItems },
@@ -77,7 +81,7 @@ function Register() {
               <h2 className="section-title text-center">Create an Account</h2>
               <div className="gold-divider mx-auto"></div>
 
-              {location.state?.returnTo === "/contact" && (
+              {["/cart", "/contact"].includes(location.state?.returnTo) && (
                 <div className="alert alert-info" role="status">
                   Create an account to continue with your selected product.
                 </div>

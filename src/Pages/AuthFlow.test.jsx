@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "../context/AuthContext";
 import { CartProvider } from "../context/CartContext";
-import Contact from "./Contact";
+import Cart from "./Cart";
 import Login from "./Login";
 import ProductDetails from "./ProductDetails";
 import Register from "./Register";
@@ -22,7 +22,7 @@ const product = {
   availability: "In Stock",
 };
 
-test("guest purchase continues through login to contact with the selected item", async () => {
+test("guest product selection continues through login to the cart", async () => {
   localStorage.clear();
   global.fetch = jest.fn((url) => {
     if (url.includes("products.php?id=")) {
@@ -57,7 +57,7 @@ test("guest purchase continues through login to contact with the selected item",
           <Routes>
             <Route path="/product/:id" element={<ProductDetails />} />
             <Route path="/login" element={<Login />} />
-            <Route path="/contact" element={<Contact />} />
+            <Route path="/cart" element={<Cart />} />
           </Routes>
         </MemoryRouter>
       </CartProvider>
@@ -79,14 +79,10 @@ test("guest purchase continues through login to contact with the selected item",
   fireEvent.click(screen.getByRole("button", { name: "Login" }));
 
   await waitFor(() => {
-    expect(screen.getByRole("heading", { name: "Book Your Fitting & Contact Us" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Shopping Cart" })).toBeInTheDocument();
   });
-  expect(screen.getByLabelText("Customer Name *")).toHaveValue("Meera Shah");
-  expect(screen.getByLabelText("Email Address *")).toHaveValue("meera@example.com");
-  expect(screen.getByLabelText("Phone Number *")).toHaveValue("9876543210");
-  expect(screen.getByLabelText("Message / Preferred Date *")).toHaveValue(
-    "Navy Tailored Jacket — Size: S, Colour: Navy, Quantity: 1"
-  );
+  expect(screen.getByText("Navy Tailored Jacket")).toBeInTheDocument();
+  expect(screen.getByText(/Size: S.*Colour: Navy/)).toBeInTheDocument();
   await waitFor(() => {
     expect(JSON.parse(localStorage.getItem("tantu_cart"))).toEqual([
       expect.objectContaining({
@@ -100,7 +96,56 @@ test("guest purchase continues through login to contact with the selected item",
   });
 });
 
-test("new account registration continues to contact with the selected product", async () => {
+test("signed-in customer can add a selected product to the cart", async () => {
+  localStorage.clear();
+  localStorage.setItem(
+    "tantu_user",
+    JSON.stringify({
+      id: 8,
+      name: "Meera Shah",
+      email: "meera@example.com",
+      role: "customer",
+    })
+  );
+  global.fetch = jest.fn(() =>
+    Promise.resolve({
+      ok: true,
+      json: () => Promise.resolve(product),
+    })
+  );
+
+  render(
+    <AuthProvider>
+      <CartProvider>
+        <MemoryRouter initialEntries={["/product/12"]}>
+          <Routes>
+            <Route path="/product/:id" element={<ProductDetails />} />
+            <Route path="/cart" element={<Cart />} />
+          </Routes>
+        </MemoryRouter>
+      </CartProvider>
+    </AuthProvider>
+  );
+
+  await screen.findByAltText("Navy Tailored Jacket");
+  fireEvent.click(screen.getByRole("button", { name: "S" }));
+  fireEvent.click(screen.getByRole("button", { name: "Select Navy colour" }));
+  expect(screen.queryByRole("button", { name: "Buy Now" })).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Add to Cart" }));
+
+  expect(await screen.findByText("Added to cart successfully.")).toBeInTheDocument();
+  expect(JSON.parse(localStorage.getItem("tantu_cart"))).toEqual([
+    expect.objectContaining({
+      id: 12,
+      name: "Navy Tailored Jacket",
+      size: "S",
+      colour: "Navy",
+      qty: 1,
+    }),
+  ]);
+});
+
+test("new account registration continues to the cart with the selected product", async () => {
   localStorage.clear();
   global.fetch = jest.fn(() =>
     Promise.resolve({
@@ -124,10 +169,6 @@ test("new account registration continues to contact with the selected product", 
     colour: "Beige",
     quantity: 2,
   };
-  const purchaseItems = [
-    { name: product.name, size: "M", colour: "Beige", qty: 2 },
-  ];
-
   render(
     <AuthProvider>
       <CartProvider>
@@ -135,13 +176,13 @@ test("new account registration continues to contact with the selected product", 
           initialEntries={[
             {
               pathname: "/register",
-              state: { returnTo: "/contact", pendingItem, purchaseItems },
+              state: { returnTo: "/cart", pendingItem },
             },
           ]}
         >
           <Routes>
             <Route path="/register" element={<Register />} />
-            <Route path="/contact" element={<Contact />} />
+            <Route path="/cart" element={<Cart />} />
           </Routes>
         </MemoryRouter>
       </CartProvider>
@@ -166,14 +207,10 @@ test("new account registration continues to contact with the selected product", 
   fireEvent.click(screen.getByRole("button", { name: "Register" }));
 
   await waitFor(() => {
-    expect(screen.getByRole("heading", { name: "Book Your Fitting & Contact Us" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Shopping Cart" })).toBeInTheDocument();
   });
-  expect(screen.getByLabelText("Customer Name *")).toHaveValue("Asha Rao");
-  expect(screen.getByLabelText("Email Address *")).toHaveValue("asha@example.com");
-  expect(screen.getByLabelText("Phone Number *")).toHaveValue("9988776655");
-  expect(screen.getByLabelText("Message / Preferred Date *")).toHaveValue(
-    "Navy Tailored Jacket — Size: M, Colour: Beige, Quantity: 2"
-  );
+  expect(screen.getByText("Navy Tailored Jacket")).toBeInTheDocument();
+  expect(screen.getByText(/Size: M.*Colour: Beige/)).toBeInTheDocument();
   await waitFor(() => {
     expect(JSON.parse(localStorage.getItem("tantu_cart"))).toEqual([
       expect.objectContaining({

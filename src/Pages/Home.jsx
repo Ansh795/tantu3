@@ -28,9 +28,6 @@ function Home() {
                 <Link to="/products" className="btn btn-tantu-gold">
                   Explore Collection
                 </Link>
-                <Link to="/contact" className="btn btn-hero-outline">
-                  Book an Appointment
-                </Link>
                 <Link to="/about" className="btn btn-hero-outline">
                   More Info
                 </Link>

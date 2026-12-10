@@ -1,16 +1,38 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { API_URL, productImageUrl } from "../services/api";
 import "./Product.css";
+
+const serviceProductFilters = {
+  suits: {
+    label: "Bespoke Suits & Bandhgalas",
+    categoryKeywords: ["suit", "jacket"],
+  },
+  "shirts-kurtas": {
+    label: "Custom Shirts & Kurtas",
+    categoryKeywords: ["shirt", "ethnic wear"],
+  },
+  wedding: {
+    label: "Wedding & Sherwani Couture",
+    categoryKeywords: ["wedding wear", "ethnic suit"],
+    productKeywords: ["sherwani", "achkan"],
+  },
+  alterations: {
+    label: "Precision Alterations",
+    excludeCategoryKeywords: ["accessor"],
+  },
+};
 
 // Product Module: Loads tailoring products from the PHP + MySQL catalogue.
 // Cards are clickable and open a separate Product Details page (Amazon/Flipkart style).
 function Product() {
+  const [searchParams] = useSearchParams();
   const [products, setProducts] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [search, setSearch] = useState(""); // search box text
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const serviceFilter = serviceProductFilters[searchParams.get("service")];
 
   // Never substitute local demo data: the catalogue must reflect MySQL.
   const fetchProducts = async () => {
@@ -50,7 +72,23 @@ function Product() {
       text === "" ||
       item.name.toLowerCase().includes(text) ||
       item.category.toLowerCase().includes(text);
-    return matchesCategory && matchesSearch;
+    const category = String(item.category || "").toLowerCase();
+    const productText =
+      `${item.name || ""} ${item.description || ""}`.toLowerCase();
+    const categoryKeywords = serviceFilter?.categoryKeywords || [];
+    const productKeywords = serviceFilter?.productKeywords || [];
+    const excludedCategoryKeywords =
+      serviceFilter?.excludeCategoryKeywords || [];
+    const matchesService =
+      !serviceFilter ||
+      (!excludedCategoryKeywords.some((keyword) =>
+        category.includes(keyword)
+      ) &&
+        (categoryKeywords.length === 0 && productKeywords.length === 0
+          ? true
+          : categoryKeywords.some((keyword) => category.includes(keyword)) ||
+            productKeywords.some((keyword) => productText.includes(keyword))));
+    return matchesCategory && matchesSearch && matchesService;
   });
 
   return (
@@ -65,6 +103,16 @@ function Product() {
             live product database. Click any product to view its details.
           </p>
         </div>
+
+        {!loading && !error && serviceFilter && (
+          <div className="product-service-filter">
+            <p className="mb-0">
+              Showing products related to{" "}
+              <strong>{serviceFilter.label}</strong>
+            </p>
+            <Link to="/products">View all products</Link>
+          </div>
+        )}
 
         {/* Search + Category filters (only when products are loaded) */}
         {!loading && !error && products.length > 0 && (

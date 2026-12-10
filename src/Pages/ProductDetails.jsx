@@ -136,7 +136,7 @@ function ProductDetails() {
   };
 
   // Add to Cart: check that size and colour are selected first
-  const handleAddToCart = (buyNow = false) => {
+  const handleAddToCart = () => {
     if (product.availability === "Out of Stock") {
       setMessage("This product is currently out of stock.");
       return;
@@ -150,31 +150,18 @@ function ProductDetails() {
       return;
     }
     setMessage("");
-    const purchaseItems = [
-      {
-        name: product.name,
-        size,
-        colour,
-        qty: quantity,
-      },
-    ];
     if (!user) {
       navigate("/login", {
         state: {
-          returnTo: "/contact",
+          returnTo: "/cart",
           pendingItem: { product, size, colour, quantity },
-          purchaseItems,
         },
       });
       return;
     }
 
     addItem(product, size, colour, quantity);
-    if (buyNow) {
-      navigate("/contact", { state: { purchaseItems } });
-    } else {
-      setMessage("Added to cart successfully.");
-    }
+    setMessage("Added to cart successfully.");
   };
 
   if (loading) {
@@ -400,18 +387,10 @@ function ProductDetails() {
               <button
                 type="button"
                 className="btn btn-tantu-primary"
-                onClick={() => handleAddToCart(false)}
+                onClick={handleAddToCart}
                 disabled={product.availability === "Out of Stock"}
               >
                 Add to Cart
-              </button>
-              <button
-                type="button"
-                className="btn btn-tantu-gold"
-                onClick={() => handleAddToCart(true)}
-                disabled={product.availability === "Out of Stock"}
-              >
-                Buy Now
               </button>
             </div>
           </div>
