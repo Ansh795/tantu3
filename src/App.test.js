@@ -115,6 +115,23 @@ test("opens a product photo in the gallery lightbox", async () => {
   expect(screen.getByRole("dialog", { name: "Royal Heritage Bandhgala Suit" })).toBeInTheDocument();
 });
 
+test("filters gallery photos by collection", async () => {
+  render(<App />);
+  fireEvent.click(screen.getAllByRole("link", { name: "Gallery" })[0]);
+
+  await screen.findByRole("button", {
+    name: "View Royal Heritage Bandhgala Suit",
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Shirts" }));
+
+  expect(
+    screen.getByRole("button", { name: "View Chambray Egyptian Cotton Shirt" })
+  ).toBeInTheDocument();
+  expect(
+    screen.queryByRole("button", { name: "View Royal Heritage Bandhgala Suit" })
+  ).not.toBeInTheDocument();
+});
+
 test("validates contact form and submits enquiry", async () => {
   render(<App />);
   fireEvent.click(screen.getAllByRole("link", { name: "Products" })[0]);

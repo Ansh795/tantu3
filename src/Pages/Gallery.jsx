@@ -5,8 +5,18 @@ import "./Gallery.css";
 function Gallery() {
   const [products, setProducts] = useState([]);
   const [selectedImage, setSelectedImage] = useState(null);
+  const [activeCategory, setActiveCategory] = useState("All");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
+  const categories = [
+    "All",
+    ...new Set(products.map((product) => product.category).filter(Boolean)),
+  ];
+  const visibleProducts =
+    activeCategory === "All"
+      ? products
+      : products.filter((product) => product.category === activeCategory);
 
   const fetchProducts = async () => {
     setLoading(true);
@@ -48,14 +58,23 @@ function Gallery() {
   return (
     <section id="gallery" className="gallery-section section-padding">
       <div className="container">
-        <div className="text-center mb-5 fade-in-section">
-          <p className="section-subtitle">Collection</p>
-          <h2 className="section-title">Gallery</h2>
-          <div className="gold-divider mx-auto"></div>
+        <div className="gallery-intro fade-in-section">
+          <div className="gallery-intro-copy">
+            <p className="section-subtitle">The TANTU journal</p>
+            <h1 className="gallery-title">Gallery</h1>
+            <p className="gallery-description">
+              A closer look at considered details, timeless silhouettes, and
+              the art of dressing like yourself.
+            </p>
+          </div>
+          <p className="gallery-count">
+            <span>{products.length.toString().padStart(2, "0")}</span>
+            <span>pieces in the collection</span>
+          </p>
         </div>
 
         {loading && (
-          <div className="text-center py-5">
+          <div className="gallery-state text-center py-5">
             <div className="spinner-border text-success" role="status">
               <span className="visually-hidden">Loading gallery...</span>
             </div>
@@ -77,35 +96,73 @@ function Gallery() {
         )}
 
         {!loading && !error && products.length === 0 && (
-          <div className="text-center py-5 text-muted">
-            <p>No products available.</p>
+          <div className="gallery-state text-center py-5">
+            <p className="mb-0">No pieces to show just yet.</p>
           </div>
         )}
 
         {!loading && !error && products.length > 0 && (
-          <div className="row g-4">
-            {products.map((product) => (
-              <div key={product.id} className="col-sm-6 col-lg-4 fade-in-section">
-                <button
-                  type="button"
-                  className="gallery-photo"
-                  onClick={() =>
-                    setSelectedImage({
-                      src: productImageUrl(product.image),
-                      name: product.name,
-                    })
-                  }
-                  aria-label={`View ${product.name}`}
-                >
-                  <img
-                    src={productImageUrl(product.image)}
-                    alt={product.name}
-                    className="gallery-photo-img"
-                  />
-                </button>
+          <>
+            <div className="gallery-toolbar">
+              <p className="gallery-results" aria-live="polite">
+                Showing <strong>{visibleProducts.length}</strong>{" "}
+                {visibleProducts.length === 1 ? "piece" : "pieces"}
+              </p>
+              <div className="gallery-filters" aria-label="Filter by collection">
+                {categories.map((category) => (
+                  <button
+                    type="button"
+                    key={category}
+                    className={`gallery-filter${
+                      activeCategory === category ? " is-active" : ""
+                    }`}
+                    onClick={() => setActiveCategory(category)}
+                    aria-pressed={activeCategory === category}
+                  >
+                    {category}
+                  </button>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+
+            <div className="gallery-grid">
+              {visibleProducts.map((product, index) => (
+                <article
+                  key={product.id}
+                  className={`gallery-item gallery-item-${(index % 6) + 1}`}
+                >
+                  <button
+                    type="button"
+                    className="gallery-photo"
+                    onClick={() =>
+                      setSelectedImage({
+                        src: productImageUrl(product.image),
+                        name: product.name,
+                        category: product.category,
+                      })
+                    }
+                    aria-label={`View ${product.name}`}
+                  >
+                    <img
+                      src={productImageUrl(product.image)}
+                      alt={product.name}
+                      className="gallery-photo-img"
+                      loading="lazy"
+                    />
+                    <span className="gallery-photo-caption">
+                      <span className="gallery-photo-category">
+                        {product.category || "TANTU collection"}
+                      </span>
+                      <span className="gallery-photo-name">{product.name}</span>
+                    </span>
+                    <span className="gallery-photo-open" aria-hidden="true">
+                      &#8599;
+                    </span>
+                  </button>
+                </article>
+              ))}
+            </div>
+          </>
         )}
       </div>
 
@@ -131,6 +188,12 @@ function Gallery() {
             className="gallery-lightbox-img"
             onClick={(event) => event.stopPropagation()}
           />
+          <div className="gallery-lightbox-caption">
+            {selectedImage.category && (
+              <span>{selectedImage.category}</span>
+            )}
+            <p>{selectedImage.name}</p>
+          </div>
         </div>
       )}
     </section>
