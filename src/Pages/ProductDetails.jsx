@@ -80,15 +80,16 @@ function ProductDetails() {
   const [quantity, setQuantity] = useState(1);
   const [message, setMessage] = useState("");
 
-  // Fetch the selected product from the same database-backed catalogue.
+   // Fetch the selected product from the same database-backed catalogue.
   useEffect(() => {
+    if (!id) return;
     const fetchProduct = async () => {
       setLoading(true);
       setError("");
       try {
-        const response = await fetch(
-          API_URL(`products.php?id=${id}`)
-        );
+         const response = await fetch(
+           API_URL(`products/${id}`)
+         );
         const data = await response.json();
         if (!response.ok) {
           throw new Error(data.error || data.message || "Product not found.");
@@ -252,6 +253,11 @@ function ProductDetails() {
                 alt={product.name}
                 className="pd-image"
               />
+              {colour && (
+                <span className="pd-active-colour-pill">
+                  Colourway: {colour}
+                </span>
+              )}
             </div>
 
             {/* Thumbnail gallery */}
@@ -413,6 +419,21 @@ function ProductDetails() {
               >
                 Buy Now
               </button>
+            </div>
+
+            <div className="pd-atelier-perks">
+              <div>
+                <strong>28-Point Fit</strong>
+                <span>Cut to your measurements</span>
+              </div>
+              <div>
+                <strong>2 Trial Fittings</strong>
+                <span>Included before delivery</span>
+              </div>
+              <div>
+                <strong>Atelier Craft</strong>
+                <span>Finished by master cutters</span>
+              </div>
             </div>
           </div>
         </div>

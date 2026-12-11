@@ -7,16 +7,16 @@ require_once __DIR__ . "/../includes/helpers.php";
 if ($_SERVER["REQUEST_METHOD"] === "GET") {
     $sid = $_GET["session_id"] ?? "";
     if ($sid === "") json(["error" => "session_id required"], 400);
-    $stmt = $pdo->prepare("SELECT c.id, c.product_id, c.size, c.color, c.quantity, p.name, p.price, p.image_path AS image FROM cart c JOIN products p ON c.product_id = p.id WHERE c.session_id = ?");
+    $stmt = $pdo->prepare("SELECT c.id, c.product_id, c.size, c.color, c.quantity, p.name, p.price FROM cart c JOIN products p ON c.product_id = p.id WHERE c.session_id = ?");
     // image from product_images primary
     $stmt->execute([$sid]);
     $rows = $stmt->fetchAll();
     // attach primary image
     foreach ($rows as &$r) {
-        $is = $pdo->prepare("SELECT image_path FROM product_images WHERE product_id = ? AND is_primary = 1 LIMIT 1");
+        $is = $pdo->prepare("SELECT image_path FROM product_images WHERE product_id = ? ORDER BY is_primary DESC, id ASC LIMIT 1");
         $is->execute([$r["product_id"]]);
         $img = $is->fetch();
-        if ($img) $r["image"] = $img["image_path"];
+        $r["image"] = $img ? $img["image_path"] : null;
     }
     json($rows);
 }

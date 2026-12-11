@@ -59,6 +59,11 @@ export function CartProvider({ children }) {
     setItems((prev) => prev.map((it, i) => (i === index ? { ...it, qty } : it)));
   };
 
+  // Remove all items from the cart
+  const clearCart = () => {
+    setItems([]);
+  };
+
   // Total number of items (for the Header badge)
   const count = items.reduce((sum, it) => sum + it.qty, 0);
   // Total price of everything in the cart
@@ -66,7 +71,7 @@ export function CartProvider({ children }) {
 
   return (
     <CartContext.Provider
-      value={{ items, addItem, removeItem, updateQty, count, total }}
+      value={{ items, addItem, removeItem, updateQty, clearCart, count, total }}
     >
       {children}
     </CartContext.Provider>

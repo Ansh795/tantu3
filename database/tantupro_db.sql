@@ -372,27 +372,7 @@ INSERT INTO faqs (question, answer, sort_order) VALUES ('Do you handle urgent al
 INSERT INTO faqs (question, answer, sort_order) VALUES ('Do I need an appointment?', 'Walk-ins are welcome, though booking an appointment ensures dedicated time with our master cutter.', 5);
 
 -- Default admin account: email=admin@tantu.com  password=admin123
-INSERT INTO users (name, email, password, role) VALUES ('TANTU Admin', 'admin@tantu.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin');
+INSERT INTO users (name, email, password, role) VALUES ('TANTU Admin', 'admin@tantu.com', '$2y$10$4ZCV5VutoRAHmc28ff6OOefmNDwGJglMYg/qPRQvHaZb1Y/JSd9iW', 'admin');
 
-UPDATE product_images AS image
-JOIN products AS product ON product.id = image.product_id
-JOIN categories AS category ON category.id = product.category_id
-SET image.image_path = CASE category.slug
-  WHEN 'ethnic-suits' THEN '/images/product-nehru.jpg'
-  WHEN 'wedding-wear' THEN '/images/product-sherwani.svg'
-  WHEN 'bespoke-suits' THEN '/images/product-suit.jpg'
-  WHEN 'shirts' THEN '/images/product-shirt.jpg'
-  WHEN 'ethnic-wear' THEN '/images/product-kurta.jpg'
-  WHEN 'jackets' THEN '/images/product-nehru.jpg'
-  WHEN 'accessories' THEN CASE
-    WHEN product.name LIKE '%Pocket Square%' THEN '/images/product-pocketsquare.svg'
-    WHEN product.name LIKE '%Necktie%' THEN '/images/product-tie.svg'
-    WHEN product.name LIKE '%Cufflinks%' THEN '/images/product-cufflinks.svg'
-    WHEN product.name LIKE '%Stole%' THEN '/images/product-stole.svg'
-    ELSE '/images/accessories-5.svg'
-  END
-  ELSE image.image_path
-END
-WHERE image.is_primary = 1;
-
+-- Note: Run database/assign_product_photos.sql after importing to attach the 105 Pexels colourway photos and specifications.
 -- End of file

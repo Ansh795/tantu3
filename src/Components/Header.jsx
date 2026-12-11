@@ -29,12 +29,37 @@ function Header() {
 
   return (
     <header className="tantu-header sticky-top">
+      <div className="tantu-topbar">
+        <div className="container d-flex justify-content-between align-items-center">
+          <span>Bespoke Indian Atelier Since 1989 &bull; 28-Point Personal Fit</span>
+          <span className="d-none d-md-inline">Complimentary Trial Fittings &bull; Vadodara Atelier</span>
+        </div>
+      </div>
       <nav className="navbar navbar-expand-lg navbar-dark">
         <div className="container">
           {/* Brand Logo — clicking it always returns to the Home page */}
           <Link className="navbar-brand tantu-brand" to="/" onClick={closeMenu}>
-            <span className="brand-main">TANTU</span>
-            <span className="brand-tagline">The Art of Tailoring</span>
+            <svg className="brand-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="24" cy="24" r="21" stroke="currentColor" strokeWidth="1.5"/>
+              {/* Measuring tape wrapped around */}
+              <path d="M8 24 C8 15.2 15.2 8 24 8 C32.8 8 40 15.2 40 24" stroke="currentColor" strokeWidth="1.5" strokeDasharray="8 4" opacity="0.6"/>
+              <path d="M24 8 V40" stroke="currentColor" strokeWidth="1.5" strokeDasharray="6 6" opacity="0.6"/>
+              {/* Tailor scissors */}
+              <g transform="translate(24, 24) rotate(-15)">
+                <ellipse cx="-6" cy="-6" rx="5" ry="9" fill="none" stroke="currentColor" strokeWidth="2"/>
+                <ellipse cx="6" cy="-6" rx="5" ry="9" fill="none" stroke="currentColor" strokeWidth="2"/>
+                <path d="M-6 3 L-10 14 M6 3 L10 14" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                <circle cx="-6" cy="-6" r="2" fill="currentColor"/>
+                <circle cx="6" cy="-6" r="2" fill="currentColor"/>
+              </g>
+              {/* Thread/needle accent */}
+              <path d="M14 38 Q24 42 34 38" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity="0.5"/>
+              <circle cx="24" cy="38" r="1.5" fill="currentColor" opacity="0.5"/>
+            </svg>
+            <span className="brand-text">
+              <span className="brand-main">TANTU</span>
+              <span className="brand-tagline">The Art of Tailoring</span>
+            </span>
           </Link>
 
           <button
@@ -52,7 +77,7 @@ function Header() {
             className={`collapse navbar-collapse ${menuOpen ? "show" : ""}`}
             id="tantuNavbar"
           >
-            <ul className="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+            <ul className="navbar-nav ms-auto align-items-lg-center gap-lg-1">
               {navItems.map((item) => (
                 <li className="nav-item" key={item.path}>
                   <NavLink
@@ -96,6 +121,21 @@ function Header() {
                   className="nav-link cart-link"
                   onClick={closeMenu}
                 >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <path d="M16 10a4 4 0 0 1-8 0" />
+                  </svg>
                   Cart
                   <span className="cart-badge">{count}</span>
                 </Link>
@@ -104,11 +144,11 @@ function Header() {
               {/* Login / Logout */}
               <li className="nav-item mt-2 mt-lg-0">
                 {user ? (
-                  <span className="nav-link d-flex align-items-center gap-2">
-                    Hi, {user.name}
+                  <span className="nav-user-pill">
+                    <span className="nav-user-name">Hi, {user.name}</span>
                     <button
                       type="button"
-                      className="btn btn-tantu-nav btn-sm"
+                      className="btn btn-tantu-nav-outline btn-sm"
                       onClick={() => {
                         logout();
                         closeMenu();
@@ -120,7 +160,7 @@ function Header() {
                 ) : (
                   <Link
                     to="/login"
-                    className="btn btn-tantu-nav"
+                    className="btn btn-tantu-nav-outline"
                     onClick={closeMenu}
                   >
                     Login

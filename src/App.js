@@ -16,6 +16,7 @@ import Services from "./Pages/Services";
 import Product from "./Pages/Product";
 import ProductDetails from "./Pages/ProductDetails";
 import Cart from "./Pages/Cart";
+import Payment from "./Pages/Payment";
 import Gallery from "./Pages/Gallery";
 import Contact from "./Pages/Contact";
 import FAQs from "./Pages/FAQs";
@@ -29,7 +30,7 @@ function App() {
   return (
     <AuthProvider>
       <CartProvider>
-        <BrowserRouter>
+        <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
           <Routes>
             <Route element={<Layout />}>
               <Route path="/" element={<Home />} />
@@ -37,8 +38,9 @@ function App() {
               <Route path="/services" element={<Services />} />
               <Route path="/products" element={<Product />} />
               <Route path="/product/:id" element={<ProductDetails />} />
-              <Route path="/cart" element={<Cart />} />
-              <Route path="/gallery" element={<Gallery />} />
+            <Route path="/cart" element={<Cart />} />
+            <Route path="/payment" element={<Payment />} />
+            <Route path="/gallery" element={<Gallery />} />
               <Route path="/contact" element={<><Contact /><CTA /></>} />
               <Route path="/faqs" element={<FAQs />} />
               <Route path="/login" element={<Login />} />

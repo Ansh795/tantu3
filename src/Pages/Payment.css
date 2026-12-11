@@ -1,0 +1,126 @@
+/* Payment Page Styles */
+.payment-section {
+  min-height: 60vh;
+}
+
+.payment-success-card {
+  border: none;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  border-radius: 16px;
+}
+
+.success-icon {
+  animation: scaleIn 0.5s ease-out;
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.order-summary {
+  border: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+}
+
+.order-summary .card-header {
+  border-bottom: 1px solid rgba(201, 154, 62, 0.2);
+  border-radius: 12px 12px 0 0 !important;
+}
+
+.order-summary .card-body {
+  padding: 1.5rem;
+}
+
+.order-item-img {
+  border-radius: 6px;
+}
+
+.payment-form-card {
+  border: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+}
+
+.payment-form-card .card-header {
+  border-bottom: 1px solid rgba(201, 154, 62, 0.2);
+  border-radius: 12px 12px 0 0 !important;
+}
+
+.payment-form-card .card-body {
+  padding: 2rem;
+}
+
+.payment-form-card .badge {
+  font-size: 0.75rem;
+  transition: transform 0.2s ease;
+}
+
+.payment-form-card .badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.payment-form-card .btn-tantu-gold {
+  background: linear-gradient(135deg, var(--muted-gold), #d9ab4e);
+  color: var(--deep-green);
+  font-weight: 700;
+  font-size: 1.05rem;
+  border: 1px solid var(--muted-gold);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px rgba(201, 154, 62, 0.3);
+}
+
+.payment-form-card .btn-tantu-gold:hover:not(:disabled) {
+  background: var(--warm-white);
+  border-color: var(--warm-white);
+  color: var(--heritage-green);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(201, 154, 62, 0.4);
+}
+
+.payment-form-card .btn-tantu-gold:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.payment-form-card .btn-tantu-primary {
+  background: linear-gradient(135deg, var(--heritage-green), var(--emerald));
+  border-color: var(--heritage-green);
+  color: var(--warm-white);
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.payment-form-card .btn-tantu-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(23, 61, 50, 0.3);
+}
+
+.alert-danger {
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+  color: white;
+}
+
+/* Razorpay modal overlay customization */
+.razorpay-checkout-frame {
+  border-radius: 12px !important;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .payment-form-card .card-body {
+    padding: 1.5rem;
+  }
+  
+  .payment-form-card .badge {
+    font-size: 0.65rem;
+    padding: 0.4rem 0.75rem;
+  }
+}

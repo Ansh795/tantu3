@@ -7,7 +7,7 @@ const mockProducts = [
     name: "Royal Heritage Bandhgala Suit",
     description: "Hand-tailored heritage green Jodhpuri bandhgala.",
     price: 18500,
-    image: "/images/product-bandhgala.svg",
+    image: "/images/products/pexels-11772527.jpg",
     category: "Ethnic Suits",
   },
   {

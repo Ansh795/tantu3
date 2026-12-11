@@ -1,4 +1,4 @@
-/* Shared section helpers and simple CSS animations */
+/* Shared section helpers and luxury editorial UI utilities */
 
 /* Main content area shared by every page (keeps footer at the bottom) */
 .tantu-main {
@@ -6,70 +6,129 @@
 }
 
 .section-padding {
-  padding: 90px 0;
+  padding: 84px 0;
 }
 
 .section-subtitle {
   color: var(--muted-gold);
-  font-size: 0.88rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 2.8px;
+  letter-spacing: 3.2px;
   text-transform: uppercase;
   margin-bottom: 8px;
 }
 
 .section-title {
   color: var(--heritage-green);
-  font-size: 2.7rem;
+  font-size: clamp(2rem, 3.4vw, 2.9rem);
   font-weight: 700;
-  margin-bottom: 16px;
-  line-height: 1.2;
+  margin-bottom: 14px;
+  line-height: 1.15;
 }
 
 .gold-divider {
-  width: 72px;
-  height: 3px;
-  background: linear-gradient(90deg, var(--muted-gold), transparent);
+  position: relative;
+  width: 92px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--muted-gold), transparent);
   margin-bottom: 24px;
   border-radius: 2px;
 }
 
+.gold-divider::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  background: var(--muted-gold);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* Luxury Dark Emerald Editorial Page Hero Banner */
+.tantu-page-banner {
+  position: relative;
+  padding: 64px 0 56px;
+  background:
+    radial-gradient(700px 320px at 88% 20%, rgba(201, 154, 62, 0.2), transparent 65%),
+    linear-gradient(135deg, #091E18 0%, #0E2A23 58%, #184236 100%);
+  color: var(--warm-white);
+  border-bottom: 2px solid rgba(201, 154, 62, 0.45);
+  text-align: center;
+}
+
+.tantu-page-banner .section-subtitle {
+  color: var(--gold-light);
+}
+
+.tantu-page-banner .section-title {
+  color: var(--warm-white);
+  margin-bottom: 12px;
+}
+
+.tantu-page-banner-text {
+  max-width: 640px;
+  margin: 0 auto;
+  color: var(--champagne-beige);
+  font-size: 0.98rem;
+  opacity: 0.92;
+}
+
 /* Primary TANTU button with smooth hover lift */
 .btn-tantu-primary {
-  background-color: var(--heritage-green);
+  background: linear-gradient(135deg, var(--heritage-green), var(--emerald-mid));
   color: var(--warm-white);
-  border: 2px solid var(--heritage-green);
-  padding: 10px 28px;
+  border: 1.5px solid var(--heritage-green);
+  padding: 10px 26px;
   font-weight: 500;
-  border-radius: 6px;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(23, 61, 50, 0.18);
+  border-radius: 8px;
+  transition: all 0.28s ease;
+  box-shadow: 0 6px 16px rgba(14, 42, 35, 0.18);
 }
 
 .btn-tantu-primary:hover {
-  background-color: var(--muted-gold);
+  background: linear-gradient(135deg, var(--muted-gold), #d9ab4e);
   border-color: var(--muted-gold);
-  color: var(--charcoal);
+  color: var(--deep-green);
   transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(189, 155, 104, 0.35);
+  box-shadow: 0 10px 22px rgba(201, 154, 62, 0.34);
 }
 
-/* Outline gold button */
+/* Solid gold button */
 .btn-tantu-gold {
-  background-color: var(--muted-gold);
-  color: var(--charcoal);
-  border: 2px solid var(--muted-gold);
-  padding: 10px 28px;
+  background: linear-gradient(135deg, var(--muted-gold), #e0b458);
+  color: var(--deep-green);
+  border: 1.5px solid var(--muted-gold);
+  padding: 10px 26px;
   font-weight: 600;
-  border-radius: 6px;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(189, 155, 104, 0.25);
+  border-radius: 8px;
+  transition: all 0.28s ease;
+  box-shadow: 0 6px 18px rgba(201, 154, 62, 0.3);
 }
 
 .btn-tantu-gold:hover {
-  background-color: transparent;
+  background: transparent;
   color: var(--warm-white);
-  border-color: var(--muted-gold);
+  border-color: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.22);
+}
+
+/* Light-background gold outline variant */
+.btn-tantu-outline {
+  background: transparent;
+  color: var(--heritage-green);
+  border: 1.5px solid var(--heritage-green);
+  padding: 9px 24px;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+}
+
+.btn-tantu-outline:hover {
+  background: var(--heritage-green);
+  color: var(--warm-white);
   transform: translateY(-2px);
 }
 
@@ -77,8 +136,9 @@
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(26px);
+    transform: translateY(20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -86,20 +146,30 @@
 }
 
 .fade-in-section {
-  animation: fadeInUp 0.9s ease-out both;
+  animation: fadeInUp 0.75s ease-out both;
 }
 
 /* Premium card base */
 .premium-card {
   background-color: var(--warm-white);
-  border: 1px solid rgba(189, 155, 104, 0.3);
-  border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(23, 61, 50, 0.08);
-  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  border: 1px solid rgba(201, 154, 62, 0.3);
+  border-radius: 14px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.32s ease, box-shadow 0.32s ease, border-color 0.32s ease;
 }
 
 .premium-card:hover {
   transform: translateY(-6px);
   border-color: var(--muted-gold);
-  box-shadow: 0 16px 36px rgba(23, 61, 50, 0.16);
+  box-shadow: var(--shadow-hover);
+}
+
+@media (max-width: 767px) {
+  .section-padding {
+    padding: 58px 0;
+  }
+
+  .tantu-page-banner {
+    padding: 46px 0 40px;
+  }
 }

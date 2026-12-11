@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { useLocation } from "react-router-dom";
 import "./Contact.css";
-import { API_URL } from "../services/api";
 import { useAuth } from "../context/AuthContext";
 
 // Contact Module: Displays atelier information and saves enquiries to MySQL.
@@ -95,7 +94,7 @@ function Contact() {
     return "";
   };
 
-  // Handle form submission and send data to the PHP API.
+  // Handle form submission and redirect to WhatsApp with enquiry details.
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatusMessage({ type: "", text: "" });
@@ -108,23 +107,24 @@ function Contact() {
 
     setIsSubmitting(true);
     try {
-      const response = await fetch(API_URL("contact.php"), {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(result.message || result.error || "Could not submit your enquiry.");
-      }
+      // Build WhatsApp message with form data
+      const whatsappNumber = "919106481518"; // +91 9106481518
+      const message = encodeURIComponent(
+        `New Enquiry from TANTU Website\n\n` +
+        `Name: ${formData.name}\n` +
+        `Email: ${formData.email}\n` +
+        `Phone: ${formData.phone}\n` +
+        `Service: ${formData.service}\n` +
+        `Message: ${formData.message}`
+      );
+      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${message}`;
+      
+      // Open WhatsApp in new tab
+      window.open(whatsappUrl, "_blank");
 
       setStatusMessage({
         type: "success",
-        text: result.message || "Enquiry saved! Our master tailor will contact you shortly.",
+        text: "Opening WhatsApp... Please send the message to complete your enquiry.",
       });
 
       // Keep reusable customer details while clearing the one-off appointment message.
@@ -147,7 +147,7 @@ function Contact() {
     } catch (error) {
       setStatusMessage({
         type: "danger",
-        text: error.message || "Failed to submit enquiry. Check that the PHP API and MySQL are running.",
+        text: error.message || "Failed to open WhatsApp. Please try again.",
       });
     } finally {
       setIsSubmitting(false);
@@ -155,13 +155,20 @@ function Contact() {
   };
 
   return (
-    <section id="contact" className="contact-section section-padding">
-      <div className="container">
-        <div className="text-center mb-5 fade-in-section">
+    <section id="contact" className="contact-section">
+      <div className="tantu-page-banner">
+        <div className="container fade-in-section">
           <p className="section-subtitle">Visit or Write to Us</p>
           <h2 className="section-title">Book Your Fitting &amp; Contact Us</h2>
           <div className="gold-divider mx-auto"></div>
+          <p className="tantu-page-banner-text">
+            Reserve a private consultation with our master cutter for custom
+            measurements, fabric swatches, and occasion styling.
+          </p>
         </div>
+      </div>
+
+      <div className="container py-5">
 
         <div className="row g-4 align-items-stretch">
           {/* Left Column: Business Information */}
@@ -175,17 +182,17 @@ function Contact() {
 
               <div className="info-item">
                 <h6>Atelier Address</h6>
-                <p>42, Heritage Arcade, Kala Ghoda, Fort, Mumbai – 400001</p>
+                <p>16, Vraj Complex, Near Krishna Hotel, Parivar Char Rasta, Waghodia Road, Vadodara, Gujarat – 390019</p>
               </div>
 
               <div className="info-item">
                 <h6>Phone &amp; WhatsApp</h6>
-                <p>+91 98204 51120</p>
+                <p>+91 84691 31030</p>
               </div>
 
               <div className="info-item">
                 <h6>Email</h6>
-                <p>atelier@tantutailors.in</p>
+                <p>tantu@gmail.com</p>
               </div>
 
               <div className="info-item mb-0">

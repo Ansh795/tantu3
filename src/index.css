@@ -1,10 +1,18 @@
 /* Global theme variables and base styles for TANTU */
 :root {
   --heritage-green: #0E2A23;
+  --deep-green: #091E18;
+  --emerald-mid: #173D32;
   --champagne-beige: #F5F0E3;
+  --cream-soft: #FAF7F0;
   --muted-gold: #C99A3E;
+  --gold-light: #E2BE72;
+  --gold-soft: rgba(201, 154, 62, 0.16);
   --warm-white: #FFFFFF;
   --charcoal: #232323;
+  --muted-ink: #5A5E59;
+  --shadow-soft: 0 10px 30px rgba(14, 42, 35, 0.08);
+  --shadow-hover: 0 20px 44px rgba(14, 42, 35, 0.16);
 }
 
 /* Smooth scrolling for single-page navigation links */
@@ -39,7 +47,11 @@ section {
 }
 
 /* Focus styles for accessibility */
-a:focus, button:focus, input:focus, select:focus, textarea:focus {
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
   outline: 2px solid var(--muted-gold);
   outline-offset: 2px;
 }

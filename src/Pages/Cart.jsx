@@ -8,7 +8,7 @@ import "./Cart.css";
 // Cart: Shows all products the customer added, with size, colour, quantity,
 // the grand total, and a link to the enquiry form (instead of a fake checkout).
 function Cart() {
-  const { items, removeItem, updateQty, total } = useCart();
+  const { items, removeItem, updateQty, clearCart, total } = useCart();
   const { user } = useAuth();
 
   if (items.length === 0) {
@@ -41,13 +41,17 @@ function Cart() {
           <div className="col-lg-8">
             {items.map((item, index) => (
               <div key={`${item.id}-${item.size}-${item.colour}`} className="cart-item">
-                <img
-                  src={productImageUrl(item.image)}
-                  alt={item.name}
-                  className="cart-item-img"
-                />
+                <Link to={`/product/${item.id}`}>
+                  <img
+                    src={productImageUrl(item.image)}
+                    alt={item.name}
+                    className="cart-item-img"
+                  />
+                </Link>
                 <div className="cart-item-info">
-                  <h5 className="cart-item-name">{item.name}</h5>
+                  <Link to={`/product/${item.id}`} className="text-decoration-none">
+                    <h5 className="cart-item-name">{item.name}</h5>
+                  </Link>
                   <p className="cart-item-meta mb-1">
                     Size: {item.size} &nbsp;|&nbsp; Colour: {item.colour}
                   </p>
@@ -100,19 +104,26 @@ function Cart() {
                 <strong>&#8377;{Number(total).toLocaleString("en-IN")}</strong>
               </div>
               <Link
-                to={user ? "/contact" : "/login"}
+                to="/payment"
                 state={
                   user
                     ? { purchaseItems: items }
-                    : { returnTo: "/contact", purchaseItems: items }
+                    : { returnTo: "/payment", purchaseItems: items }
                 }
                 className="btn btn-tantu-gold w-100 mt-3"
               >
-                Book Fitting / Enquire
+                Proceed to Payment
               </Link>
-              <Link to="/products" className="btn btn-tantu-primary w-100 mt-2">
-                Continue Shopping
+              <Link to="/contact" className="btn btn-tantu-primary w-100 mt-2">
+                Or: Book Fitting / Enquire via WhatsApp
               </Link>
+              <button
+                type="button"
+                className="btn btn-outline-light btn-sm w-100 mt-3 opacity-75"
+                onClick={clearCart}
+              >
+                Clear Cart
+              </button>
             </div>
           </div>
         </div>
