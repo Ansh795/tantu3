@@ -7,14 +7,20 @@ require_once __DIR__ . "/../includes/helpers.php";
 function attachImages($pdo, &$product) {
     decode_product_specifications($product);
     $stmt = $pdo->prepare(
-        "SELECT image_path, variant_color, is_primary
+        "SELECT image_path, variant_color, is_primary, view
          FROM product_images WHERE product_id = ? ORDER BY is_primary DESC, id ASC"
     );
     $stmt->execute([$product["id"]]);
     $imgs = $stmt->fetchAll();
     $product["images"] = array_column($imgs, "image_path");
-    $product["color_images"] = [];
+    $product["image_entries"] = [];
     foreach ($imgs as $image) {
+        $product["image_entries"][] = [
+            "image_path" => $image["image_path"],
+            "is_primary" => !empty($image["is_primary"]) ? 1 : 0,
+            "variant_color" => !empty($image["variant_color"]) ? $image["variant_color"] : null,
+            "view" => !empty($image["view"]) ? $image["view"] : null,
+        ];
         if (!empty($image["variant_color"])) {
             $product["color_images"][$image["variant_color"]] = $image["image_path"];
         }
@@ -27,7 +33,7 @@ function attachImages($pdo, &$product) {
 
 if (isset($_GET["id"])) {
     $id = (int) $_GET["id"];
-    $stmt = $pdo->prepare("SELECT p.*, c.name AS category_name, c.slug AS category_slug FROM products p JOIN categories c ON p.category_id = c.id WHERE p.id = ?");
+    $stmt = $pdo->prepare("SELECT p.*, c.name AS category_name, c.slug AS category_slug FROM products p JOIN categories c ON p.category_id = c.id WHERE p.id = ? AND IFNULL(p.stock, 0) > 0");
     $stmt->execute([$id]);
     $product = $stmt->fetch();
     if (!$product) {
@@ -38,8 +44,8 @@ if (isset($_GET["id"])) {
     json($product);
 }
 
-// Build query
-$where = [];
+// Build query. Customers see only active pieces that are in stock.
+$where = ["p.is_active = 1", "IFNULL(p.stock, 0) > 0"];
 $params = [];
 if (isset($_GET["category"])) {
     $where[] = "p.category_id = ?";

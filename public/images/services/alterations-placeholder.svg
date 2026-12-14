@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Illustration of a needle and thread for alteration services">
+  <defs>
+    <linearGradient id="altBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2D5A49" />
+      <stop offset="1" stop-color="#1A3A2F" />
+    </linearGradient>
+    <pattern id="altGrain" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.7" fill="#E8DCC8" opacity="0.05" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#altBg)" />
+  <rect width="1200" height="800" fill="url(#altGrain)" />
+  <rect x="36" y="36" width="1128" height="728" fill="none" stroke="#B79A65" stroke-opacity="0.45" stroke-width="1.5" />
+
+  <g fill="none" stroke="#B79A65" stroke-width="3" stroke-linecap="round" opacity="0.85">
+    <path d="M170 560 C 320 560, 360 470, 470 470 C 600 470, 610 610, 740 600" />
+    <path d="M170 590 C 330 590, 380 500, 480 500" opacity="0.35" stroke-dasharray="10 12" />
+  </g>
+
+  <g transform="translate(760 260) rotate(24)">
+    <path d="M0 0 L0 300" stroke="#E8DCC8" stroke-width="14" stroke-linecap="round" />
+    <path d="M-5 300 L-5 400 C -5 420 5 420 5 400 L5 300" fill="none" stroke="#E8DCC8" stroke-width="5" />
+    <ellipse cx="0" cy="330" rx="5" ry="14" fill="#1A3A2F" />
+  </g>
+
+  <g transform="translate(600 400)">
+    <circle r="96" fill="none" stroke="#B79A65" stroke-width="2" opacity="0.55" />
+    <circle r="66" fill="none" stroke="#B79A65" stroke-width="1.2" opacity="0.4" />
+  </g>
+
+  <text x="600" y="640" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="34" letter-spacing="10" fill="#E8DCC8" opacity="0.9">TANTU ATELIER</text>
+  <text x="600" y="684" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" letter-spacing="6" fill="#B79A65">PRECISION ALTERATIONS</text>
+</svg>

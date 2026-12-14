@@ -1,20 +1,9 @@
-// Auto-synced from tantu_tailoring MySQL catalogue (35 products, 105 Pexels photos)
 module.exports = {
   "categories": [
-    {
-      "id": 1,
-      "name": "Ethnic Suits",
-      "slug": "ethnic-suits"
-    },
     {
       "id": 2,
       "name": "Wedding Wear",
       "slug": "wedding-wear"
-    },
-    {
-      "id": 3,
-      "name": "Bespoke Suits",
-      "slug": "bespoke-suits"
     },
     {
       "id": 4,
@@ -35,294 +24,19 @@ module.exports = {
       "id": 7,
       "name": "Fashion Accessories",
       "slug": "accessories"
+    },
+    {
+      "id": 8,
+      "name": "Trousers & Bottom Wear",
+      "slug": "trousers"
+    },
+    {
+      "id": 9,
+      "name": "Custom Tailoring",
+      "slug": "custom-tailoring"
     }
   ],
   "products": [
-    {
-      "id": 1,
-      "category_id": 1,
-      "category": "Ethnic Suits",
-      "category_name": "Ethnic Suits",
-      "category_slug": "ethnic-suits",
-      "name": "Royal Heritage Bandhgala",
-      "description": "A heritage-inspired Jodhpuri bandhgala in a refined wool blend, finished with antique brass buttons. Its tailored profile and considered details bring quiet distinction to formal gatherings and celebrations.",
-      "price": 18500,
-      "fabric": "Wool blend",
-      "sizes": "S,M,L,XL,XXL",
-      "colors": "Heritage Green,Charcoal,Ivory",
-      "specifications": {
-        "materialDetails": "Recorded base material: Wool blend. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "Heritage Green": "Heritage Green shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Charcoal": "Charcoal shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Ivory": "Ivory shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
-        },
-        "buttonsHardware": "Suggested antique-metal, tonal or fabric-covered buttons to suit the garment and selected colourway. Confirm button material, count and finish with the atelier.",
-        "necklineClosure": "Suggested structured stand collar and front button closure, in keeping with the Jodhpuri or bandhgala style. Confirm collar height and button stance.",
-        "liningConstruction": "Suggested tailored lining for structure and comfort. Confirm lining coverage, lining fibre, seam finishing and internal construction with the atelier.",
-        "fitDimensions": "Listed sizes: S,M,L,XL,XXL. Suggested made-to-measure fit; confirm chest, shoulder, sleeve, waist and garment length during fitting.",
-        "craftsmanship": "Draft finish: clean seam finishing, balanced pressing and details matched to the selected colourway. Confirm final construction with the atelier.",
-        "careInstructions": "Suggested care: follow the final garment care label. Confirm washing, pressing and storage instructions for the chosen fabric and finish.",
-        "isSuggested": true
-      },
-      "availability": "In Stock",
-      "image": "/images/products/pexels-11772527.jpg",
-      "images": [
-        "/images/products/pexels-11772527.jpg",
-        "/images/products/pexels-12963970.jpg",
-        "/images/products/pexels-15232747.jpg"
-      ],
-      "color_images": {
-        "Heritage Green": "/images/products/pexels-11772527.jpg",
-        "Charcoal": "/images/products/pexels-12963970.jpg",
-        "Ivory": "/images/products/pexels-15232747.jpg"
-      },
-      "image_entries": [
-        {
-          "image_path": "/images/products/pexels-11772527.jpg",
-          "is_primary": true,
-          "variant_color": "Heritage Green"
-        },
-        {
-          "image_path": "/images/products/pexels-12963970.jpg",
-          "is_primary": false,
-          "variant_color": "Charcoal"
-        },
-        {
-          "image_path": "/images/products/pexels-15232747.jpg",
-          "is_primary": false,
-          "variant_color": "Ivory"
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "category_id": 1,
-      "category": "Ethnic Suits",
-      "category_name": "Ethnic Suits",
-      "category_slug": "ethnic-suits",
-      "name": "Emerald Jodhpuri Suit",
-      "description": "This regal wool-blend Jodhpuri suit is defined by structured shoulders and precise gold piping. Its confident silhouette is designed for celebrations and formal evenings.",
-      "price": 21000,
-      "fabric": "Wool blend",
-      "sizes": "S,M,L,XL,XXL",
-      "colors": "Emerald,Black,Gold",
-      "specifications": {
-        "materialDetails": "Recorded base material: Wool blend. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "Emerald": "Emerald shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Black": "Black shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Gold": "Gold shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
-        },
-        "buttonsHardware": "Suggested antique-metal, tonal or fabric-covered buttons to suit the garment and selected colourway. Confirm button material, count and finish with the atelier.",
-        "necklineClosure": "Suggested structured stand collar and front button closure, in keeping with the Jodhpuri or bandhgala style. Confirm collar height and button stance.",
-        "liningConstruction": "Suggested tailored lining for structure and comfort. Confirm lining coverage, lining fibre, seam finishing and internal construction with the atelier.",
-        "fitDimensions": "Listed sizes: S,M,L,XL,XXL. Suggested made-to-measure fit; confirm chest, shoulder, sleeve, waist and garment length during fitting.",
-        "craftsmanship": "Draft finish: clean seam finishing, balanced pressing and details matched to the selected colourway. Confirm final construction with the atelier.",
-        "careInstructions": "Suggested care: follow the final garment care label. Confirm washing, pressing and storage instructions for the chosen fabric and finish.",
-        "isSuggested": true
-      },
-      "availability": "Made to Order",
-      "image": "/images/products/pexels-13178643.jpg",
-      "images": [
-        "/images/products/pexels-13178643.jpg",
-        "/images/products/pexels-40397081.jpg",
-        "/images/products/pexels-12668929.jpg"
-      ],
-      "color_images": {
-        "Emerald": "/images/products/pexels-13178643.jpg",
-        "Black": "/images/products/pexels-40397081.jpg",
-        "Gold": "/images/products/pexels-12668929.jpg"
-      },
-      "image_entries": [
-        {
-          "image_path": "/images/products/pexels-13178643.jpg",
-          "is_primary": true,
-          "variant_color": "Emerald"
-        },
-        {
-          "image_path": "/images/products/pexels-40397081.jpg",
-          "is_primary": false,
-          "variant_color": "Black"
-        },
-        {
-          "image_path": "/images/products/pexels-12668929.jpg",
-          "is_primary": false,
-          "variant_color": "Gold"
-        }
-      ]
-    },
-    {
-      "id": 3,
-      "category_id": 1,
-      "category": "Ethnic Suits",
-      "category_name": "Ethnic Suits",
-      "category_slug": "ethnic-suits",
-      "name": "Ivory Zari Bandhgala",
-      "description": "Subtle zari work lends this silk-blend bandhgala a measured touch of festive shimmer. Its clean, graceful profile is an elegant choice for celebrations and special gatherings.",
-      "price": 22500,
-      "fabric": "Silk blend",
-      "sizes": "S,M,L,XL,XXL",
-      "colors": "Ivory,Gold,Maroon",
-      "specifications": {
-        "materialDetails": "Recorded base material: Silk blend. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "Ivory": "Ivory shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Gold": "Gold shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Maroon": "Maroon shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
-        },
-        "buttonsHardware": "Suggested antique-metal, tonal or fabric-covered buttons to suit the garment and selected colourway. Confirm button material, count and finish with the atelier.",
-        "necklineClosure": "Suggested structured stand collar and front button closure, in keeping with the Jodhpuri or bandhgala style. Confirm collar height and button stance.",
-        "liningConstruction": "Suggested tailored lining for structure and comfort. Confirm lining coverage, lining fibre, seam finishing and internal construction with the atelier.",
-        "fitDimensions": "Listed sizes: S,M,L,XL,XXL. Suggested made-to-measure fit; confirm chest, shoulder, sleeve, waist and garment length during fitting.",
-        "craftsmanship": "Draft finish: ceremonial zari or metallic-thread detailing, based on the catalogue style. Confirm embroidery technique, coverage and thread composition before publishing.",
-        "careInstructions": "Suggested care: specialist dry cleaning is the cautious option for silk, velvet or embellished finishes. Follow the final care label and confirm cleaning instructions for the chosen fabric.",
-        "isSuggested": true
-      },
-      "availability": "In Stock",
-      "image": "/images/products/pexels-22064749.jpg",
-      "images": [
-        "/images/products/pexels-22064749.jpg",
-        "/images/products/pexels-18694786.jpg",
-        "/images/products/pexels-26984682.jpg"
-      ],
-      "color_images": {
-        "Ivory": "/images/products/pexels-22064749.jpg",
-        "Gold": "/images/products/pexels-18694786.jpg",
-        "Maroon": "/images/products/pexels-26984682.jpg"
-      },
-      "image_entries": [
-        {
-          "image_path": "/images/products/pexels-22064749.jpg",
-          "is_primary": true,
-          "variant_color": "Ivory"
-        },
-        {
-          "image_path": "/images/products/pexels-18694786.jpg",
-          "is_primary": false,
-          "variant_color": "Gold"
-        },
-        {
-          "image_path": "/images/products/pexels-26984682.jpg",
-          "is_primary": false,
-          "variant_color": "Maroon"
-        }
-      ]
-    },
-    {
-      "id": 4,
-      "category_id": 1,
-      "category": "Ethnic Suits",
-      "category_name": "Ethnic Suits",
-      "category_slug": "ethnic-suits",
-      "name": "Maroon Velvet Bandhgala",
-      "description": "Rich velvet and antique buttons give this bandhgala a deep, polished presence. Made to order for evening events and celebrations.",
-      "price": 24000,
-      "fabric": "Velvet",
-      "sizes": "S,M,L,XL,XXL",
-      "colors": "Maroon,Black,Ivory",
-      "specifications": {
-        "materialDetails": "Recorded base material: Velvet. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "Maroon": "Maroon shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Black": "Black shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Ivory": "Ivory shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
-        },
-        "buttonsHardware": "Suggested antique-metal, tonal or fabric-covered buttons to suit the garment and selected colourway. Confirm button material, count and finish with the atelier.",
-        "necklineClosure": "Suggested structured stand collar and front button closure, in keeping with the Jodhpuri or bandhgala style. Confirm collar height and button stance.",
-        "liningConstruction": "Suggested tailored lining for structure and comfort. Confirm lining coverage, lining fibre, seam finishing and internal construction with the atelier.",
-        "fitDimensions": "Listed sizes: S,M,L,XL,XXL. Suggested made-to-measure fit; confirm chest, shoulder, sleeve, waist and garment length during fitting.",
-        "craftsmanship": "Draft finish: clean seam finishing, balanced pressing and details matched to the selected colourway. Confirm final construction with the atelier.",
-        "careInstructions": "Suggested care: specialist dry cleaning is the cautious option for silk, velvet or embellished finishes. Follow the final care label and confirm cleaning instructions for the chosen fabric.",
-        "isSuggested": true
-      },
-      "availability": "Made to Order",
-      "image": "/images/products/pexels-12632366.jpg",
-      "images": [
-        "/images/products/pexels-12632366.jpg",
-        "/images/products/pexels-5787655.jpg",
-        "/images/products/pexels-33049965.jpg"
-      ],
-      "color_images": {
-        "Maroon": "/images/products/pexels-12632366.jpg",
-        "Black": "/images/products/pexels-5787655.jpg",
-        "Ivory": "/images/products/pexels-33049965.jpg"
-      },
-      "image_entries": [
-        {
-          "image_path": "/images/products/pexels-12632366.jpg",
-          "is_primary": true,
-          "variant_color": "Maroon"
-        },
-        {
-          "image_path": "/images/products/pexels-5787655.jpg",
-          "is_primary": false,
-          "variant_color": "Black"
-        },
-        {
-          "image_path": "/images/products/pexels-33049965.jpg",
-          "is_primary": false,
-          "variant_color": "Ivory"
-        }
-      ]
-    },
-    {
-      "id": 5,
-      "category_id": 1,
-      "category": "Ethnic Suits",
-      "category_name": "Ethnic Suits",
-      "category_slug": "ethnic-suits",
-      "name": "Champagne Silk Bandhgala",
-      "description": "Fine silk and delicate handwork give this bandhgala a softly luminous, refined finish. A graceful choice for celebrations and evening occasions.",
-      "price": 23000,
-      "fabric": "Silk",
-      "sizes": "S,M,L,XL,XXL",
-      "colors": "Champagne,Ivory,Black",
-      "specifications": {
-        "materialDetails": "Recorded base material: Silk. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "Champagne": "Champagne shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Ivory": "Ivory shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Black": "Black shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
-        },
-        "buttonsHardware": "Suggested antique-metal, tonal or fabric-covered buttons to suit the garment and selected colourway. Confirm button material, count and finish with the atelier.",
-        "necklineClosure": "Suggested structured stand collar and front button closure, in keeping with the Jodhpuri or bandhgala style. Confirm collar height and button stance.",
-        "liningConstruction": "Suggested tailored lining for structure and comfort. Confirm lining coverage, lining fibre, seam finishing and internal construction with the atelier.",
-        "fitDimensions": "Listed sizes: S,M,L,XL,XXL. Suggested made-to-measure fit; confirm chest, shoulder, sleeve, waist and garment length during fitting.",
-        "craftsmanship": "Draft finish: clean seam finishing, balanced pressing and details matched to the selected colourway. Confirm final construction with the atelier.",
-        "careInstructions": "Suggested care: specialist dry cleaning is the cautious option for silk, velvet or embellished finishes. Follow the final care label and confirm cleaning instructions for the chosen fabric.",
-        "isSuggested": true
-      },
-      "availability": "In Stock",
-      "image": "/images/products/pexels-2060241.jpg",
-      "images": [
-        "/images/products/pexels-2060241.jpg",
-        "/images/products/pexels-22064754.jpg",
-        "/images/products/pexels-14664890.jpg"
-      ],
-      "color_images": {
-        "Champagne": "/images/products/pexels-2060241.jpg",
-        "Ivory": "/images/products/pexels-22064754.jpg",
-        "Black": "/images/products/pexels-14664890.jpg"
-      },
-      "image_entries": [
-        {
-          "image_path": "/images/products/pexels-2060241.jpg",
-          "is_primary": true,
-          "variant_color": "Champagne"
-        },
-        {
-          "image_path": "/images/products/pexels-22064754.jpg",
-          "is_primary": false,
-          "variant_color": "Ivory"
-        },
-        {
-          "image_path": "/images/products/pexels-14664890.jpg",
-          "is_primary": false,
-          "variant_color": "Black"
-        }
-      ]
-    },
     {
       "id": 6,
       "category_id": 2,
@@ -355,28 +69,38 @@ module.exports = {
       "images": [
         "/images/products/pexels-12730011.jpg",
         "/images/products/pexels-18694185.jpg",
-        "/images/products/pexels-20021569.jpg"
+        "/images/products/pexels-20021569.jpg",
+        "/images/products/pexels-12668929.jpg"
       ],
       "color_images": {
         "Ivory": "/images/products/pexels-12730011.jpg",
         "Gold": "/images/products/pexels-18694185.jpg",
-        "Maroon": "/images/products/pexels-20021569.jpg"
+        "Maroon": "/images/products/pexels-12668929.jpg"
       },
       "image_entries": [
         {
           "image_path": "/images/products/pexels-12730011.jpg",
           "is_primary": true,
-          "variant_color": "Ivory"
+          "variant_color": "Ivory",
+          "view": "front"
         },
         {
           "image_path": "/images/products/pexels-18694185.jpg",
           "is_primary": false,
-          "variant_color": "Gold"
+          "variant_color": "Gold",
+          "view": "back"
         },
         {
           "image_path": "/images/products/pexels-20021569.jpg",
           "is_primary": false,
-          "variant_color": "Maroon"
+          "variant_color": "Maroon",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/pexels-12668929.jpg",
+          "is_primary": false,
+          "variant_color": "Maroon",
+          "view": "right_shoulder"
         }
       ]
     },
@@ -412,28 +136,38 @@ module.exports = {
       "images": [
         "/images/products/pexels-32309585.jpg",
         "/images/products/pexels-20610660.jpg",
-        "/images/products/pexels-6687208.jpg"
+        "/images/products/pexels-6687208.jpg",
+        "/images/products/pexels-22064749.jpg"
       ],
       "color_images": {
         "Gold": "/images/products/pexels-32309585.jpg",
         "Ivory": "/images/products/pexels-20610660.jpg",
-        "Teal": "/images/products/pexels-6687208.jpg"
+        "Teal": "/images/products/pexels-22064749.jpg"
       },
       "image_entries": [
         {
           "image_path": "/images/products/pexels-32309585.jpg",
           "is_primary": true,
-          "variant_color": "Gold"
+          "variant_color": "Gold",
+          "view": "front"
         },
         {
           "image_path": "/images/products/pexels-20610660.jpg",
           "is_primary": false,
-          "variant_color": "Ivory"
+          "variant_color": "Ivory",
+          "view": "back"
         },
         {
           "image_path": "/images/products/pexels-6687208.jpg",
           "is_primary": false,
-          "variant_color": "Teal"
+          "variant_color": "Teal",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/pexels-22064749.jpg",
+          "is_primary": false,
+          "variant_color": "Teal",
+          "view": "right_shoulder"
         }
       ]
     },
@@ -469,28 +203,38 @@ module.exports = {
       "images": [
         "/images/products/pexels-21926994.jpg",
         "/images/products/pexels-3998177.jpg",
-        "/images/products/pexels-3998093.jpg"
+        "/images/products/pexels-3998093.jpg",
+        "/images/products/pexels-18694786.jpg"
       ],
       "color_images": {
         "Maroon": "/images/products/pexels-21926994.jpg",
         "Gold": "/images/products/pexels-3998177.jpg",
-        "Ivory": "/images/products/pexels-3998093.jpg"
+        "Ivory": "/images/products/pexels-18694786.jpg"
       },
       "image_entries": [
         {
           "image_path": "/images/products/pexels-21926994.jpg",
           "is_primary": true,
-          "variant_color": "Maroon"
+          "variant_color": "Maroon",
+          "view": "front"
         },
         {
           "image_path": "/images/products/pexels-3998177.jpg",
           "is_primary": false,
-          "variant_color": "Gold"
+          "variant_color": "Gold",
+          "view": "back"
         },
         {
           "image_path": "/images/products/pexels-3998093.jpg",
           "is_primary": false,
-          "variant_color": "Ivory"
+          "variant_color": "Ivory",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/pexels-18694786.jpg",
+          "is_primary": false,
+          "variant_color": "Ivory",
+          "view": "right_shoulder"
         }
       ]
     },
@@ -526,28 +270,38 @@ module.exports = {
       "images": [
         "/images/products/pexels-11749556.jpg",
         "/images/products/pexels-12779723.jpg",
-        "/images/products/pexels-6687174.jpg"
+        "/images/products/pexels-6687174.jpg",
+        "/images/products/pexels-26984682.jpg"
       ],
       "color_images": {
         "Ivory": "/images/products/pexels-11749556.jpg",
         "Champagne": "/images/products/pexels-12779723.jpg",
-        "Black": "/images/products/pexels-6687174.jpg"
+        "Black": "/images/products/pexels-26984682.jpg"
       },
       "image_entries": [
         {
           "image_path": "/images/products/pexels-11749556.jpg",
           "is_primary": true,
-          "variant_color": "Ivory"
+          "variant_color": "Ivory",
+          "view": "front"
         },
         {
           "image_path": "/images/products/pexels-12779723.jpg",
           "is_primary": false,
-          "variant_color": "Champagne"
+          "variant_color": "Champagne",
+          "view": "back"
         },
         {
           "image_path": "/images/products/pexels-6687174.jpg",
           "is_primary": false,
-          "variant_color": "Black"
+          "variant_color": "Black",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/pexels-26984682.jpg",
+          "is_primary": false,
+          "variant_color": "Black",
+          "view": "right_shoulder"
         }
       ]
     },
@@ -583,313 +337,38 @@ module.exports = {
       "images": [
         "/images/products/pexels-35043826.jpg",
         "/images/products/pexels-33923903.jpg",
-        "/images/products/pexels-35043829.jpg"
+        "/images/products/pexels-35043829.jpg",
+        "/images/products/pexels-12632366.jpg"
       ],
       "color_images": {
         "Gold": "/images/products/pexels-35043826.jpg",
         "Maroon": "/images/products/pexels-33923903.jpg",
-        "Ivory": "/images/products/pexels-35043829.jpg"
+        "Ivory": "/images/products/pexels-12632366.jpg"
       },
       "image_entries": [
         {
           "image_path": "/images/products/pexels-35043826.jpg",
           "is_primary": true,
-          "variant_color": "Gold"
+          "variant_color": "Gold",
+          "view": "front"
         },
         {
           "image_path": "/images/products/pexels-33923903.jpg",
           "is_primary": false,
-          "variant_color": "Maroon"
+          "variant_color": "Maroon",
+          "view": "back"
         },
         {
           "image_path": "/images/products/pexels-35043829.jpg",
           "is_primary": false,
-          "variant_color": "Ivory"
-        }
-      ]
-    },
-    {
-      "id": 11,
-      "category_id": 3,
-      "category": "Bespoke Suits",
-      "category_name": "Bespoke Suits",
-      "category_slug": "bespoke-suits",
-      "name": "Classic Charcoal Two-Piece",
-      "description": "Precision-cut in Italian wool, this two-piece offers a clean, confident profile for work and formal occasions. A versatile foundation for a well-considered wardrobe.",
-      "price": 15999,
-      "fabric": "Italian wool",
-      "sizes": "38,40,42,44,46",
-      "colors": "Charcoal,Black,Navy",
-      "specifications": {
-        "materialDetails": "Recorded base material: Italian wool. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "Charcoal": "Charcoal shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Black": "Black shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Navy": "Navy shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
-        },
-        "buttonsHardware": "Suggested horn-effect or corozo buttons for a classic tailored finish. Confirm whether the final buttons are natural, corozo or resin, plus count and finish.",
-        "necklineClosure": "Suggested tailored lapel collar and single-breasted front closure. Confirm lapel width, button stance and fastening with the atelier.",
-        "liningConstruction": "Suggested tailored lining for structure and comfort. Confirm lining coverage, lining fibre, seam finishing and internal construction with the atelier.",
-        "fitDimensions": "Listed sizes: 38,40,42,44,46. Suggested tailored fit; confirm chest, waist, shoulder, sleeve and garment length measurements during fitting.",
-        "craftsmanship": "Draft finish: clean seam finishing, balanced pressing and details matched to the selected colourway. Confirm final construction with the atelier.",
-        "careInstructions": "Suggested care: follow the final garment care label. Confirm washing, pressing and storage instructions for the chosen fabric and finish.",
-        "isSuggested": true
-      },
-      "availability": "In Stock",
-      "image": "/images/products/pexels-34793739.jpg",
-      "images": [
-        "/images/products/pexels-34793739.jpg",
-        "/images/products/pexels-28557819.jpg",
-        "/images/products/pexels-30324802.jpg"
-      ],
-      "color_images": {
-        "Charcoal": "/images/products/pexels-34793739.jpg",
-        "Black": "/images/products/pexels-28557819.jpg",
-        "Navy": "/images/products/pexels-30324802.jpg"
-      },
-      "image_entries": [
-        {
-          "image_path": "/images/products/pexels-34793739.jpg",
-          "is_primary": true,
-          "variant_color": "Charcoal"
+          "variant_color": "Ivory",
+          "view": "left_shoulder"
         },
         {
-          "image_path": "/images/products/pexels-28557819.jpg",
+          "image_path": "/images/products/pexels-12632366.jpg",
           "is_primary": false,
-          "variant_color": "Black"
-        },
-        {
-          "image_path": "/images/products/pexels-30324802.jpg",
-          "is_primary": false,
-          "variant_color": "Navy"
-        }
-      ]
-    },
-    {
-      "id": 12,
-      "category_id": 3,
-      "category": "Bespoke Suits",
-      "category_name": "Bespoke Suits",
-      "category_slug": "bespoke-suits",
-      "name": "Navy Pinstripe Suit",
-      "description": "A navy pinstripe wool suit with a timeless two-piece silhouette, made for a polished presence at work and formal events. Its classic pattern brings quiet authority to tailored dressing.",
-      "price": 17500,
-      "fabric": "Wool",
-      "sizes": "38,40,42,44,46",
-      "colors": "Navy,Charcoal,Burgundy",
-      "specifications": {
-        "materialDetails": "Recorded base material: Wool. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "Navy": "Navy shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Charcoal": "Charcoal shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Burgundy": "Burgundy shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
-        },
-        "buttonsHardware": "Suggested horn-effect or corozo buttons for a classic tailored finish. Confirm whether the final buttons are natural, corozo or resin, plus count and finish.",
-        "necklineClosure": "Suggested tailored lapel collar and single-breasted front closure. Confirm lapel width, button stance and fastening with the atelier.",
-        "liningConstruction": "Suggested tailored lining for structure and comfort. Confirm lining coverage, lining fibre, seam finishing and internal construction with the atelier.",
-        "fitDimensions": "Listed sizes: 38,40,42,44,46. Suggested tailored fit; confirm chest, waist, shoulder, sleeve and garment length measurements during fitting.",
-        "craftsmanship": "Draft finish: pattern alignment at seams and a clean, pressed finish. Confirm pattern matching and fabric details with the atelier.",
-        "careInstructions": "Suggested care: follow the final garment care label. Confirm washing, pressing and storage instructions for the chosen fabric and finish.",
-        "isSuggested": true
-      },
-      "availability": "Made to Order",
-      "image": "/images/products/pexels-31739115.jpg",
-      "images": [
-        "/images/products/pexels-31739115.jpg",
-        "/images/products/pexels-5439175.jpg",
-        "/images/products/pexels-4560400.jpg"
-      ],
-      "color_images": {
-        "Navy": "/images/products/pexels-31739115.jpg",
-        "Charcoal": "/images/products/pexels-5439175.jpg",
-        "Burgundy": "/images/products/pexels-4560400.jpg"
-      },
-      "image_entries": [
-        {
-          "image_path": "/images/products/pexels-31739115.jpg",
-          "is_primary": true,
-          "variant_color": "Navy"
-        },
-        {
-          "image_path": "/images/products/pexels-5439175.jpg",
-          "is_primary": false,
-          "variant_color": "Charcoal"
-        },
-        {
-          "image_path": "/images/products/pexels-4560400.jpg",
-          "is_primary": false,
-          "variant_color": "Burgundy"
-        }
-      ]
-    },
-    {
-      "id": 13,
-      "category_id": 3,
-      "category": "Bespoke Suits",
-      "category_name": "Bespoke Suits",
-      "category_slug": "bespoke-suits",
-      "name": "Black Tuxedo Suit",
-      "description": "A classic wool tuxedo with sleek satin lapels for a composed evening look. Made to order for formal celebrations and black-tie-inspired occasions.",
-      "price": 22000,
-      "fabric": "Wool",
-      "sizes": "38,40,42,44,46",
-      "colors": "Black,Midnight Blue,Ivory",
-      "specifications": {
-        "materialDetails": "Recorded base material: Wool. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "Black": "Black shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Midnight Blue": "Midnight Blue shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Ivory": "Ivory shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
-        },
-        "buttonsHardware": "Suggested black satin-covered or tonal buttons to complement the satin lapels. Confirm the final button material, count and finish with the atelier.",
-        "necklineClosure": "Catalogue description specifies satin lapels. Suggested single-breasted front closure; confirm lapel shape, button stance and fastening.",
-        "liningConstruction": "Suggested tailored lining for structure and comfort. Confirm lining coverage, lining fibre, seam finishing and internal construction with the atelier.",
-        "fitDimensions": "Listed sizes: 38,40,42,44,46. Suggested tailored fit; confirm chest, waist, shoulder, sleeve and garment length measurements during fitting.",
-        "craftsmanship": "Draft finish: clean seam finishing, balanced pressing and details matched to the selected colourway. Confirm final construction with the atelier.",
-        "careInstructions": "Suggested care: follow the final garment care label. Confirm washing, pressing and storage instructions for the chosen fabric and finish.",
-        "isSuggested": true
-      },
-      "availability": "Made to Order",
-      "image": "/images/products/pexels-17542178.jpg",
-      "images": [
-        "/images/products/pexels-17542178.jpg",
-        "/images/products/pexels-30324803.jpg",
-        "/images/products/pexels-38766350.jpg"
-      ],
-      "color_images": {
-        "Black": "/images/products/pexels-17542178.jpg",
-        "Midnight Blue": "/images/products/pexels-30324803.jpg",
-        "Ivory": "/images/products/pexels-38766350.jpg"
-      },
-      "image_entries": [
-        {
-          "image_path": "/images/products/pexels-17542178.jpg",
-          "is_primary": true,
-          "variant_color": "Black"
-        },
-        {
-          "image_path": "/images/products/pexels-30324803.jpg",
-          "is_primary": false,
-          "variant_color": "Midnight Blue"
-        },
-        {
-          "image_path": "/images/products/pexels-38766350.jpg",
-          "is_primary": false,
-          "variant_color": "Ivory"
-        }
-      ]
-    },
-    {
-      "id": 14,
-      "category_id": 3,
-      "category": "Bespoke Suits",
-      "category_name": "Bespoke Suits",
-      "category_slug": "bespoke-suits",
-      "name": "Linen Summer Suit",
-      "description": "Breathable linen gives this summer suit an easy, lightweight feel, while its two-piece tailoring keeps the look refined. A natural choice for warm-weather events.",
-      "price": 12500,
-      "fabric": "Linen",
-      "sizes": "38,40,42,44,46",
-      "colors": "Beige,Navy,Light Grey",
-      "specifications": {
-        "materialDetails": "Recorded base material: Linen. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "Beige": "Beige shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Navy": "Navy shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Light Grey": "Light Grey shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
-        },
-        "buttonsHardware": "Suggested horn-effect or corozo buttons for a classic tailored finish. Confirm whether the final buttons are natural, corozo or resin, plus count and finish.",
-        "necklineClosure": "Suggested tailored lapel collar and single-breasted front closure. Confirm lapel width, button stance and fastening with the atelier.",
-        "liningConstruction": "Suggested breathable partial or unlined construction for warm-weather wear. Confirm lining coverage, lining fibre and seam finishing.",
-        "fitDimensions": "Listed sizes: 38,40,42,44,46. Suggested tailored fit; confirm chest, waist, shoulder, sleeve and garment length measurements during fitting.",
-        "craftsmanship": "Draft finish: clean seam finishing, balanced pressing and details matched to the selected colourway. Confirm final construction with the atelier.",
-        "careInstructions": "Suggested care: follow the final garment care label. Confirm washing, pressing and storage instructions for the chosen fabric and finish.",
-        "isSuggested": true
-      },
-      "availability": "In Stock",
-      "image": "/images/products/pexels-29255103.jpg",
-      "images": [
-        "/images/products/pexels-29255103.jpg",
-        "/images/products/pexels-34687890.jpg",
-        "/images/products/pexels-20187887.jpg"
-      ],
-      "color_images": {
-        "Beige": "/images/products/pexels-29255103.jpg",
-        "Navy": "/images/products/pexels-34687890.jpg",
-        "Light Grey": "/images/products/pexels-20187887.jpg"
-      },
-      "image_entries": [
-        {
-          "image_path": "/images/products/pexels-29255103.jpg",
-          "is_primary": true,
-          "variant_color": "Beige"
-        },
-        {
-          "image_path": "/images/products/pexels-34687890.jpg",
-          "is_primary": false,
-          "variant_color": "Navy"
-        },
-        {
-          "image_path": "/images/products/pexels-20187887.jpg",
-          "is_primary": false,
-          "variant_color": "Light Grey"
-        }
-      ]
-    },
-    {
-      "id": 15,
-      "category_id": 3,
-      "category": "Bespoke Suits",
-      "category_name": "Bespoke Suits",
-      "category_slug": "bespoke-suits",
-      "name": "Midnight Blue Suit",
-      "description": "Cut in a wool blend, this two-piece pairs a sharp silhouette with a deep, rich finish. Made to order for business, formal and evening wear.",
-      "price": 18500,
-      "fabric": "Wool blend",
-      "sizes": "38,40,42,44,46",
-      "colors": "Midnight Blue,Charcoal,Ivory",
-      "specifications": {
-        "materialDetails": "Recorded base material: Wool blend. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "Midnight Blue": "Midnight Blue shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Charcoal": "Charcoal shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Ivory": "Ivory shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
-        },
-        "buttonsHardware": "Suggested horn-effect or corozo buttons for a classic tailored finish. Confirm whether the final buttons are natural, corozo or resin, plus count and finish.",
-        "necklineClosure": "Suggested tailored lapel collar and single-breasted front closure. Confirm lapel width, button stance and fastening with the atelier.",
-        "liningConstruction": "Suggested tailored lining for structure and comfort. Confirm lining coverage, lining fibre, seam finishing and internal construction with the atelier.",
-        "fitDimensions": "Listed sizes: 38,40,42,44,46. Suggested tailored fit; confirm chest, waist, shoulder, sleeve and garment length measurements during fitting.",
-        "craftsmanship": "Draft finish: clean seam finishing, balanced pressing and details matched to the selected colourway. Confirm final construction with the atelier.",
-        "careInstructions": "Suggested care: follow the final garment care label. Confirm washing, pressing and storage instructions for the chosen fabric and finish.",
-        "isSuggested": true
-      },
-      "availability": "Made to Order",
-      "image": "/images/products/pexels-5728023.jpg",
-      "images": [
-        "/images/products/pexels-5728023.jpg",
-        "/images/products/pexels-13377363.jpg",
-        "/images/products/pexels-5544669.jpg"
-      ],
-      "color_images": {
-        "Midnight Blue": "/images/products/pexels-5728023.jpg",
-        "Charcoal": "/images/products/pexels-13377363.jpg",
-        "Ivory": "/images/products/pexels-5544669.jpg"
-      },
-      "image_entries": [
-        {
-          "image_path": "/images/products/pexels-5728023.jpg",
-          "is_primary": true,
-          "variant_color": "Midnight Blue"
-        },
-        {
-          "image_path": "/images/products/pexels-13377363.jpg",
-          "is_primary": false,
-          "variant_color": "Charcoal"
-        },
-        {
-          "image_path": "/images/products/pexels-5544669.jpg",
-          "is_primary": false,
-          "variant_color": "Ivory"
+          "variant_color": "Ivory",
+          "view": "right_shoulder"
         }
       ]
     },
@@ -925,28 +404,38 @@ module.exports = {
       "images": [
         "/images/products/pexels-13339846.jpg",
         "/images/products/pexels-9558723.jpg",
-        "/images/products/pexels-8468501.jpg"
+        "/images/products/pexels-8468501.jpg",
+        "/images/products/pexels-12730011.jpg"
       ],
       "color_images": {
         "White": "/images/products/pexels-13339846.jpg",
         "Blue": "/images/products/pexels-9558723.jpg",
-        "Sky Blue": "/images/products/pexels-8468501.jpg"
+        "Sky Blue": "/images/products/pexels-12730011.jpg"
       },
       "image_entries": [
         {
           "image_path": "/images/products/pexels-13339846.jpg",
           "is_primary": true,
-          "variant_color": "White"
+          "variant_color": "White",
+          "view": "front"
         },
         {
           "image_path": "/images/products/pexels-9558723.jpg",
           "is_primary": false,
-          "variant_color": "Blue"
+          "variant_color": "Blue",
+          "view": "back"
         },
         {
           "image_path": "/images/products/pexels-8468501.jpg",
           "is_primary": false,
-          "variant_color": "Sky Blue"
+          "variant_color": "Sky Blue",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/pexels-12730011.jpg",
+          "is_primary": false,
+          "variant_color": "Sky Blue",
+          "view": "right_shoulder"
         }
       ]
     },
@@ -982,28 +471,38 @@ module.exports = {
       "images": [
         "/images/products/pexels-14072176.jpg",
         "/images/products/pexels-4443831.jpg",
-        "/images/products/pexels-35415004.jpg"
+        "/images/products/pexels-35415004.jpg",
+        "/images/products/pexels-18694185.jpg"
       ],
       "color_images": {
         "White": "/images/products/pexels-14072176.jpg",
         "Light Blue": "/images/products/pexels-4443831.jpg",
-        "Pale Pink": "/images/products/pexels-35415004.jpg"
+        "Pale Pink": "/images/products/pexels-18694185.jpg"
       },
       "image_entries": [
         {
           "image_path": "/images/products/pexels-14072176.jpg",
           "is_primary": true,
-          "variant_color": "White"
+          "variant_color": "White",
+          "view": "front"
         },
         {
           "image_path": "/images/products/pexels-4443831.jpg",
           "is_primary": false,
-          "variant_color": "Light Blue"
+          "variant_color": "Light Blue",
+          "view": "back"
         },
         {
           "image_path": "/images/products/pexels-35415004.jpg",
           "is_primary": false,
-          "variant_color": "Pale Pink"
+          "variant_color": "Pale Pink",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/pexels-18694185.jpg",
+          "is_primary": false,
+          "variant_color": "Pale Pink",
+          "view": "right_shoulder"
         }
       ]
     },
@@ -1039,28 +538,38 @@ module.exports = {
       "images": [
         "/images/products/pexels-11527807.jpg",
         "/images/products/pexels-17251247.jpg",
-        "/images/products/pexels-16970481.jpg"
+        "/images/products/pexels-16970481.jpg",
+        "/images/products/pexels-20021569.jpg"
       ],
       "color_images": {
         "White": "/images/products/pexels-11527807.jpg",
         "Beige": "/images/products/pexels-17251247.jpg",
-        "Burgundy": "/images/products/pexels-16970481.jpg"
+        "Burgundy": "/images/products/pexels-20021569.jpg"
       },
       "image_entries": [
         {
           "image_path": "/images/products/pexels-11527807.jpg",
           "is_primary": true,
-          "variant_color": "White"
+          "variant_color": "White",
+          "view": "front"
         },
         {
           "image_path": "/images/products/pexels-17251247.jpg",
           "is_primary": false,
-          "variant_color": "Beige"
+          "variant_color": "Beige",
+          "view": "back"
         },
         {
           "image_path": "/images/products/pexels-16970481.jpg",
           "is_primary": false,
-          "variant_color": "Burgundy"
+          "variant_color": "Burgundy",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/pexels-20021569.jpg",
+          "is_primary": false,
+          "variant_color": "Burgundy",
+          "view": "right_shoulder"
         }
       ]
     },
@@ -1096,28 +605,38 @@ module.exports = {
       "images": [
         "/images/products/pexels-34946649.jpg",
         "/images/products/pexels-37218519.jpg",
-        "/images/products/pexels-11515400.jpg"
+        "/images/products/pexels-11515400.jpg",
+        "/images/products/pexels-32309585.jpg"
       ],
       "color_images": {
         "Ivory": "/images/products/pexels-34946649.jpg",
         "Black": "/images/products/pexels-37218519.jpg",
-        "Crimson": "/images/products/pexels-11515400.jpg"
+        "Crimson": "/images/products/pexels-32309585.jpg"
       },
       "image_entries": [
         {
           "image_path": "/images/products/pexels-34946649.jpg",
           "is_primary": true,
-          "variant_color": "Ivory"
+          "variant_color": "Ivory",
+          "view": "front"
         },
         {
           "image_path": "/images/products/pexels-37218519.jpg",
           "is_primary": false,
-          "variant_color": "Black"
+          "variant_color": "Black",
+          "view": "back"
         },
         {
           "image_path": "/images/products/pexels-11515400.jpg",
           "is_primary": false,
-          "variant_color": "Crimson"
+          "variant_color": "Crimson",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/pexels-32309585.jpg",
+          "is_primary": false,
+          "variant_color": "Crimson",
+          "view": "right_shoulder"
         }
       ]
     },
@@ -1153,28 +672,38 @@ module.exports = {
       "images": [
         "/images/products/pexels-7129351.jpg",
         "/images/products/pexels-14325513.jpg",
-        "/images/products/pexels-46212.jpg"
+        "/images/products/pexels-46212.jpg",
+        "/images/products/pexels-20610660.jpg"
       ],
       "color_images": {
         "Blue/White": "/images/products/pexels-7129351.jpg",
         "Grey/White": "/images/products/pexels-14325513.jpg",
-        "Charcoal/Orange/White": "/images/products/pexels-46212.jpg"
+        "Charcoal/Orange/White": "/images/products/pexels-20610660.jpg"
       },
       "image_entries": [
         {
           "image_path": "/images/products/pexels-7129351.jpg",
           "is_primary": true,
-          "variant_color": "Blue/White"
+          "variant_color": "Blue/White",
+          "view": "front"
         },
         {
           "image_path": "/images/products/pexels-14325513.jpg",
           "is_primary": false,
-          "variant_color": "Grey/White"
+          "variant_color": "Grey/White",
+          "view": "back"
         },
         {
           "image_path": "/images/products/pexels-46212.jpg",
           "is_primary": false,
-          "variant_color": "Charcoal/Orange/White"
+          "variant_color": "Charcoal/Orange/White",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/pexels-20610660.jpg",
+          "is_primary": false,
+          "variant_color": "Charcoal/Orange/White",
+          "view": "right_shoulder"
         }
       ]
     },
@@ -1210,28 +739,38 @@ module.exports = {
       "images": [
         "/images/products/pexels-28758558.jpg",
         "/images/products/pexels-35542188.jpg",
-        "/images/products/pexels-9816886.jpg"
+        "/images/products/pexels-9816886.jpg",
+        "/images/products/pexels-6687208.jpg"
       ],
       "color_images": {
         "Beige": "/images/products/pexels-28758558.jpg",
         "Ivory": "/images/products/pexels-35542188.jpg",
-        "Brown": "/images/products/pexels-9816886.jpg"
+        "Brown": "/images/products/pexels-6687208.jpg"
       },
       "image_entries": [
         {
           "image_path": "/images/products/pexels-28758558.jpg",
           "is_primary": true,
-          "variant_color": "Beige"
+          "variant_color": "Beige",
+          "view": "front"
         },
         {
           "image_path": "/images/products/pexels-35542188.jpg",
           "is_primary": false,
-          "variant_color": "Ivory"
+          "variant_color": "Ivory",
+          "view": "back"
         },
         {
           "image_path": "/images/products/pexels-9816886.jpg",
           "is_primary": false,
-          "variant_color": "Brown"
+          "variant_color": "Brown",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/pexels-6687208.jpg",
+          "is_primary": false,
+          "variant_color": "Brown",
+          "view": "right_shoulder"
         }
       ]
     },
@@ -1267,28 +806,38 @@ module.exports = {
       "images": [
         "/images/products/pexels-16777497.jpg",
         "/images/products/pexels-31340436.png",
-        "/images/products/pexels-39600327.jpg"
+        "/images/products/pexels-39600327.jpg",
+        "/images/products/pexels-21926994.jpg"
       ],
       "color_images": {
         "White": "/images/products/pexels-16777497.jpg",
         "Blue": "/images/products/pexels-31340436.png",
-        "Cream": "/images/products/pexels-39600327.jpg"
+        "Cream": "/images/products/pexels-21926994.jpg"
       },
       "image_entries": [
         {
           "image_path": "/images/products/pexels-16777497.jpg",
           "is_primary": true,
-          "variant_color": "White"
+          "variant_color": "White",
+          "view": "front"
         },
         {
           "image_path": "/images/products/pexels-31340436.png",
           "is_primary": false,
-          "variant_color": "Blue"
+          "variant_color": "Blue",
+          "view": "back"
         },
         {
           "image_path": "/images/products/pexels-39600327.jpg",
           "is_primary": false,
-          "variant_color": "Cream"
+          "variant_color": "Cream",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/pexels-21926994.jpg",
+          "is_primary": false,
+          "variant_color": "Cream",
+          "view": "right_shoulder"
         }
       ]
     },
@@ -1324,28 +873,38 @@ module.exports = {
       "images": [
         "/images/products/pexels-12779717.jpg",
         "/images/products/pexels-13802843.jpg",
-        "/images/products/pexels-10322690.jpg"
+        "/images/products/pexels-10322690.jpg",
+        "/images/products/pexels-3998177.jpg"
       ],
       "color_images": {
         "Cream": "/images/products/pexels-12779717.jpg",
         "Gold": "/images/products/pexels-13802843.jpg",
-        "Crimson": "/images/products/pexels-10322690.jpg"
+        "Crimson": "/images/products/pexels-3998177.jpg"
       },
       "image_entries": [
         {
           "image_path": "/images/products/pexels-12779717.jpg",
           "is_primary": true,
-          "variant_color": "Cream"
+          "variant_color": "Cream",
+          "view": "front"
         },
         {
           "image_path": "/images/products/pexels-13802843.jpg",
           "is_primary": false,
-          "variant_color": "Gold"
+          "variant_color": "Gold",
+          "view": "back"
         },
         {
           "image_path": "/images/products/pexels-10322690.jpg",
           "is_primary": false,
-          "variant_color": "Crimson"
+          "variant_color": "Crimson",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/pexels-3998177.jpg",
+          "is_primary": false,
+          "variant_color": "Crimson",
+          "view": "right_shoulder"
         }
       ]
     },
@@ -1381,28 +940,38 @@ module.exports = {
       "images": [
         "/images/products/pexels-26858864.jpg",
         "/images/products/pexels-17585737.jpg",
-        "/images/products/pexels-8692315.jpg"
+        "/images/products/pexels-8692315.jpg",
+        "/images/products/pexels-3998093.jpg"
       ],
       "color_images": {
         "Beige": "/images/products/pexels-26858864.jpg",
         "White": "/images/products/pexels-17585737.jpg",
-        "Navy": "/images/products/pexels-8692315.jpg"
+        "Navy": "/images/products/pexels-3998093.jpg"
       },
       "image_entries": [
         {
           "image_path": "/images/products/pexels-26858864.jpg",
           "is_primary": true,
-          "variant_color": "Beige"
+          "variant_color": "Beige",
+          "view": "front"
         },
         {
           "image_path": "/images/products/pexels-17585737.jpg",
           "is_primary": false,
-          "variant_color": "White"
+          "variant_color": "White",
+          "view": "back"
         },
         {
           "image_path": "/images/products/pexels-8692315.jpg",
           "is_primary": false,
-          "variant_color": "Navy"
+          "variant_color": "Navy",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/pexels-3998093.jpg",
+          "is_primary": false,
+          "variant_color": "Navy",
+          "view": "right_shoulder"
         }
       ]
     },
@@ -1438,28 +1007,38 @@ module.exports = {
       "images": [
         "/images/products/pexels-23696193.jpg",
         "/images/products/pexels-31371016.jpg",
-        "/images/products/pexels-30444853.jpg"
+        "/images/products/pexels-30444853.jpg",
+        "/images/products/pexels-11749556.jpg"
       ],
       "color_images": {
         "Ivory": "/images/products/pexels-23696193.jpg",
         "Maroon": "/images/products/pexels-31371016.jpg",
-        "Teal": "/images/products/pexels-30444853.jpg"
+        "Teal": "/images/products/pexels-11749556.jpg"
       },
       "image_entries": [
         {
           "image_path": "/images/products/pexels-23696193.jpg",
           "is_primary": true,
-          "variant_color": "Ivory"
+          "variant_color": "Ivory",
+          "view": "front"
         },
         {
           "image_path": "/images/products/pexels-31371016.jpg",
           "is_primary": false,
-          "variant_color": "Maroon"
+          "variant_color": "Maroon",
+          "view": "back"
         },
         {
           "image_path": "/images/products/pexels-30444853.jpg",
           "is_primary": false,
-          "variant_color": "Teal"
+          "variant_color": "Teal",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/pexels-11749556.jpg",
+          "is_primary": false,
+          "variant_color": "Teal",
+          "view": "right_shoulder"
         }
       ]
     },
@@ -1495,28 +1074,38 @@ module.exports = {
       "images": [
         "/images/products/pexels-13178647.jpg",
         "/images/products/pexels-35313435.jpg",
-        "/images/products/pexels-29945903.jpg"
+        "/images/products/pexels-29945903.jpg",
+        "/images/products/pexels-12779723.jpg"
       ],
       "color_images": {
         "Emerald": "/images/products/pexels-13178647.jpg",
         "Black": "/images/products/pexels-35313435.jpg",
-        "Burgundy": "/images/products/pexels-29945903.jpg"
+        "Burgundy": "/images/products/pexels-12779723.jpg"
       },
       "image_entries": [
         {
           "image_path": "/images/products/pexels-13178647.jpg",
           "is_primary": true,
-          "variant_color": "Emerald"
+          "variant_color": "Emerald",
+          "view": "front"
         },
         {
           "image_path": "/images/products/pexels-35313435.jpg",
           "is_primary": false,
-          "variant_color": "Black"
+          "variant_color": "Black",
+          "view": "back"
         },
         {
           "image_path": "/images/products/pexels-29945903.jpg",
           "is_primary": false,
-          "variant_color": "Burgundy"
+          "variant_color": "Burgundy",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/pexels-12779723.jpg",
+          "is_primary": false,
+          "variant_color": "Burgundy",
+          "view": "right_shoulder"
         }
       ]
     },
@@ -1552,28 +1141,38 @@ module.exports = {
       "images": [
         "/images/products/pexels-32798907.jpg",
         "/images/products/pexels-30324798.jpg",
-        "/images/products/pexels-8276231.jpg"
+        "/images/products/pexels-8276231.jpg",
+        "/images/products/pexels-6687174.jpg"
       ],
       "color_images": {
         "Beige": "/images/products/pexels-32798907.jpg",
         "Navy": "/images/products/pexels-30324798.jpg",
-        "Charcoal": "/images/products/pexels-8276231.jpg"
+        "Charcoal": "/images/products/pexels-6687174.jpg"
       },
       "image_entries": [
         {
           "image_path": "/images/products/pexels-32798907.jpg",
           "is_primary": true,
-          "variant_color": "Beige"
+          "variant_color": "Beige",
+          "view": "front"
         },
         {
           "image_path": "/images/products/pexels-30324798.jpg",
           "is_primary": false,
-          "variant_color": "Navy"
+          "variant_color": "Navy",
+          "view": "back"
         },
         {
           "image_path": "/images/products/pexels-8276231.jpg",
           "is_primary": false,
-          "variant_color": "Charcoal"
+          "variant_color": "Charcoal",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/pexels-6687174.jpg",
+          "is_primary": false,
+          "variant_color": "Charcoal",
+          "view": "right_shoulder"
         }
       ]
     },
@@ -1609,28 +1208,38 @@ module.exports = {
       "images": [
         "/images/products/pexels-6468518.jpg",
         "/images/products/pexels-1474581.jpg",
-        "/images/products/pexels-33049966.jpg"
+        "/images/products/pexels-33049966.jpg",
+        "/images/products/pexels-35043826.jpg"
       ],
       "color_images": {
         "Maroon": "/images/products/pexels-6468518.jpg",
         "Black": "/images/products/pexels-1474581.jpg",
-        "Ivory": "/images/products/pexels-33049966.jpg"
+        "Ivory": "/images/products/pexels-35043826.jpg"
       },
       "image_entries": [
         {
           "image_path": "/images/products/pexels-6468518.jpg",
           "is_primary": true,
-          "variant_color": "Maroon"
+          "variant_color": "Maroon",
+          "view": "front"
         },
         {
           "image_path": "/images/products/pexels-1474581.jpg",
           "is_primary": false,
-          "variant_color": "Black"
+          "variant_color": "Black",
+          "view": "back"
         },
         {
           "image_path": "/images/products/pexels-33049966.jpg",
           "is_primary": false,
-          "variant_color": "Ivory"
+          "variant_color": "Ivory",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/pexels-35043826.jpg",
+          "is_primary": false,
+          "variant_color": "Ivory",
+          "view": "right_shoulder"
         }
       ]
     },
@@ -1666,28 +1275,38 @@ module.exports = {
       "images": [
         "/images/products/pexels-4651548.jpg",
         "/images/products/pexels-12937967.jpg",
-        "/images/products/pexels-4082653.jpg"
+        "/images/products/pexels-4082653.jpg",
+        "/images/products/pexels-33923903.jpg"
       ],
       "color_images": {
         "Grey": "/images/products/pexels-4651548.jpg",
         "Brown": "/images/products/pexels-12937967.jpg",
-        "Ochre Check": "/images/products/pexels-4082653.jpg"
+        "Ochre Check": "/images/products/pexels-33923903.jpg"
       },
       "image_entries": [
         {
           "image_path": "/images/products/pexels-4651548.jpg",
           "is_primary": true,
-          "variant_color": "Grey"
+          "variant_color": "Grey",
+          "view": "front"
         },
         {
           "image_path": "/images/products/pexels-12937967.jpg",
           "is_primary": false,
-          "variant_color": "Brown"
+          "variant_color": "Brown",
+          "view": "back"
         },
         {
           "image_path": "/images/products/pexels-4082653.jpg",
           "is_primary": false,
-          "variant_color": "Ochre Check"
+          "variant_color": "Ochre Check",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/pexels-33923903.jpg",
+          "is_primary": false,
+          "variant_color": "Ochre Check",
+          "view": "right_shoulder"
         }
       ]
     },
@@ -1723,28 +1342,38 @@ module.exports = {
       "images": [
         "/images/products/pexels-22064766.jpg",
         "/images/products/pexels-27798776.jpg",
-        "/images/products/pexels-9474563.jpg"
+        "/images/products/pexels-9474563.jpg",
+        "/images/products/pexels-35043829.jpg"
       ],
       "color_images": {
         "Ivory": "/images/products/pexels-22064766.jpg",
         "Gold": "/images/products/pexels-27798776.jpg",
-        "Black": "/images/products/pexels-9474563.jpg"
+        "Black": "/images/products/pexels-35043829.jpg"
       },
       "image_entries": [
         {
           "image_path": "/images/products/pexels-22064766.jpg",
           "is_primary": true,
-          "variant_color": "Ivory"
+          "variant_color": "Ivory",
+          "view": "front"
         },
         {
           "image_path": "/images/products/pexels-27798776.jpg",
           "is_primary": false,
-          "variant_color": "Gold"
+          "variant_color": "Gold",
+          "view": "back"
         },
         {
           "image_path": "/images/products/pexels-9474563.jpg",
           "is_primary": false,
-          "variant_color": "Black"
+          "variant_color": "Black",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/pexels-35043829.jpg",
+          "is_primary": false,
+          "variant_color": "Black",
+          "view": "right_shoulder"
         }
       ]
     },
@@ -1780,28 +1409,38 @@ module.exports = {
       "images": [
         "/images/products/pexels-29998298.jpg",
         "/images/products/pexels-5778402.jpg",
-        "/images/products/pexels-27060266.jpg"
+        "/images/products/pexels-27060266.jpg",
+        "/images/products/pexels-34793739.jpg"
       ],
       "color_images": {
         "Champagne": "/images/products/pexels-29998298.jpg",
         "Heritage Green": "/images/products/pexels-5778402.jpg",
-        "Burgundy": "/images/products/pexels-27060266.jpg"
+        "Burgundy": "/images/products/pexels-34793739.jpg"
       },
       "image_entries": [
         {
           "image_path": "/images/products/pexels-29998298.jpg",
           "is_primary": true,
-          "variant_color": "Champagne"
+          "variant_color": "Champagne",
+          "view": "front"
         },
         {
           "image_path": "/images/products/pexels-5778402.jpg",
           "is_primary": false,
-          "variant_color": "Heritage Green"
+          "variant_color": "Heritage Green",
+          "view": "back"
         },
         {
           "image_path": "/images/products/pexels-27060266.jpg",
           "is_primary": false,
-          "variant_color": "Burgundy"
+          "variant_color": "Burgundy",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/pexels-34793739.jpg",
+          "is_primary": false,
+          "variant_color": "Burgundy",
+          "view": "right_shoulder"
         }
       ]
     },
@@ -1837,28 +1476,38 @@ module.exports = {
       "images": [
         "/images/products/pexels-19198157.jpg",
         "/images/products/pexels-32392072.jpg",
-        "/images/products/pexels-32862212.jpg"
+        "/images/products/pexels-32862212.jpg",
+        "/images/products/pexels-28557819.jpg"
       ],
       "color_images": {
         "Heritage Green": "/images/products/pexels-19198157.jpg",
         "Charcoal": "/images/products/pexels-32392072.jpg",
-        "Purple": "/images/products/pexels-32862212.jpg"
+        "Purple": "/images/products/pexels-28557819.jpg"
       },
       "image_entries": [
         {
           "image_path": "/images/products/pexels-19198157.jpg",
           "is_primary": true,
-          "variant_color": "Heritage Green"
+          "variant_color": "Heritage Green",
+          "view": "front"
         },
         {
           "image_path": "/images/products/pexels-32392072.jpg",
           "is_primary": false,
-          "variant_color": "Charcoal"
+          "variant_color": "Charcoal",
+          "view": "back"
         },
         {
           "image_path": "/images/products/pexels-32862212.jpg",
           "is_primary": false,
-          "variant_color": "Purple"
+          "variant_color": "Purple",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/pexels-28557819.jpg",
+          "is_primary": false,
+          "variant_color": "Purple",
+          "view": "right_shoulder"
         }
       ]
     },
@@ -1894,28 +1543,38 @@ module.exports = {
       "images": [
         "/images/products/pexels-17076311.jpg",
         "/images/products/pexels-28450645.jpg",
-        "/images/products/pexels-30027426.jpg"
+        "/images/products/pexels-30027426.jpg",
+        "/images/products/pexels-30324802.jpg"
       ],
       "color_images": {
         "Heritage Green": "/images/products/pexels-17076311.jpg",
         "Gold": "/images/products/pexels-28450645.jpg",
-        "Silver": "/images/products/pexels-30027426.jpg"
+        "Silver": "/images/products/pexels-30324802.jpg"
       },
       "image_entries": [
         {
           "image_path": "/images/products/pexels-17076311.jpg",
           "is_primary": true,
-          "variant_color": "Heritage Green"
+          "variant_color": "Heritage Green",
+          "view": "front"
         },
         {
           "image_path": "/images/products/pexels-28450645.jpg",
           "is_primary": false,
-          "variant_color": "Gold"
+          "variant_color": "Gold",
+          "view": "back"
         },
         {
           "image_path": "/images/products/pexels-30027426.jpg",
           "is_primary": false,
-          "variant_color": "Silver"
+          "variant_color": "Silver",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/pexels-30324802.jpg",
+          "is_primary": false,
+          "variant_color": "Silver",
+          "view": "right_shoulder"
         }
       ]
     },
@@ -1951,28 +1610,38 @@ module.exports = {
       "images": [
         "/images/products/pexels-10597443.jpg",
         "/images/products/pexels-14564831.jpg",
-        "/images/products/pexels-11346902.jpg"
+        "/images/products/pexels-11346902.jpg",
+        "/images/products/pexels-31739115.jpg"
       ],
       "color_images": {
         "Heritage Green": "/images/products/pexels-10597443.jpg",
         "Ivory": "/images/products/pexels-14564831.jpg",
-        "Multicolor": "/images/products/pexels-11346902.jpg"
+        "Multicolor": "/images/products/pexels-31739115.jpg"
       },
       "image_entries": [
         {
           "image_path": "/images/products/pexels-10597443.jpg",
           "is_primary": true,
-          "variant_color": "Heritage Green"
+          "variant_color": "Heritage Green",
+          "view": "front"
         },
         {
           "image_path": "/images/products/pexels-14564831.jpg",
           "is_primary": false,
-          "variant_color": "Ivory"
+          "variant_color": "Ivory",
+          "view": "back"
         },
         {
           "image_path": "/images/products/pexels-11346902.jpg",
           "is_primary": false,
-          "variant_color": "Multicolor"
+          "variant_color": "Multicolor",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/pexels-31739115.jpg",
+          "is_primary": false,
+          "variant_color": "Multicolor",
+          "view": "right_shoulder"
         }
       ]
     },
@@ -2008,28 +1677,38 @@ module.exports = {
       "images": [
         "/images/products/pexels-16262628.jpg",
         "/images/products/pexels-6259951.jpg",
-        "/images/products/pexels-6701789.jpg"
+        "/images/products/pexels-6701789.jpg",
+        "/images/products/pexels-5439175.jpg"
       ],
       "color_images": {
         "Gold": "/images/products/pexels-16262628.jpg",
         "Maroon": "/images/products/pexels-6259951.jpg",
-        "Silver": "/images/products/pexels-6701789.jpg"
+        "Silver": "/images/products/pexels-5439175.jpg"
       },
       "image_entries": [
         {
           "image_path": "/images/products/pexels-16262628.jpg",
           "is_primary": true,
-          "variant_color": "Gold"
+          "variant_color": "Gold",
+          "view": "front"
         },
         {
           "image_path": "/images/products/pexels-6259951.jpg",
           "is_primary": false,
-          "variant_color": "Maroon"
+          "variant_color": "Maroon",
+          "view": "back"
         },
         {
           "image_path": "/images/products/pexels-6701789.jpg",
           "is_primary": false,
-          "variant_color": "Silver"
+          "variant_color": "Silver",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/pexels-5439175.jpg",
+          "is_primary": false,
+          "variant_color": "Silver",
+          "view": "right_shoulder"
         }
       ]
     }
@@ -2080,5 +1759,143 @@ module.exports = {
       "answer": "Walk-ins are welcome, though booking an appointment ensures dedicated time with our master cutter.",
       "sort_order": 5
     }
-  ]
+  ],
+  "services": [
+    {
+      "id": 1,
+      "title": "Bespoke Suits & Bandhgalas",
+      "slug": "bespoke-suits-bandhgalas",
+      "description": "Two-piece, three-piece, and Jodhpuri Bandhgala suits constructed with full or half-canvas structure for timeless drape.",
+      "short_description": "Full-canvas suits and Bandhgalas",
+      "turnaround": "10 – 14 Days",
+      "highlight": "2 Basted Trial Fittings",
+      "sort_order": 1
+    },
+    {
+      "id": 2,
+      "title": "Custom Shirts & Kurtas",
+      "slug": "custom-shirts-kurtas",
+      "description": "Tailored formal shirts and festive kurtas stitched to your neck, shoulder, and cuff preferences using breathable cotton and linen.",
+      "short_description": "Formal shirts and festive kurtas",
+      "turnaround": "5 – 7 Days",
+      "highlight": "Mother-of-Pearl Buttons",
+      "sort_order": 2
+    },
+    {
+      "id": 3,
+      "title": "Wedding & Sherwani Couture",
+      "slug": "wedding-sherwani-couture",
+      "description": "Hand-finished wedding Sherwanis, Achkans, and coordinated groom ensembles crafted with rich Indian heritage textiles.",
+      "short_description": "Wedding Sherwanis and groom ensembles",
+      "turnaround": "14 – 21 Days",
+      "highlight": "Custom Zari & Stole Styling",
+      "sort_order": 3
+    },
+    {
+      "id": 4,
+      "title": "Precision Alterations",
+      "slug": "precision-alterations",
+      "description": "Expert tapering, sleeve adjustments, lining replacement, and jacket restyling to give existing garments a tailored finish.",
+      "short_description": "Tapering, sleeve adjustments, restyling",
+      "turnaround": "2 – 4 Days",
+      "highlight": "Express Atelier Care",
+      "sort_order": 4
+    },
+    {
+      "id": 5,
+      "title": "Indo-Western & Jodhpuri Sets",
+      "slug": "indo-western-jodhpuri-sets",
+      "description": "Contemporary Indo-Western jackets, Jodhpuri sets, and occasion separates cut for receptions, sangeets, and celebratory evenings.",
+      "short_description": "Indo-Western jackets and Jodhpuri sets",
+      "turnaround": "12 – 18 Days",
+      "highlight": "Statement Silhouettes",
+      "sort_order": 5
+    },
+    {
+      "id": 6,
+      "title": "Formal Trousers & Waistcoats",
+      "slug": "formal-trousers-waistcoats",
+      "description": "High-rise formal trousers, pleated waistcoats, and coordinating separates measured to sit cleanly with your existing jackets.",
+      "short_description": "Formal trousers and waistcoats",
+      "turnaround": "6 – 9 Days",
+      "highlight": "28-Point Measurement",
+      "sort_order": 6
+    },
+    {
+      "id": 7,
+      "title": "Fabric Consultation & Styling",
+      "slug": "fabric-consultation-styling",
+      "description": "A private session with our master cutter to choose cloth, lining, buttons, and colourways for your occasion and season.",
+      "short_description": "Private fabric consultation session",
+      "turnaround": "Same Day",
+      "highlight": "Curated Swatch Library",
+      "sort_order": 7
+    },
+    {
+      "id": 8,
+      "title": "Wardrobe Fitting & Home Visits",
+      "slug": "wardrobe-fitting-home-visits",
+      "description": "Personal measurement appointments at the atelier or by prior arrangement at home for families and wedding parties.",
+      "short_description": "Atelier or home measurement appointments",
+      "turnaround": "By Appointment",
+      "highlight": "Family & Groom Parties",
+      "sort_order": 8
+    }
+  ],
+  "about": {
+    "principle": [
+      {
+        "number": "01",
+        "title": "Made for the individual",
+        "text": "We begin with your proportions, preferences, and the way you want to feel in what you wear. The pattern and fit are shaped around you.",
+        "sort_order": 1
+      },
+      {
+        "number": "02",
+        "title": "Craft with intention",
+        "text": "Careful cutting, considered construction, and thoughtful finishing give each garment its own character—not a one-size-fits-all result.",
+        "sort_order": 2
+      },
+      {
+        "number": "03",
+        "title": "Heritage, made relevant",
+        "text": "We bring the spirit of Indian textile and tailoring traditions into silhouettes that feel natural for celebrations, work, and everyday life.",
+        "sort_order": 3
+      }
+    ],
+    "process": [
+      {
+        "number": "01",
+        "title": "We listen",
+        "text": "We learn about the occasion, your style, and what matters most in the garment.",
+        "sort_order": 1
+      },
+      {
+        "number": "02",
+        "title": "We measure and make",
+        "text": "Measurements, fabric, and design details guide a garment made specifically for you.",
+        "sort_order": 2
+      },
+      {
+        "number": "03",
+        "title": "We refine the fit",
+        "text": "A fitting gives us the chance to make considered adjustments before the final finish.",
+        "sort_order": 3
+      }
+    ],
+    "mission": [
+      {
+        "title": "Make personal tailoring feel personal at every step.",
+        "text": "Our mission is to create well-fitting garments through a thoughtful, welcoming process—listening closely, making with care, and refining each piece around the individual.",
+        "sort_order": 1
+      }
+    ],
+    "vision": [
+      {
+        "title": "A future where Indian craft is worn, valued, and renewed.",
+        "text": "We envision a world where the knowledge of skilled makers continues to thrive, and where enduring craftsmanship has a meaningful place in modern wardrobes.",
+        "sort_order": 2
+      }
+    ]
+  }
 };

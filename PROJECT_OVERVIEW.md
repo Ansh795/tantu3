@@ -41,7 +41,7 @@ tantu3/
 2. **Product Details Page** - Size/color selection, quantity, specifications, image gallery
 3. **Interactive Gallery** - Lightbox image viewer
 4. **Shopping Cart** - Add/remove items, persists in localStorage
-5. **WhatsApp Enquiry** - Contact form opens WhatsApp (+91 9106481518) with pre-filled details
+5. **Enquiry & Checkout** - Contact form saves to MySQL; Razorpay test checkout with server verification
 6. **User Authentication** - Login/Register with JWT
 7. **Admin Panel** - Product management
 8. **Responsive Design** - Mobile-first, works on all devices
@@ -109,4 +109,5 @@ npm start
 ---
 
 **Built for:** TANTU Atelier, Vadodara  
-**Contact:** +91 91064 81518 | tantu@gmail.com
+**Contact:** +91 84691 31030 | tantu@gmail.com  
+**Address:** 16, Vraj Complex, Near Krishna Hotel, Parivar Char Rasta, Waghodia Road, Vadodara, Gujarat – 390019

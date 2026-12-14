@@ -1,0 +1,15 @@
+.wishlist-section {
+  background-color: var(--warm-white);
+  min-height: 70vh;
+}
+
+.wishlist-hint {
+  max-width: 640px;
+  margin: 0 auto 1.5rem;
+  text-align: center;
+}
+
+.wishlist-hint a {
+  color: var(--heritage-green);
+  font-weight: 700;
+}

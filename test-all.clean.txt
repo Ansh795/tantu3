@@ -1,0 +1,1039 @@
+﻿node.exe : PASS src/Pages/Contact.test.jsx (15.051 s)
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (PASS src/Pages/....jsx (15.051 s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  ΓùÅ Console
+
+    console.warn
+      ΓÜá∩╕Å React Router Future Flag Warning: React Router will begin wrapping state updates in 
+`React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, 
+see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+
+      14 |   );
+      15 |
+    > 16 |   render(
+         |         ^
+      17 |     <MemoryRouter>
+      18 |       <AuthProvider>
+      19 |         <Contact />
+
+      at warnOnce (node_modules/react-router/lib/deprecations.ts:9:13)
+      at logDeprecation (node_modules/react-router/lib/deprecations.ts:14:3)
+      at logV6DeprecationWarnings (node_modules/react-router/lib/deprecations.ts:26:5)
+      at node_modules/react-router/lib/components.tsx:257:25
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at commitHookEffectListMount (node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+      at commitHookPassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:16941:11)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20134:9)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:19558:13
+      at flushActQueue (node_modules/react/cjs/react.development.js:664:34)
+      at Object.<anonymous>.process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:960:10)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:198:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:300:10)
+      at Object.<anonymous> (src/Pages/Contact.test.jsx:16:9)
+
+    console.warn
+      ΓÜá∩╕Å React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You 
+can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see 
+https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+      14 |   );
+      15 |
+    > 16 |   render(
+         |         ^
+      17 |     <MemoryRouter>
+      18 |       <AuthProvider>
+      19 |         <Contact />
+
+      at warnOnce (node_modules/react-router/lib/deprecations.ts:9:13)
+      at logDeprecation (node_modules/react-router/lib/deprecations.ts:14:3)
+      at logV6DeprecationWarnings (node_modules/react-router/lib/deprecations.ts:37:5)
+      at node_modules/react-router/lib/components.tsx:257:25
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at commitHookEffectListMount (node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+      at commitHookPassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:16941:11)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20134:9)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:19558:13
+      at flushActQueue (node_modules/react/cjs/react.development.js:664:34)
+      at Object.<anonymous>.process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:960:10)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:198:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:300:10)
+      at Object.<anonymous> (src/Pages/Contact.test.jsx:16:9)
+
+PASS src/Pages/AuthFlow.test.jsx (19.58 s)
+  ΓùÅ Console
+
+    console.warn
+      ΓÜá∩╕Å React Router Future Flag Warning: React Router will begin wrapping state updates in 
+`React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, 
+see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+
+      32 |   );
+      33 |
+    > 34 |   render(
+         |         ^
+      35 |     <AuthProvider>
+      36 |       <WishlistProvider>
+      37 |         <CartProvider>
+
+      at warnOnce (node_modules/react-router/lib/deprecations.ts:9:13)
+      at logDeprecation (node_modules/react-router/lib/deprecations.ts:14:3)
+      at logV6DeprecationWarnings (node_modules/react-router/lib/deprecations.ts:26:5)
+      at node_modules/react-router/lib/components.tsx:257:25
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at commitHookEffectListMount (node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+      at commitHookPassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:16898:11)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:16898:11)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:16898:11)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:16941:11)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20134:9)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:19558:13
+      at flushActQueue (node_modules/react/cjs/react.development.js:664:34)
+      at Object.<anonymous>.process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:960:10)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:198:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:300:10)
+      at Object.<anonymous> (src/Pages/AuthFlow.test.jsx:34:9)
+
+    console.warn
+      ΓÜá∩╕Å React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You 
+can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see 
+https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+      32 |   );
+      33 |
+    > 34 |   render(
+         |         ^
+      35 |     <AuthProvider>
+      36 |       <WishlistProvider>
+      37 |         <CartProvider>
+
+      at warnOnce (node_modules/react-router/lib/deprecations.ts:9:13)
+      at logDeprecation (node_modules/react-router/lib/deprecations.ts:14:3)
+      at logV6DeprecationWarnings (node_modules/react-router/lib/deprecations.ts:37:5)
+      at node_modules/react-router/lib/components.tsx:257:25
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at commitHookEffectListMount (node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+      at commitHookPassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:16898:11)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:16898:11)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17183:11)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:16898:11)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:16941:11)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20134:9)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:19558:13
+      at flushActQueue (node_modules/react/cjs/react.development.js:664:34)
+      at Object.<anonymous>.process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:960:10)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:198:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:300:10)
+      at Object.<anonymous> (src/Pages/AuthFlow.test.jsx:34:9)
+
+PASS src/Pages/ProductDetails.test.jsx (19.637 s)
+  ΓùÅ Console
+
+    console.warn
+      ΓÜá∩╕Å React Router Future Flag Warning: React Router will begin wrapping state updates in 
+`React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, 
+see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+
+      49 |   localStorage.clear();
+      50 |
+    > 51 |   render(
+         |         ^
+      52 |     <MemoryRouter 
+initialEntries={["/product/1"]}>
+      53 |       <AuthProvider>
+      54 |         <WishlistProvider>
+
+      at warnOnce (node_modules/react-router/lib/deprecations.ts:9:13)
+      at logDeprecation (node_modules/react-router/lib/deprecations.ts:14:3)
+      at logV6DeprecationWarnings (node_modules/react-router/lib/deprecations.ts:26:5)
+      at node_modules/react-router/lib/components.tsx:257:25
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at commitHookEffectListMount (node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+      at commitHookPassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:16941:11)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20134:9)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:19558:13
+      at flushActQueue (node_modules/react/cjs/react.development.js:664:34)
+      at Object.<anonymous>.process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:960:10)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:198:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:300:10)
+      at Object.<anonymous> (src/Pages/ProductDetails.test.jsx:51:9)
+
+    console.warn
+      ΓÜá∩╕Å React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You 
+can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see 
+https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+      49 |   localStorage.clear();
+      50 |
+    > 51 |   render(
+         |         ^
+      52 |     <MemoryRouter 
+initialEntries={["/product/1"]}>
+      53 |       <AuthProvider>
+      54 |         <WishlistProvider>
+
+      at warnOnce (node_modules/react-router/lib/deprecations.ts:9:13)
+      at logDeprecation (node_modules/react-router/lib/deprecations.ts:14:3)
+      at logV6DeprecationWarnings (node_modules/react-router/lib/deprecations.ts:37:5)
+      at node_modules/react-router/lib/components.tsx:257:25
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:28656:20)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at commitHookEffectListMount (node_modules/react-dom/cjs/react-dom-client.development.js:13748:29)
+      at commitHookPassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:13835:11)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:16906:13)
+      at recursivelyTraversePassiveMountEffects (node_modules/react-dom/cjs/react-dom-client.development.js:16851:13)
+      at commitPassiveMountOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:16941:11)
+      at flushPassiveEffects (node_modules/react-dom/cjs/react-dom-client.development.js:20134:9)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:19558:13
+      at flushActQueue (node_modules/react/cjs/react.development.js:664:34)
+      at Object.<anonymous>.process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:960:10)
+      at node_modules/@testing-library/react/dist/act-compat.js:46:25
+      at renderRoot (node_modules/@testing-library/react/dist/pure.js:198:26)
+      at render (node_modules/@testing-library/react/dist/pure.js:300:10)
+      at Object.<anonymous> (src/Pages/ProductDetails.test.jsx:51:9)
+
+FAIL src/App.test.js (26.255 s)
+  ΓùÅ Console
+
+    console.error
+      An update to About inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at 
+https://react.dev/link/wrap-tests-with-act
+
+      28 |         // Keep resilient if API unavailable.
+      29 |       } finally {
+    > 30 |         if (active) setLoading(false);
+         |                     ^
+      31 |       }
+      32 |     };
+      33 |     load();
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at setLoading (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at load (src/Pages/About.jsx:30:21)
+
+    console.error
+      An update to Header inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at 
+https://react.dev/link/wrap-tests-with-act
+
+      54 |       .then((response) => (response.ok ? 
+response.json() : []))
+      55 |       .then((data) => {
+    > 56 |         if (active && 
+Array.isArray(data)) setCatalogue(data);
+         |                                            ^
+      57 |       })
+      58 |       .catch(() => {});
+      59 |     return () => {
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at setCatalogue (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/Components/Header.jsx:56:44
+
+    console.error
+      An update to Home inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at 
+https://react.dev/link/wrap-tests-with-act
+
+      89 |         // Keep Home resilient if the API is unavailable.
+      90 |       } finally {
+    > 91 |         if (active) setLoading(false);
+         |                     ^
+      92 |       }
+      93 |     };
+      94 |     load();
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at setLoading (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at load (src/Pages/Home.jsx:91:21)
+
+    console.error
+      An update to Header inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at 
+https://react.dev/link/wrap-tests-with-act
+
+      54 |       .then((response) => (response.ok ? 
+response.json() : []))
+      55 |       .then((data) => {
+    > 56 |         if (active && 
+Array.isArray(data)) setCatalogue(data);
+         |                                            ^
+      57 |       })
+      58 |       .catch(() => {});
+      59 |     return () => {
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at setCatalogue (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/Components/Header.jsx:56:44
+
+  ΓùÅ home navigation opens the About page with mission and vision
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "heading" and name "The story 
+behind TANTU"
+
+    Here are the accessible roles:
+
+      banner:
+
+      Name "":
+      <header
+        class="tantu-header"
+      />
+
+      --------------------------------------------------
+      link:
+
+      Name "Services":
+      <a
+        href="/services"
+      />
+
+      Name "FAQs":
+      <a
+        href="/faqs"
+      />
+
+      Name "Book Fitting":
+      <a
+        href="/contact"
+      />
+
+      Name "TANTU home":
+      <a
+        aria-label="TANTU home"
+        class="tantu-brand"
+        href="/"
+      />
+
+      Name "Wishlist, 0 items":
+      <a
+        aria-label="Wishlist, 0 items"
+        class="header-action"
+        href="/wishlist"
+      />
+
+      Name "Cart, 0 items":
+      <a
+        aria-label="Cart, 0 items"
+        class="header-action"
+        href="/cart"
+      />
+
+      Name "Home":
+      <a
+        class="nav-link"
+        href="/"
+      />
+
+      Name "Men":
+      <a
+        class="nav-link"
+        href="/products?gender=Men"
+      />
+
+      Name "Women":
+      <a
+        class="nav-link"
+        href="/products?gender=Women"
+      />
+
+      Name "Ethnic Wear":
+      <a
+        class="nav-link"
+        href="/products?category=Ethnic%20Wear"
+      />
+
+      Name "Wedding Collection":
+      <a
+        class="nav-link"
+        href="/products?collection=Wedding%20Collection"
+      />
+
+      Name "Bespoke Suits":
+      <a
+        class="nav-link"
+        href="/products?category=Bespoke%20Suits"
+      />
+
+      Name "Shirts":
+      <a
+        class="nav-link"
+        href="/products?category=Premium%20Shirts"
+      />
+
+      Name "Jackets":
+      <a
+        class="nav-link"
+        href="/products?category=Designer%20Jackets"
+      />
+
+      Name "Accessories":
+      <a
+        class="nav-link"
+        href="/products?category=Fashion%20Accessories"
+      />
+
+      Name "Gallery":
+      <a
+        class="nav-link"
+        href="/gallery"
+      />
+
+      Name "About":
+      <a
+        aria-current="page"
+        class="nav-link active-nav"
+        href="/about"
+      />
+
+      Name "Contact":
+      <a
+        class="nav-link"
+        href="/contact"
+      />
+
+      Name "Services":
+      <a
+        href="/services"
+      />
+
+      Name "FAQs":
+      <a
+        href="/faqs"
+      />
+
+      Name "Discover our story":
+      <a
+        class="about-hero-link"
+        href="#our-story"
+      />
+
+      Name "Home":
+      <a
+        href="/"
+      />
+
+      Name "About Us":
+      <a
+        href="/about"
+      />
+
+      Name "Services":
+      <a
+        href="/services"
+      />
+
+      Name "Products":
+      <a
+        href="/products"
+      />
+
+      Name "Gallery":
+      <a
+        href="/gallery"
+      />
+
+      Name "FAQs":
+      <a
+        href="/faqs"
+      />
+
+      Name "Contact":
+      <a
+        href="/contact"
+      />
+
+      Name "+91 84691 31030":
+      <a
+        class="footer-contact-link"
+        href="tel:+918469131030"
+      />
+
+      Name "tantu@gmail.com":
+      <a
+        class="footer-contact-link"
+        href="mailto:tantu@gmail.com"
+      />
+
+      Name "WhatsApp the atelier":
+      <a
+        aria-label="WhatsApp the atelier"
+        class="social-icon"
+        href="https://wa.me/918469131030"
+        rel="noreferrer"
+        target="_blank"
+      />
+
+      Name "Call the atelier":
+      <a
+        aria-label="Call the atelier"
+        class="social-icon"
+        href="tel:+918469131030"
+      />
+
+      Name "Email the atelier":
+      <a
+        aria-label="Email the atelier"
+        class="social-icon"
+        href="mailto:tantu@gmail.com"
+      />
+
+      --------------------------------------------------
+      search:
+
+      Name "":
+      <form
+        class="header-search"
+        role="search"
+      />
+
+      --------------------------------------------------
+      searchbox:
+
+      Name "Search products":
+      <input
+        aria-label="Search products"
+        autocomplete="off"
+        class="header-search-input"
+        placeholder="Search for sherwanis, suits, shirts, SKUΓÇª"
+        type="search"
+        value=""
+      />
+
+      --------------------------------------------------
+      button:
+
+      Name "Search":
+      <button
+        aria-label="Search"
+        class="header-search-btn"
+        type="submit"
+      />
+
+      Name "Account":
+      <button
+        aria-expanded="false"
+        aria-haspopup="true"
+        class="header-action"
+        type="button"
+      />
+
+      Name "Toggle navigation":
+      <button
+        aria-controls="tantu-main-nav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+        class="nav-toggle"
+        type="button"
+      />
+
+      --------------------------------------------------
+      navigation:
+
+      Name "Main navigation":
+      <nav
+        aria-label="Main navigation"
+        class="header-nav"
+      />
+
+      --------------------------------------------------
+      list:
+
+      Name "":
+      <ul
+        class="nav-list"
+        id="tantu-main-nav"
+      />
+
+      Name "":
+      <ul
+        class="list-unstyled footer-links"
+      />
+
+      --------------------------------------------------
+      listitem:
+
+      Name "":
+      <li />
+
+      Name "":
+      <li />
+
+      Name "":
+      <li />
+
+      Name "":
+      <li />
+
+      Name "":
+      <li />
+
+      Name "":
+      <li />
+
+      Name "":
+      <li />
+
+      Name "":
+      <li />
+
+      Name "":
+      <li />
+
+      Name "":
+      <li />
+
+      Name "":
+      <li />
+
+      Name "":
+      <li />
+
+      Name "":
+      <li
+        class="nav-more"
+      />
+
+      Name "":
+      <li
+        class="nav-more"
+      />
+
+      Name "":
+      <li />
+
+      Name "":
+      <li />
+
+      Name "":
+      <li />
+
+      Name "":
+      <li />
+
+      Name "":
+      <li />
+
+      Name "":
+      <li />
+
+      Name "":
+      <li />
+
+      --------------------------------------------------
+      main:
+
+      Name "":
+      <main
+        class="tantu-main"
+      />
+
+      --------------------------------------------------
+      paragraph:
+
+      Name "":
+      <p
+        class="about-eyebrow"
+      />
+
+      Name "":
+      <p />
+
+      Name "":
+      <p
+        class="text-muted"
+      />
+
+      Name "":
+      <p
+        class="footer-subtitle"
+      />
+
+      Name "":
+      <p
+        class="footer-text"
+      />
+
+      Name "":
+      <p
+        class="footer-text mb-2"
+      />
+
+      Name "":
+      <p
+        class="footer-text mb-1"
+      />
+
+      Name "":
+      <p
+        class="footer-text mb-1"
+      />
+
+      Name "":
+      <p
+        class="footer-text mb-0"
+      />
+
+      Name "":
+      <p
+        class="footer-text"
+      />
+
+      Name "":
+      <p
+        class="mb-0"
+      />
+
+      --------------------------------------------------
+      heading:
+
+      Name "The thread that brings it all together.":
+      <h1 />
+
+      Name "TANTU":
+      <h3
+        class="footer-brand"
+      />
+
+      Name "Explore":
+      <h5
+        class="footer-heading"
+      />
+
+      Name "Atelier Address":
+      <h5
+        class="footer-heading"
+      />
+
+      Name "Connect With Us":
+      <h5
+        class="footer-heading"
+      />
+
+      --------------------------------------------------
+      img:
+
+      Name "A tailor carefully working on a garment":
+      <img
+        alt="A tailor carefully working on a garment"
+        src="/images/hero-tailoring.jpg"
+      />
+
+      --------------------------------------------------
+      contentinfo:
+
+      Name "":
+      <footer
+        class="tantu-footer"
+      />
+
+      --------------------------------------------------
+      strong:
+
+      Name "":
+      <strong />
+
+      Name "":
+      <strong />
+
+      Name "":
+      <strong />
+
+      --------------------------------------------------
+      separator:
+
+      Name "":
+      <hr
+        class="footer-divider"
+      />
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    <body>
+      <div>
+        <div
+          class="tantu-app"
+        >
+          <header
+            class="tantu-header"
+          >
+            <div
+              class="tantu-announce"
+            >
+              <div
+                class="container announce-inner"
+              >
+                <span
+                  class="announce-item"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="announce-dot"
+                  />
+                   New Collection
+                </span>
+                <span
+                  class="announce-item d-none d-md-inline"
+                >
+                  Custom Tailoring ΓÇó 28-Point Personal Fit
+                </span>
+                <span
+                  class="announce-item d-none d-lg-inline"
+                >
+                  Premium Fashion ΓÇó Vadodara Atelier
+                </span>
+                <span
+                  class="announce-links"
+                >
+                  <a
+                    href="/services"
+                  >
+                    Services
+                  </a>
+                  <a
+                    href="/faqs"
+                  >
+                    FAQs
+                  </a>
+                  <a
+                    href="/contact"
+                  >
+                    Book Fitting
+                  </a>
+                </span>
+              </div>
+            </div>
+            <div
+              class="header-main"
+            >
+              <div
+                class="container header-main-inner"
+              >
+                <a
+                  aria-label="TANTU home"
+                  class="tantu-brand"
+                  href="/"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="brand-logo"
+                    fill="none"
+                    viewBox="0 0 56 56"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle
+                      cx="28"
+                      cy="28"
+                      opacity="0.3"
+                      r="26"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                    <g
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M28 10 V46"
+                        opacity="0.5"
+                        stroke-dasharray="8 4"
+                      />
+                      <path
+                        d="M12 18 H44"
+                        opacity="0.5"
+                        stroke-dasharray="10 4"
+                      />
+                      <line
+                        opacity="0.7"
+                        x1="25"
+                        x2="31"
+                        y1="14"
+                        y2="14"
+                      />
+                      <line
+                        opacity="0.7"
+                        x1="24"
+                        x2="32"
+                        y1="20"
+                        y2="20"
+                      />
+                      <line
+                        opacity="0.7"
+                        x1="23"
+                        x2="33"
+                        y1="26"
+                        y2="26"
+                      />
+                      <line
+                        opacity="0.7"
+                        x1="24"
+                        x2="32"
+                        y1="32"
+                        y2="32"
+                      />
+                      <line
+                        opacity="0.7"
+                        x1="25"
+                        x2="31"
+                        y1="38"
+                        y2="38"
+                      />
+                    </g>
+                    <g
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.8"
+                      transform="translate(28, 28) rotate(-12)"
+                    >
+                      <path
+                        d="M-10 -10 Q-5 -5 0 0 Q5 5 10 10"
+                        stroke-width="2.5"
+                      />
+                      <path
+                        d="M10 -10 Q5 -5 0 0 Q-5 5 -10 10"
+                        stroke-width="2.5"
+                      />
+                      <circle
+                        cx="0"
+                        cy="0"
+                        fill="currentColor"
+                        opacity="0.9"
+                        r="2"
+                      />
+                    </g>
+                  </svg>
+                  <span
+                    class="brand-text"
+                  >
+                    <span
+                      class="brand-main"
+                    >
+                      TANTU
+                    </span>
+                    <span
+                      class="brand-tagline"
+                    >
+                      ...
+
+      64 |   fireEvent.click(screen.getAllByRole("link", { 
+name: "About" })[0]);
+      65 |
+    > 66 |   expect(screen.getByRole("heading", { 
+name: "The story behind TANTU" })).toBeInTheDocument();
+         |                 ^
+      67 |   expect(screen.getByRole("heading", { name: "Our 
+mission & vision" })).toBeInTheDocument();
+      68 |   expect(screen.getByText("The goals behind every 
+stitch")).toBeInTheDocument();
+      69 | });
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at getByRole (node_modules/@testing-library/dom/dist/query-helpers.js:95:19)
+      at Object.<anonymous> (src/App.test.js:66:17)
+
+Test Suites: 1 failed, 3 passed, 4 total
+Tests:       1 failed, 12 passed, 13 total
+Snapshots:   0 total
+Time:        37.749 s
+Ran all test suites.

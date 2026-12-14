@@ -356,6 +356,127 @@
   font-size: 0.95rem;
 }
 
+/* Product shelves */
+.home-shelf-section {
+  background: var(--warm-white);
+}
+
+.home-shelf-section:nth-of-type(even) {
+  background: var(--cream-soft);
+}
+
+.home-shelf-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.home-shelf-copy {
+  max-width: 60ch;
+  color: var(--muted-ink);
+  font-size: 0.9rem;
+}
+
+/* Shop the look */
+.home-look-section {
+  background: var(--champagne-beige);
+}
+
+.home-look-card {
+  display: block;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.home-look-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.home-look-card img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.home-look-card:hover img {
+  transform: scale(1.05);
+}
+
+.home-look-body {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 2.2rem 1.2rem 1.2rem;
+  background: linear-gradient(180deg, transparent, rgba(12, 34, 27, 0.88));
+  color: var(--gold-light);
+}
+
+.home-look-body h3 {
+  font-size: 1.15rem;
+  color: #fff;
+  margin-bottom: 0.25rem;
+}
+
+.home-look-body p {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Services teaser */
+.home-services-section {
+  background: var(--warm-white);
+}
+
+.home-services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.home-service-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(189, 155, 104, 0.4);
+  background: var(--champagne-beige);
+  color: var(--heritage-green);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.home-service-chip span {
+  color: var(--muted-gold);
+}
+
+.home-service-chip:hover {
+  background: var(--heritage-green);
+  color: var(--warm-white);
+}
+
+.home-service-chip:hover span {
+  color: var(--gold-light);
+}
+
+@media (max-width: 575.98px) {
+  .home-services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .home-product-card {
   display: flex;
   flex-direction: column;
@@ -422,10 +543,12 @@
   margin-bottom: 6px;
 }
 
-.home-product-price {
-  color: var(--heritage-green);
+.home-product-note {
+  color: var(--muted-gold);
   font-weight: 700;
-  font-size: 1.08rem;
+  font-size: 0.72rem;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 

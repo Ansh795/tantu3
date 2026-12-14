@@ -1,98 +1,80 @@
-import React, { useEffect, useState } from "react";
+import { API_BASE } from "../services/api";
 
-// Razorpay Payment Utility
-// Usage: const { loadRazorpay, openPayment } = useRazorpay();
-// Then call openPayment({ amount, orderId, name, email, phone, onSuccess, onError })
+// Small helpers for the checkout. The browser only ever receives an order id
+// and a public key from the server; the secret key stays on the backend.
 
-export function useRazorpay() {
-  const [razorpayLoaded, setRazorpayLoaded] = useState(false);
+const PAYMENT_API = `${API_BASE}/payment`;
 
-  useEffect(() => {
+// Load the Razorpay Checkout script once, when it is first needed.
+export function loadRazorpayScript() {
+  return new Promise((resolve, reject) => {
     if (window.Razorpay) {
-      setRazorpayLoaded(true);
+      resolve();
       return;
     }
+
+    const existing = document.querySelector("script[data-razorpay-checkout]");
+    if (existing) {
+      existing.addEventListener("load", () => resolve());
+      existing.addEventListener("error", () => reject(new Error("Payment gateway could not be loaded.")));
+      return;
+    }
+
     const script = document.createElement("script");
     script.src = "https://checkout.razorpay.com/v1/checkout.js";
     script.async = true;
-    script.onload = () => setRazorpayLoaded(true);
-    script.onerror = () => console.error("Razorpay script failed to load");
+    script.dataset.razorpayCheckout = "true";
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error("Payment gateway could not be loaded."));
     document.body.appendChild(script);
-    return () => {
-      if (document.body.contains(script)) document.body.removeChild(script);
-    };
-  }, []);
-
-  const openPayment = (options) => {
-    if (!razorpayLoaded) {
-      console.error("Razorpay not loaded yet");
-      options.onError?.("Payment system not ready. Please try again.");
-      return;
-    }
-
-    const razorpayOptions = {
-      key: options.key || "rzp_test_1DP5mmOlF5G5ag", // Test key - replace with your live key
-      amount: options.amount, // Amount in paise (₹100 = 10000)
-      currency: options.currency || "INR",
-      name: options.name || "TANTU Atelier",
-      description: options.description || "Custom Tailoring Order",
-      order_id: options.orderId, // Optional: pre-created order from backend
-      handler: (response) => {
-        options.onSuccess?.(response);
-      },
-      prefill: {
-        name: options.name || "",
-        email: options.email || "",
-        contact: options.phone || "",
-      },
-      notes: options.notes || {},
-      theme: {
-        color: "#173D32", // TANTU brand color
-      },
-      modal: {
-        ondismiss: () => {
-          options.onError?.("Payment cancelled by user");
-        },
-      },
-    };
-
-    const rzp = new window.Razorpay(razorpayOptions);
-    rzp.open();
-  };
-
-  return { razorpayLoaded, openPayment };
+  });
 }
 
-// Create order on backend (call this before opening payment)
-export async function createRazorpayOrder(amount, notes = {}) {
+async function readJson(response) {
   try {
-    const response = await fetch("http://localhost:5000/api/payments/create-order", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ amount, notes }),
-    });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.message || "Failed to create order");
-    return data;
-  } catch (error) {
-    console.error("Create order error:", error);
-    throw error;
+    return await response.json();
+  } catch {
+    return {};
   }
 }
 
-// Verify payment on backend
-export async function verifyRazorpayPayment(paymentId, orderId, signature) {
+// Step 1: send the cart and delivery details to the server.
+// The server prices the order and creates the Razorpay order.
+export async function createPaymentOrder(payload) {
+  let response;
   try {
-    const response = await fetch("http://localhost:5000/api/payments/verify", {
+    response = await fetch(`${PAYMENT_API}/create-order`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ paymentId, orderId, signature }),
+      body: JSON.stringify(payload),
     });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.message || "Payment verification failed");
-    return data;
-  } catch (error) {
-    console.error("Verify payment error:", error);
-    throw error;
+  } catch {
+    throw new Error("Could not reach the atelier server. Please check your connection.");
   }
+
+  const data = await readJson(response);
+  if (!response.ok) {
+    throw new Error(data.message || "Could not start the payment.");
+  }
+  return data;
+}
+
+// Step 2: the server checks the Razorpay signature before we show success.
+export async function verifyPayment(payload) {
+  let response;
+  try {
+    response = await fetch(`${PAYMENT_API}/verify`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+  } catch {
+    throw new Error("Could not reach the atelier server to confirm the payment.");
+  }
+
+  const data = await readJson(response);
+  if (!response.ok || data.success !== true) {
+    throw new Error(data.message || "Payment verification failed.");
+  }
+  return data;
 }

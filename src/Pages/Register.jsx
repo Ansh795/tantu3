@@ -46,7 +46,7 @@ function Register() {
       await register(name.trim(), email.trim(), password, phone.trim());
       const pendingItem = location.state?.pendingItem;
       if (pendingItem?.product && pendingItem.size && pendingItem.colour) {
-        addItem(
+        await addItem(
           pendingItem.product,
           pendingItem.size,
           pendingItem.colour,

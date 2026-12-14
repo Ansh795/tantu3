@@ -1,0 +1,197 @@
+/* 3D product viewer (React Three Fiber + Three.js) */
+.pmv-wrap {
+  position: relative;
+  width: 100%;
+  height: 520px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(23, 61, 50, 0.12);
+  background: #fbf7ee;
+}
+
+.pmv-wrap.is-fullscreen,
+.pmv-wrap:fullscreen {
+  height: 100vh;
+  width: 100vw;
+  border: 0;
+  border-radius: 0;
+  background: #fbf7ee;
+}
+
+.pmv-stage {
+  position: absolute;
+  inset: 0;
+}
+
+.pmv-stage canvas {
+  display: block;
+  touch-action: none;
+}
+
+.pmv-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  background: rgba(251, 247, 238, 0.9);
+  color: var(--heritage-green, #173d32);
+  font-size: 0.95rem;
+  font-weight: 600;
+  z-index: 3;
+}
+
+.pmv-spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid rgba(23, 61, 50, 0.2);
+  border-top-color: var(--muted-gold, #c5a15a);
+  animation: pmv-spin 0.9s linear infinite;
+}
+
+@keyframes pmv-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pmv-error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 32px;
+  text-align: center;
+  background: #fbf7ee;
+}
+
+.pmv-error h3 {
+  font-family: var(--font-heading, serif);
+  color: var(--heritage-green, #173d32);
+  margin: 0;
+}
+
+.pmv-error p {
+  max-width: 420px;
+  color: #5a5750;
+  margin: 0;
+}
+
+.pmv-badges {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.pmv-badge {
+  background: rgba(23, 61, 50, 0.92);
+  color: #fdf8ec;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.pmv-badge-muted {
+  background: rgba(197, 161, 90, 0.95);
+  color: #2b2213;
+}
+
+.pmv-toolbar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 6px;
+  z-index: 2;
+}
+
+.pmv-tool {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid rgba(23, 61, 50, 0.25);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--heritage-green, #173d32);
+  font-size: 1.1rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.pmv-tool:hover,
+.pmv-tool:focus-visible {
+  background: var(--champagne-beige, #efe4cc);
+  transform: translateY(-1px);
+}
+
+.pmv-tool-wide {
+  width: auto;
+  padding: 0 12px;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+
+.pmv-hint {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  font-size: 0.72rem;
+  color: #5a5750;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  z-index: 2;
+  pointer-events: none;
+}
+
+@media (max-width: 991px) {
+  .pmv-wrap {
+    height: 420px;
+  }
+}
+
+@media (max-width: 575px) {
+  .pmv-wrap {
+    height: 330px;
+  }
+
+  .pmv-badge-muted {
+    display: none;
+  }
+
+  .pmv-badge {
+    font-size: 0.6rem;
+    padding: 4px 8px;
+  }
+
+  .pmv-hint {
+    font-size: 0.65rem;
+    max-width: 92%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .pmv-tool {
+    width: 34px;
+    height: 34px;
+  }
+}

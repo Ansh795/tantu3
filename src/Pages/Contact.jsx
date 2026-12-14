@@ -2,6 +2,19 @@ import React, { useState } from "react";
 import { useLocation } from "react-router-dom";
 import "./Contact.css";
 import { useAuth } from "../context/AuthContext";
+import { API_URL } from "../services/api";
+
+// The atelier's WhatsApp number is only used for the optional secondary
+// "message us" shortcut. It matches the phone shown on this page.
+const WHATSAPP_NUMBER = "918469131030";
+
+// Validate an Indian mobile number: 10 digits, starting 6-9 (a leading +91/0
+// is accepted and ignored).
+function isValidIndianMobile(value) {
+  const digits = String(value || "").replace(/\D/g, "");
+  const local = digits.length > 10 ? digits.slice(-10) : digits;
+  return /^[6-9]\d{9}$/.test(local);
+}
 
 // Contact Module: Displays atelier information and saves enquiries to MySQL.
 function Contact() {
@@ -82,11 +95,9 @@ function Contact() {
       return "Please enter a valid email address.";
     }
 
-    const phoneDigits = formData.phone.replace(/\D/g, "");
-    if (phoneDigits.length < 10) {
-      return "Please enter a valid 10-digit phone number.";
+    if (!isValidIndianMobile(formData.phone)) {
+      return "Please enter a valid 10-digit Indian mobile number (for example 9876543210).";
     }
-
     if (!formData.message.trim()) {
       return "Please write a brief message or preferred appointment date.";
     }
@@ -94,9 +105,11 @@ function Contact() {
     return "";
   };
 
-  // Handle form submission and redirect to WhatsApp with enquiry details.
+  // Save the enquiry in the database, then show the server's confirmation.
+  // The button is disabled while saving so a double click cannot create two rows.
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
     setStatusMessage({ type: "", text: "" });
 
     const validationError = validateForm();
@@ -107,24 +120,26 @@ function Contact() {
 
     setIsSubmitting(true);
     try {
-      // Build WhatsApp message with form data
-      const whatsappNumber = "919106481518"; // +91 9106481518
-      const message = encodeURIComponent(
-        `New Enquiry from TANTU Website\n\n` +
-        `Name: ${formData.name}\n` +
-        `Email: ${formData.email}\n` +
-        `Phone: ${formData.phone}\n` +
-        `Service: ${formData.service}\n` +
-        `Message: ${formData.message}`
-      );
-      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${message}`;
-      
-      // Open WhatsApp in new tab
-      window.open(whatsappUrl, "_blank");
+      const response = await fetch(API_URL("enquiries"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim(),
+          service: formData.service,
+          message: formData.message.trim(),
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.message || "We could not save your enquiry. Please try again.");
+      }
 
       setStatusMessage({
         type: "success",
-        text: "Opening WhatsApp... Please send the message to complete your enquiry.",
+        text: data.message || "Thank you! Your enquiry has been saved successfully.",
       });
 
       // Keep reusable customer details while clearing the one-off appointment message.
@@ -147,11 +162,22 @@ function Contact() {
     } catch (error) {
       setStatusMessage({
         type: "danger",
-        text: error.message || "Failed to open WhatsApp. Please try again.",
+        text:
+          error.message === "Failed to fetch"
+            ? "We could not reach the atelier server. Please check your connection and try again."
+            : error.message || "We could not save your enquiry. Please try again.",
       });
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  // Optional shortcut: open WhatsApp with the same details already typed.
+  const openWhatsApp = () => {
+    const text = encodeURIComponent(
+      `New Enquiry from TANTU Website\n\nName: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nService: ${formData.service}\nMessage: ${formData.message}`
+    );
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank", "noopener");
   };
 
   return (
@@ -182,7 +208,7 @@ function Contact() {
 
               <div className="info-item">
                 <h6>Atelier Address</h6>
-                <p>16, Vraj Complex, Near Krishna Hotel, Parivar Char Rasta, Waghodia Road, Vadodara, Gujarat – 390019</p>
+                <p>16, Vraj Complex, Near Krishna Hotel, Parivar Char Rasta, Waghodia Road, Vadodara, Gujarat - 390019</p>
               </div>
 
               <div className="info-item">
@@ -198,7 +224,7 @@ function Contact() {
               <div className="info-item mb-0">
                 <h6>Working Hours</h6>
                 <p className="mb-0">
-                  Monday – Saturday: 10:30 AM – 8:30 PM
+                  Monday - Saturday: 10:30 AM – 8:30 PM
                   <br />
                   Sunday: By Prior Appointment
                 </p>
@@ -324,8 +350,16 @@ function Contact() {
                       type="submit"
                       className="btn btn-tantu-primary w-100"
                       disabled={isSubmitting}
+                      aria-busy={isSubmitting}
                     >
                       {isSubmitting ? "Saving Enquiry..." : "Submit Enquiry"}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-tantu-outline w-100 mt-2"
+                      onClick={openWhatsApp}
+                    >
+                      Or Message Us on WhatsApp
                     </button>
                   </div>
                 </div>

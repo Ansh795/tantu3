@@ -36,6 +36,10 @@ export function AuthProvider({ children }) {
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.message || "Registration failed.");
+    // Save the session now, so code that runs right after register (for
+    // example adding the chosen garment) already sends the new token.
+    if (data.token) localStorage.setItem("tantu_token", data.token);
+    if (data.user) localStorage.setItem("tantu_user", JSON.stringify(data.user));
     setUser(data.user);
     setToken(data.token);
     return data;
@@ -50,19 +54,60 @@ export function AuthProvider({ children }) {
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.message || "Login failed.");
+    // Save the session now, so code that runs right after login (for
+    // example adding the chosen garment) already sends the new token.
+    if (data.token) localStorage.setItem("tantu_token", data.token);
+    if (data.user) localStorage.setItem("tantu_user", JSON.stringify(data.user));
     setUser(data.user);
     setToken(data.token);
     return data;
   };
 
-  // Log out
-  const logout = () => {
+  // Re-read the signed-in user from the server (used after a profile edit).
+  const refreshUser = async () => {
+    if (!token) return null;
+    try {
+      const res = await fetch(`${API}/me`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const data = await res.json();
+      if (!res.ok) return null;
+      setUser(data.user);
+      return data.user;
+    } catch {
+      return null;
+    }
+  };
+
+  const updateUser = (patch) => {
+    setUser((previous) => (previous ? { ...previous, ...patch } : previous));
+  };
+
+  // Log out. The server session is revoked as well, so the token cannot be
+  // reused after logging out.
+  const logout = async () => {
+    if (token) {
+      try {
+        await fetch(`${API}/logout`, {
+          method: "POST",
+          headers: { Authorization: `Bearer ${token}` },
+        });
+      } catch {
+        // Local logout still proceeds if the server is unreachable.
+      }
+    }
+    // Remove the session first, then the React state. The cart provider sees
+    // the empty token and clears this customer's cart from the browser only.
+    localStorage.removeItem("tantu_token");
+    localStorage.removeItem("tantu_user");
     setUser(null);
     setToken("");
   };
 
   return (
-    <AuthContext.Provider value={{ user, token, login, register, logout }}>
+    <AuthContext.Provider
+      value={{ user, token, login, register, logout, refreshUser, updateUser }}
+    >
       {children}
     </AuthContext.Provider>
   );

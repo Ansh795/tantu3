@@ -1,54 +1,90 @@
 # TANTU — The Art of Tailoring
 
-## TANTU database and admin setup
+Premium bespoke tailoring storefront (React 19 + React Router + Bootstrap 5) with a
+Node.js/Express + MySQL API and Razorpay test checkout.
 
-The storefront reads products from the PHP + MySQL backend; it does not display
-local demo products if MySQL is stopped.
+## Run the project
 
-1. Start **Apache** and **MySQL** in XAMPP.
-2. Copy the `backend` folder into `C:\xampp\htdocs\tantu3` so the API is at
-   `C:\xampp\htdocs\tantu3\backend\api`. (The React project can stay in its
-   current folder.)
-3. In phpMyAdmin, import `database/tantupro_db.sql` once for a fresh database,
-   then run `database/assign_product_photos.sql`. For an existing TANTU
-   database, run `database/migrate_user_phone.sql`,
-   `database/migrate_admin_sessions.sql`, and then
-   `database/assign_product_photos.sql`. The starter-catalogue migration
-   refreshes descriptions, colour options, and image rows for the 35 standard
-   products, and adds suggested, editable product specifications; back up
-   custom edits to those products before applying it.
-4. If needed, update the MySQL host, database, username, and password in
-   `backend/config/db.php`, then copy the updated backend folder to XAMPP.
-5. If your XAMPP folder is not named `tantu3`, create
-   `.env.development.local` in the React project root:
-   ```text
-   REACT_APP_API_BASE=http://localhost/tantu3/backend/api
-   ```
-6. Run `npm install` once, then `npm start`.
-7. Register a user in the app, then make that account an administrator in
-   phpMyAdmin:
-   ```sql
-   UPDATE users SET role = 'admin' WHERE email = 'your-email@example.com';
-   ```
-8. Log in again; administrator accounts open `/admin`, where products, sizes,
-   colours, detailed tailoring specifications, availability, pricing, and up
-   to five product photos can be managed.
+### 1. Database (MySQL)
 
-When XAMPP's MySQL service is stopped, the product pages show a database error
-and retry control instead of stale sample data. See
-[`documentation/PROJECT_DOCUMENTATION.md`](documentation/PROJECT_DOCUMENTATION.md)
-for details.
+1. Start MySQL (XAMPP or a local MySQL server).
+2. The API connects to the database named in `backend/.env` (default
+   `tantu_tailoring`). The server adds any missing columns/tables it needs on
+   startup and never deletes existing rows.
+3. For a brand-new database, import `database/tantupro_db.sql`, then run
+   `database/assign_product_photos.sql` once so all 35 products have their photo
+   rows.
 
-Starter product descriptions, specifications, and three colour-specific
-photos for each of the 35 starter products are loaded by
-`database/assign_product_photos.sql`. The locally hosted Pexels stock photos
-are illustrative, not exact representations of bespoke garments; see
+### 2. Backend API
+
+```text
+cd backend
+npm install
+node server.js
+```
+
+The API runs at `http://localhost:5000`. Configuration lives in `backend/.env`:
+
+```text
+PORT=5000
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=
+DB_NAME=tantu_tailoring
+RAZORPAY_KEY_ID=your_test_key_id
+RAZORPAY_KEY_SECRET=your_test_key_secret
+CORS_ORIGIN=http://localhost:3000
+```
+
+`RAZORPAY_KEY_SECRET` must be a real Razorpay **test** secret for live test
+payments. While it is left as `your_test_secret_here`, checkout runs in a clearly
+labelled demo mode: the server still prices, saves and verifies the order, but no
+real Razorpay window opens.
+
+### 3. Frontend
+
+```text
+npm install
+npm start
+```
+
+Open `http://localhost:3000`. To point the UI at a different API host, create
+`.env.development.local`:
+
+```text
+REACT_APP_API_BASE=http://localhost:5000/api
+```
+
+### 4. Tests and production build
+
+```text
+$env:CI="true"; npx react-scripts test --watchAll=false
+npm run build
+```
+
+### Admin access
+
+Register a user in the app, then promote that account in MySQL:
+
+```sql
+UPDATE users SET role = 'admin' WHERE email = 'your-email@example.com';
+```
+
+Log in again and open `/admin`.
+
+Product cards, the product page, the cart and the checkout summary show the
+list price from MySQL. The checkout server re-prices every line before payment,
+so the amount charged never depends on a value sent by the browser.
+
+### About the product photos
+
+The locally hosted Pexels stock photos are illustrative, not exact
+representations of bespoke garments; see
 [`public/images/products/SOURCES.md`](public/images/products/SOURCES.md) for
-licensing and source details.
-
-Button, lining, fit, care, and colourway notes begin as clearly labelled
-suggestions. Confirm their exact details with the atelier in the admin panel;
-only mark them verified after checking the actual garment and fabric swatches.
+licensing and source details. Each product folder holds `front.jpg`,
+`back.jpg`, `left-shoulder.jpg`, and `right-shoulder.jpg`; replace those files
+with real photographs when they are available (no code changes needed).
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 

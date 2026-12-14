@@ -53,21 +53,35 @@
   padding-left: 5px;
 }
 
-.social-pill {
-  display: inline-block;
-  padding: 6px 14px;
+.footer-contact-link {
+  color: var(--champagne-beige);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-contact-link:hover {
+  color: var(--muted-gold);
+  text-decoration: underline;
+}
+
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
   border: 1px solid var(--muted-gold);
-  border-radius: 20px;
+  border-radius: 50%;
   color: var(--warm-white);
   text-decoration: none;
-  font-size: 0.85rem;
   transition: all 0.3s ease;
 }
 
-.social-pill:hover {
+.social-icon:hover {
   background-color: var(--muted-gold);
   color: var(--charcoal);
   transform: translateY(-2px);
+  border-color: var(--muted-gold);
 }
 
 .footer-divider {

@@ -36,7 +36,7 @@ function Login() {
 
       const pendingItem = location.state?.pendingItem;
       if (pendingItem?.product && pendingItem.size && pendingItem.colour) {
-        addItem(
+        await addItem(
           pendingItem.product,
           pendingItem.size,
           pendingItem.colour,

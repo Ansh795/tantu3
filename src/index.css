@@ -1,18 +1,19 @@
 /* Global theme variables and base styles for TANTU */
 :root {
-  --heritage-green: #0E2A23;
-  --deep-green: #091E18;
-  --emerald-mid: #173D32;
-  --champagne-beige: #F5F0E3;
-  --cream-soft: #FAF7F0;
-  --muted-gold: #C99A3E;
-  --gold-light: #E2BE72;
-  --gold-soft: rgba(201, 154, 62, 0.16);
-  --warm-white: #FFFFFF;
-  --charcoal: #232323;
-  --muted-ink: #5A5E59;
-  --shadow-soft: 0 10px 30px rgba(14, 42, 35, 0.08);
-  --shadow-hover: 0 20px 44px rgba(14, 42, 35, 0.16);
+  --heritage-green: #244B3C;
+  --deep-green: #1A3A2F;
+  --emerald-mid: #2D5A49;
+  --champagne-beige: #E8DCC8;
+  --cream-soft: #F8F5EF;
+  --muted-gold: #B79A65;
+  --gold-light: #D7C08A;
+  --gold-soft: rgba(183, 154, 101, 0.14);
+  --warm-white: #F8F5EF;
+  --surface-white: #FFFDF9;
+  --charcoal: #252525;
+  --muted-ink: #5A5A56;
+  --shadow-soft: 0 10px 30px rgba(36, 75, 60, 0.08);
+  --shadow-hover: 0 20px 44px rgba(36, 75, 60, 0.14);
 }
 
 /* Smooth scrolling for single-page navigation links */
@@ -22,23 +23,27 @@ html {
 
 body {
   margin: 0;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background-color: var(--warm-white);
   color: var(--charcoal);
-  line-height: 1.65;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
 }
 
 /* Premium text selection */
 ::selection {
   background-color: var(--muted-gold);
-  color: var(--heritage-green);
+  color: #fff;
 }
 
 /* Elegant serif font for brand titles and section headings */
 h1, h2, h3, h4, .brand-serif {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  letter-spacing: 0.3px;
+  font-family: 'Playfair Display', Georgia, serif;
+  letter-spacing: 0.01em;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
 }
 
 /* Offset anchor sections so sticky navbar does not cover headings */
@@ -61,3 +66,24 @@ textarea:focus-visible {
 ::-webkit-scrollbar-track { background: var(--champagne-beige); }
 ::-webkit-scrollbar-thumb { background: var(--heritage-green); border-radius: 6px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--muted-gold); }
+
+/* Respect the visitor's motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Never allow a stray wide element to create a sideways scrollbar.
+   `clip` is used instead of `hidden` so the sticky header keeps working. */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+}

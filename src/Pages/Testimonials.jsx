@@ -73,6 +73,11 @@ function Testimonials() {
             </div>
           ))}
         </div>
+
+        <p className="testimonial-demo-note text-center mt-4 mb-0">
+          Sample client stories shown for this preview. Verified reviews are
+          added as each commission is completed.
+        </p>
       </div>
     </section>
   );

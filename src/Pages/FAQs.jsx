@@ -30,14 +30,14 @@ const DEFAULT_FAQS = [
       "Walk-ins are always welcome, though booking an appointment through our Contact form ensures dedicated time with our master cutter.",
   },
   {
-    question: "What is the price range for bespoke suits and sherwanis?",
+    question: "How is the price of a bespoke garment decided?",
     answer:
-      "Bespoke suits start at ₹15,999, Bandhgalas from ₹18,500, and Wedding Sherwanis from ₹24,000. Final price depends on fabric choice, lining, handwork, and detailing. We provide a transparent quote after fabric selection.",
+      "Every garment is quoted personally by the atelier after you choose the fabric, lining, handwork and detailing. A transparent written quote is shared at your fitting or at secure checkout, so you always know what you are approving before any work begins.",
   },
   {
     question: "Do you offer home delivery or shipping outside Vadodara?",
     answer:
-      "Yes, we ship pan-India via trusted courier partners. Delivery takes 2-5 business days after final fitting. Shipping is complimentary for orders above ₹25,000. International shipping available on request.",
+      "Yes, we ship pan-India via trusted courier partners. Delivery takes 2-5 business days after final fitting. Shipping charges, if any, are confirmed with your quote. International shipping is available on request.",
   },
   {
     question: "What payment methods do you accept?",

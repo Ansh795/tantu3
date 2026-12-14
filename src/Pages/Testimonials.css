@@ -60,3 +60,9 @@
   color: var(--muted-gold);
   font-weight: 500;
 }
+
+.testimonial-demo-note {
+  color: var(--muted-ink);
+  font-size: 0.78rem;
+  letter-spacing: 0.3px;
+}
