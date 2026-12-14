@@ -321,7 +321,7 @@
     "price": "5500",
     "stock": "10",
     "sizes": "36,38,40,42,44,46",
-    "colors": "",
+    "colors": "Beige",
     "fabric": "Linen Silk",
     "gender": "Men",
     "collection": "Premium Collection",
@@ -329,9 +329,7 @@
       "mtora-jacket-1.jpg",
       "mtora-jacket-2.jpg",
       "mtora-jacket-3.jpg",
-      "mtora-jacket-4.jpg",
-      "mtora-jacket-5.jpg",
-      "mtora-jacket-6.jpg"
+      "mtora-jacket-4.jpg"
     ]
   },
   {
@@ -357,6 +355,126 @@
       "voxati-jacket-6.jpg",
       "voxati-jacket-7.jpg",
       "voxati-jacket-8.jpg"
+    ]
+  },
+  {
+    "source_platform": "Amazon",
+    "source_url": "https://www.amazon.in/dp/B0H218SGQV",
+    "name": "KISAH Men's Blended Embellished Sherwani Set",
+    "brand": "KISAH",
+    "category": "Ethnic Suits",
+    "description": "Men's embellished sherwani set with coordinated traditional pieces for weddings and festive occasions. Dry clean only.",
+    "price": "9099",
+    "stock": "10",
+    "sizes": "XS,S,M,L,XL",
+    "colors": "Black",
+    "fabric": "Blended",
+    "gender": "Men",
+    "collection": "Wedding Collection",
+    "images": [
+      "kisah-sherwani-1.jpg",
+      "kisah-sherwani-2.jpg",
+      "kisah-sherwani-3.jpg",
+      "kisah-sherwani-4.jpg",
+      "kisah-sherwani-5.jpg",
+      "kisah-sherwani-6.jpg",
+      "kisah-sherwani-7.jpg"
+    ]
+  },
+  {
+    "source_platform": "Amazon",
+    "source_url": "https://www.amazon.in/dp/B0HN21ZPVP",
+    "name": "MTORA Men's Linen Silk 3 Piece Ethnic Set with Shirt, Pant and Modi Jacket",
+    "brand": "MTORA",
+    "category": "Ethnic Suits",
+    "description": "Men's 3-piece ethnic set with a sleeveless embroidered waistcoat, long-sleeved shirt, and trousers in a linen viscose blend.",
+    "price": "5500",
+    "stock": "10",
+    "sizes": "36",
+    "colors": "Green",
+    "fabric": "Linen Viscose",
+    "gender": "Men",
+    "collection": "Wedding Collection",
+    "images": [
+      "mtora-ethnic-set-1.jpg",
+      "mtora-ethnic-set-2.jpg",
+      "mtora-ethnic-set-3.jpg",
+      "mtora-ethnic-set-4.jpg",
+      "mtora-ethnic-set-5.jpg"
+    ]
+  },
+  {
+    "source_platform": "Amazon",
+    "source_url": "https://www.amazon.in/dp/B0CPFNBGWL",
+    "name": "VASTRAMAY Matka Silk Textured Sherwani and Pant Style Kurta Set for Men",
+    "brand": "VASTRAMAY",
+    "category": "Ethnic Suits",
+    "description": "Men's solid textured Matka silk sherwani and pant-style pyjama set with metal buttons for weddings and festive occasions.",
+    "price": "3853",
+    "stock": "10",
+    "sizes": "36",
+    "colors": "Black",
+    "fabric": "Matka Silk",
+    "gender": "Men",
+    "collection": "Wedding Collection",
+    "images": [
+      "vastramay-sherwani-1.jpg",
+      "vastramay-sherwani-2.jpg",
+      "vastramay-sherwani-3.jpg",
+      "vastramay-sherwani-4.jpg",
+      "vastramay-sherwani-5.jpg",
+      "vastramay-sherwani-6.jpg",
+      "vastramay-sherwani-7.jpg",
+      "vastramay-sherwani-8.jpg"
+    ]
+  },
+  {
+    "source_platform": "Amazon",
+    "source_url": "https://www.amazon.in/dp/B0H5CWKHSZ",
+    "name": "SANMAN ethnix by RAYMOND Men's Jacquard Pattern Festive Kurta",
+    "brand": "SANMAN ethnix by RAYMOND",
+    "category": "Ethnic Suits",
+    "description": "Men's regular-fit jacquard festive kurta with a mandarin collar and full sleeves.",
+    "price": "1657",
+    "stock": "10",
+    "sizes": "S,M,L,XL,2XL",
+    "colors": "Maroon",
+    "fabric": "100% Polyester",
+    "gender": "Men",
+    "collection": "Festive Collection",
+    "images": [
+      "sanman-kurta-1.jpg",
+      "sanman-kurta-2.jpg",
+      "sanman-kurta-3.jpg",
+      "sanman-kurta-4.jpg",
+      "sanman-kurta-5.jpg",
+      "sanman-kurta-6.jpg",
+      "sanman-kurta-7.jpg"
+    ]
+  },
+  {
+    "source_platform": "Amazon",
+    "source_url": "https://www.amazon.in/dp/B0CG6CV5J2",
+    "name": "KISAH Men's Silk Blend Woven Design Indo-Western Sherwani Set",
+    "brand": "KISAH",
+    "category": "Ethnic Suits",
+    "description": "Men's regular-fit silk-blend Indo-Western sherwani set with top and bottom, in an olive woven design.",
+    "price": "5579",
+    "stock": "10",
+    "sizes": "42",
+    "colors": "Olive",
+    "fabric": "Silk Blend",
+    "gender": "Men",
+    "collection": "Wedding Collection",
+    "images": [
+      "kisah-indo-western-1.jpg",
+      "kisah-indo-western-2.jpg",
+      "kisah-indo-western-3.jpg",
+      "kisah-indo-western-4.jpg",
+      "kisah-indo-western-5.jpg",
+      "kisah-indo-western-6.jpg",
+      "kisah-indo-western-7.jpg",
+      "kisah-indo-western-8.jpg"
     ]
   }
 ]

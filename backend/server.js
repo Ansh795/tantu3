@@ -118,7 +118,9 @@ function normalizeProductRow(row, imageRecords) {
   const views = [];
   for (const img of imageRecords) {
     if (img.variant_color) {
-      color_images[img.variant_color] = img.image_path;
+      if (!Object.prototype.hasOwnProperty.call(color_images, img.variant_color)) {
+        color_images[img.variant_color] = img.image_path;
+      }
       image_colors[img.image_path] = img.variant_color;
     }
     if (img.view) {

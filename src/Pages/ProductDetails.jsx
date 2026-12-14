@@ -16,6 +16,7 @@ const colourSwatches = {
   Emerald: "#08734f",
   Charcoal: "#454544",
   Grey: "#858585",
+  Green: "#2f6b45",
   Black: "#242321",
   Ivory: "#f4efdf",
   Gold: "#c5a15a",
@@ -31,6 +32,7 @@ const colourSwatches = {
   "Light Grey": "#b7b9b8",
   White: "#ffffff",
   Blue: "#527ca9",
+  "Blue #1": "#527ca9",
   "Sky Blue": "#84b8dc",
   "Light Blue": "#a5c9e6",
   "Pale Pink": "#e6b3bd",
@@ -187,43 +189,52 @@ function ProductDetails() {
     };
   }, [product]);
 
-  // The four gallery views for the product's main colourway.
-  // Priority: the four image_entries views, then the explicit front / back /
-  // left / right columns from MySQL. Every image belongs to this product and
-  // colourway, so the four views can never mix two different garments.
   const galleryItems = useMemo(() => {
     if (!product) return [];
 
-    const entries = Array.isArray(product.image_entries) ? product.image_entries : [];
+    const entries = Array.isArray(product.image_entries)
+      ? product.image_entries.filter((entry) => entry.image_path)
+      : [];
     const chosen = String(colour || "").trim().toLowerCase();
+    const selectedEntries = chosen
+      ? entries.filter(
+          (entry) =>
+            String(entry.variant_color || "").trim().toLowerCase() === chosen
+        )
+      : [];
+    const defaultVariant = entries.find((entry) => entry.variant_color)?.variant_color;
+    const galleryEntries = selectedEntries.length
+      ? selectedEntries
+      : defaultVariant
+      ? entries.filter(
+          (entry) =>
+            String(entry.variant_color || "").trim().toLowerCase() ===
+            String(defaultVariant).trim().toLowerCase()
+        )
+      : entries;
 
-    if (chosen) {
-      const variantEntries = entries.filter(
-        (entry) =>
-          entry.image_path &&
-          String(entry.variant_color || "").trim().toLowerCase() === chosen
+    if (galleryEntries.length) {
+      const orderedViews = VIEW_ORDER.map((view) =>
+        galleryEntries.find((entry) => entry.view === view)
+      ).filter(Boolean);
+      const orderedPaths = new Set(orderedViews.map((entry) => entry.image_path));
+      const remainingImages = galleryEntries.filter(
+        (entry) => !orderedPaths.has(entry.image_path)
       );
-      if (variantEntries.length) {
-        const orderedViews = VIEW_ORDER.map((view) =>
-          variantEntries.find((entry) => entry.view === view)
-        ).filter(Boolean);
-        const extras = variantEntries.filter((entry) => !entry.view);
-        return [...orderedViews, ...extras].map((entry, index) => ({
-          key: `${entry.image_path}-${index}`,
-          view: entry.view || "",
-          label:
-            (entry.view && VIEW_LABELS[entry.view]) ||
-            entry.variant_color ||
-            `View ${index + 1}`,
-          path: entry.image_path,
-          ariaLabel: `${product.name} in ${colour} - view ${index + 1}`,
-        }));
-      }
-    }
 
-    const fourViews = VIEW_ORDER.map((view) =>
-      entries.find((entry) => entry.view === view && entry.image_path)
-    ).filter(Boolean);
+      return [...orderedViews, ...remainingImages].map((entry, index) => ({
+        key: `${entry.image_path}-${index}`,
+        view: entry.view || "",
+        label:
+          (entry.view && VIEW_LABELS[entry.view]) ||
+          entry.variant_color ||
+          `View ${index + 1}`,
+        path: entry.image_path,
+        ariaLabel: `${product.name}${
+          entry.variant_color ? ` in ${entry.variant_color}` : ""
+        } - view ${index + 1}`,
+      }));
+    }
 
     const sideViews = [
       { view: "front", label: "Front", path: product.front_image || product.image },
@@ -231,39 +242,26 @@ function ProductDetails() {
       { view: "left", label: "Left side", path: product.left_image },
       { view: "right", label: "Right side", path: product.right_image },
     ].filter((item) => item.path);
-
-    const productViews = fourViews.length
-      ? fourViews.map((entry) => ({
-          view: entry.view,
-          label: VIEW_LABELS[entry.view] || entry.view,
-          path: entry.image_path,
-          variant: entry.variant_color || "",
-        }))
-      : sideViews.length >= 2
-      ? sideViews.map((item) => ({ ...item, variant: "" }))
-      : [];
-
-    if (productViews.length > 0) {
-      return productViews.map((entry) => ({
-        key: entry.view,
-        view: entry.view,
-        label: entry.label,
-        path: entry.path,
-        ariaLabel: `${product.name} - ${entry.label} view`,
-      }));
-    }
-
     const images = Array.isArray(product.images) && product.images.length
       ? product.images
       : [product.image].filter(Boolean);
+    const imagePaths = [
+      ...sideViews.map((item) => item.path),
+      ...images,
+    ].filter((path, index, all) => path && all.indexOf(path) === index);
 
-    return images.map((path, index) => ({
-      key: `${path}-${index}`,
-      view: "",
-      label: `View ${index + 1}`,
-      path,
-      ariaLabel: `${product.name} view ${index + 1}`,
-    }));
+    return imagePaths.map((path, index) => {
+      const sideView = sideViews.find((item) => item.path === path);
+      return {
+        key: `${path}-${index}`,
+        view: sideView?.view || "",
+        label: sideView?.label || `View ${index + 1}`,
+        path,
+        ariaLabel: `${product.name} - ${
+          sideView?.label || `view ${index + 1}`
+        }`,
+      };
+    });
   }, [product, colour]);
 
   // Reset all choices when a different product loads, showing the front view.
