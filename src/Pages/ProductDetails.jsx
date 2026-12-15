@@ -282,7 +282,7 @@ function ProductDetails() {
     setActiveImage(fallbackImage);
     setZoomed(false);
     setSize("");
-    setColour("");
+    setColour(uniqueCommaSeparatedValues(product.colors || product.available_colors)[0] || "");
     setQuantity(1);
     setMessage({ type: "", text: "" });
     setPin("");
@@ -547,6 +547,17 @@ function ProductDetails() {
   ].filter(([, value]) => typeof value === "string" && value.trim());
 
   const showingColourway = galleryItems.length === 1 && galleryItems[0].key.startsWith("colour-");
+  const colourThumb = (option) =>
+    product.color_images?.[option] ||
+    (Array.isArray(product.image_entries)
+      ? product.image_entries.find(
+          (entry) =>
+            entry.image_path &&
+            String(entry.variant_color || "").trim().toLowerCase() ===
+              String(option).trim().toLowerCase()
+        )?.image_path
+      : "") ||
+    "";
   const saved = isWishlisted(product.id);
   const recentlyViewed = reminders();
 
@@ -575,6 +586,31 @@ function ProductDetails() {
         <div className="row g-4 align-items-start mt-2">
           <div className="col-lg-6 fade-in-section">
             <div className="pd-image-container">
+              <div className="pd-gallery-layout">
+                {galleryItems.length > 1 && (
+                  <div className="pd-view-thumbnails" aria-label="Product images">
+                    {galleryItems.map((item) => (
+                      <button
+                        key={item.key}
+                        type="button"
+                        className={`pd-view-thumb ${
+                          activeImage === item.path ? "active" : ""
+                        }`}
+                        onClick={() => handleThumbnailSelect(item)}
+                        onMouseEnter={() => handleThumbnailSelect(item)}
+                        aria-label={item.ariaLabel}
+                        aria-pressed={activeImage === item.path}
+                      >
+                        <img
+                          src={productImageUrl(item.path)}
+                          alt={item.ariaLabel}
+                          className="pd-view-thumb-img"
+                          loading="lazy"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                )}
               <div
                 ref={mainImageRef}
                 className={
@@ -622,30 +658,7 @@ function ProductDetails() {
                     {isViewerFullscreen ? "⤡" : "⛶"}
                   </button>
               </div>
-
-              {galleryItems.length > 0 && (
-                <div className="pd-view-thumbnails">
-                  {galleryItems.map((item) => (
-                    <button
-                      key={item.key}
-                      type="button"
-                      className={`pd-view-thumb ${
-                        activeImage === item.path ? "active" : ""
-                      }`}
-                      onClick={() => handleThumbnailSelect(item)}
-                      aria-label={item.ariaLabel}
-                      aria-pressed={activeImage === item.path}
-                    >
-                      <img
-                        src={productImageUrl(item.path)}
-                        alt={item.ariaLabel}
-                        className="pd-view-thumb-img"
-                        loading="lazy"
-                      />
-                    </button>
-                  ))}
-                </div>
-              )}
+              </div>
             </div>
 
             <p className="pd-photo-note">
@@ -699,7 +712,9 @@ function ProductDetails() {
             </div>
 
             <div className="pd-block">
-              <h2 className="pd-label">Select Colour</h2>
+              <h2 className="pd-label">
+                Colour{colour ? <span className="pd-colour-selected">: {colour}</span> : ""}
+              </h2>
               <div className="pd-colour-options" role="group" aria-label="Select colour">
                 {colours.map((option) => (
                   <button
@@ -709,12 +724,22 @@ function ProductDetails() {
                     onClick={() => setColour(option)}
                     aria-label={`Select ${option} colour`}
                     aria-pressed={colour === option}
+                    title={option}
                   >
-                    <span
-                      className="pd-colour-dot"
-                      style={getColourSwatch(option)}
-                      aria-hidden="true"
-                    />
+                    {colourThumb(option) ? (
+                      <img
+                        className="pd-colour-thumb"
+                        src={productImageUrl(colourThumb(option))}
+                        alt=""
+                        loading="lazy"
+                      />
+                    ) : (
+                      <span
+                        className="pd-colour-dot"
+                        style={getColourSwatch(option)}
+                        aria-hidden="true"
+                      />
+                    )}
                     <span>{option}</span>
                   </button>
                 ))}

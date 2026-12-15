@@ -10,9 +10,7 @@ import "./Product.css";
 const PAGE_SIZE = 9;
 
 const CATEGORY_COPY = {
-  "Ethnic Suits": "Bandhgalas and Jodhpuri silhouettes cut for ceremonies and receptions.",
   "Wedding Wear": "Sherwanis, achkans and groom couture finished with hand embroidery.",
-  "Bespoke Suits": "Two-piece suits, tuxedos and blazers drafted from your own paper pattern.",
   "Premium Shirts": "Egyptian cotton, oxford and silk shirting with hand-finished collars.",
   "Ethnic Wear": "Handloom kurtas and kurta-pyjama sets for festive and everyday wear.",
   "Designer Jackets": "Nehru jackets, bandhgala jackets and unstructured blazers.",

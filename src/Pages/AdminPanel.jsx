@@ -577,6 +577,25 @@ function AdminPanel() {
     }
   };
 
+  const deleteAllProducts = async () => {
+    if (!window.confirm("Delete every product from the catalogue? This cannot be undone.")) {
+      return;
+    }
+    setSaving(true);
+    setError("");
+    setNotice("");
+    try {
+      const data = await apiFetch("admin/products", { method: "DELETE", body: JSON.stringify({}) });
+      showNotice(data.message || "All products deleted.");
+      resetProductForm();
+      refresh();
+    } catch (deleteError) {
+      setError(deleteError.message || "Could not delete all products.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
   // ---------------------------------------------------------------
   // Inventory, categories, orders and content actions
   // ---------------------------------------------------------------
@@ -1000,9 +1019,21 @@ function AdminPanel() {
               <h2>Products</h2>
               <p>{products.length} pieces in the live catalogue</p>
             </div>
-            <button type="button" className="btn btn-tantu-primary btn-sm" onClick={resetProductForm}>
-              Add product
-            </button>
+            <div className="d-flex gap-2">
+              {products.length > 0 && (
+                <button
+                  type="button"
+                  className="btn btn-outline-danger btn-sm"
+                  onClick={deleteAllProducts}
+                  disabled={saving}
+                >
+                  Delete all
+                </button>
+              )}
+              <button type="button" className="btn btn-tantu-primary btn-sm" onClick={resetProductForm}>
+                Add product
+              </button>
+            </div>
           </div>
 
           <div className="admin-filters">

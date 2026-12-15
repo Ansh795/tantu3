@@ -9,57 +9,57 @@ const SERVICE_VISUALS = [
   {
     slug: "bespoke-suits-bandhgalas",
     match: ["bespoke", "bandhgala", "formal suit"],
-    image: "/images/products/pexels-31739115.jpg",
-    alt: "Man wearing a tailored navy formal suit with a tie",
+    image: "/images/products/denigma-dark-blue-suit-2.jpg",
+    alt: "Man wearing a dark blue tailored suit",
     icon: "suit",
   },
   {
     slug: "custom-shirts-kurtas",
     match: ["shirt", "kurta"],
-    image: "/images/products/pexels-14072176.jpg",
-    alt: "Man wearing a crisp white tailored formal shirt",
+    image: "/images/products/arrow-brown-formal-shirt-2.jpg",
+    alt: "Man wearing a tailored brown formal shirt",
     icon: "shirt",
   },
   {
     slug: "wedding-sherwani-couture",
     match: ["wedding", "sherwani", "groom"],
-    image: "/images/products/pexels-3998177.jpg",
-    alt: "Indian groom wearing an embroidered cream sherwani with a stole",
+    image: "/images/products/tasva-ivory-noor-sherwani-3.jpg",
+    alt: "Man wearing an ivory wedding sherwani set",
     icon: "crown",
   },
   {
     slug: "precision-alterations",
     match: ["alter", "repair", "restyle"],
-    image: "/images/services/alterations-placeholder.svg",
-    alt: "Designed TANTU illustration of a needle and thread for precision alterations",
+    image: "/images/products/pexels-34793739.jpg",
+    alt: "Tailoring and alteration work in progress",
     icon: "needle",
   },
   {
     slug: "indo-western-jodhpuri-sets",
     match: ["indo-western", "jodhpuri", "indo western"],
-    image: "/images/products/pexels-5787655.jpg",
-    alt: "Groom wearing a navy bandhgala jacket with a turban",
+    image: "/images/products/kisah-indo-western-olive-3.jpg",
+    alt: "Man wearing an olive indo-western sherwani set",
     icon: "jodhpuri",
   },
   {
     slug: "formal-trousers-waistcoats",
     match: ["trouser", "waistcoat", "three-piece"],
-    image: "/images/products/pexels-34687890.jpg",
-    alt: "Man wearing a navy three-piece suit with a waistcoat",
+    image: "/images/products/arrow-grey-3piece-suit-3.jpg",
+    alt: "Man wearing a grey three-piece suit with waistcoat",
     icon: "trousers",
   },
   {
     slug: "fabric-consultation-styling",
     match: ["fabric", "cloth", "consultation", "styling"],
-    image: "/images/products/pexels-6259951.jpg",
-    alt: "Close view of suiting fabric on a blazer lapel with a gold brooch",
+    image: "/images/products/pexels-13178647.jpg",
+    alt: "Choosing fabric during a styling consultation",
     icon: "fabric",
   },
   {
     slug: "wardrobe-fitting-home-visits",
     match: ["fitting", "measure", "home visit", "wardrobe"],
-    image: "/images/services/measurements-placeholder.svg",
-    alt: "Designed TANTU illustration of a measuring tape for personal measurement",
+    image: "/images/products/symbol-knit-blazer-jacket-3.jpg",
+    alt: "Man wearing a tailored blazer during a fitting",
     icon: "measure",
   },
 ];
@@ -219,7 +219,7 @@ function Services() {
                 <div key={service.id || index} className="col-md-6 col-lg-4 fade-in-section">
                   <article className="service-card h-100">
                     <div className="service-media">
-                      <img src={visual.image} alt={visual.alt} loading="lazy" />
+                      <img src={service.image || visual.image} alt={visual.alt} loading="lazy" />
                       <span className="service-pill">{service.highlight || "TANTU Service"}</span>
                     </div>
                     <div className="service-body">

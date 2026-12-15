@@ -14,6 +14,7 @@ import { WishlistProvider } from "./context/WishlistContext";
 import Home from "./Pages/Home";
 import About from "./Pages/About";
 import Services from "./Pages/Services";
+import Gallery from "./Pages/Gallery";
 import Product from "./Pages/Product";
 import ProductDetails from "./Pages/ProductDetails";
 import Cart from "./Pages/Cart";
@@ -45,6 +46,7 @@ function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/services" element={<Services />} />
+                <Route path="/gallery" element={<Gallery />} />
                 <Route path="/products" element={<Product />} />
                 <Route path="/product/:id" element={<ProductDetails />} />
                 <Route path="/cart" element={<Cart />} />

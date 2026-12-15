@@ -8,6 +8,7 @@ const path = require("path");
 const mysql = require("mysql2/promise");
 const catalog = require("./data/catalog");
 const sampleProducts = require("./data/catalog-sample-products");
+const permanentServiceImages = require("./data/permanent-service-images.json");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -59,45 +60,7 @@ const memoryCart = [];
 // User-scoped cart rows for the in-memory fallback (same shape as cart_items).
 const memoryCartItems = [];
 let memoryCartItemId = 0;
-const memoryProducts = catalog.products.map((p) => ({ ...p }));
-
-// Keep the in-memory fallback catalogue in step with the sample products that
-// the database sync inserts, so a MySQL outage does not lose the new ranges.
-(function addSampleProductsToMemory() {
-  const nameById = new Map(catalog.categories.map((c) => [c.id, c.name]));
-  const slugById = new Map(catalog.categories.map((c) => [c.id, c.slug]));
-  let nextId = memoryProducts.reduce((max, p) => Math.max(max, Number(p.id) || 0), 0);
-
-  for (const sample of sampleProducts) {
-    nextId += 1;
-    const images = sample.images.map((image) => image.image_path);
-    memoryProducts.push({
-      id: nextId,
-      category_id: sample.category_id,
-      category: nameById.get(sample.category_id) || "Tantu",
-      category_name: nameById.get(sample.category_id) || "Tantu",
-      category_slug: slugById.get(sample.category_id) || "tantu",
-      name: sample.name,
-      description: sample.description,
-      price: sample.price,
-      fabric: sample.fabric,
-      sizes: sample.sizes,
-      colors: sample.colors,
-      availability: "In Stock",
-      stock: sample.stock,
-      is_active: 1,
-      image: images[0],
-      images,
-      color_images: {},
-      image_entries: sample.images.map((image) => ({
-        image_path: image.image_path,
-        is_primary: Boolean(image.is_primary),
-        variant_color: image.variant_color,
-        view: image.view,
-      })),
-    });
-  }
-})();
+const memoryProducts = [];
 
 function safeJsonParse(raw, fallback = {}) {
   if (!raw) return fallback;
@@ -141,7 +104,7 @@ function normalizeProductRow(row, imageRecords) {
     sku: row.sku || `TNT-${String(row.id).padStart(3, "0")}`,
     gender: row.gender || "",
     collection: row.collection || "",
-    stock: Number(row.stock ?? 0),
+    stock: Number(row.stock ?? row.stock_quantity ?? 0),
     is_featured: Number(row.is_featured || 0),
     is_new_arrival: Number(row.is_new_arrival || 0),
     is_best_seller: Number(row.is_best_seller || 0),
@@ -195,6 +158,7 @@ async function ensureColumn(conn, table, column, definition) {
 // Checkout needs a few extra order columns and a payments ledger.
 // Everything here is additive so existing orders/enquiries are preserved.
 async function ensureCommerceSchema(conn) {
+  await ensureColumn(conn, "services", "image", "VARCHAR(500) DEFAULT NULL");
   await ensureColumn(conn, "orders", "user_id", "INT DEFAULT NULL");
   await ensureColumn(conn, "orders", "city", "VARCHAR(120) DEFAULT NULL");
   await ensureColumn(conn, "orders", "state", "VARCHAR(120) DEFAULT NULL");
@@ -379,144 +343,6 @@ async function ensureCommerceSchema(conn) {
   }
 
   await backfillProductMetadata(conn);
-  await syncCatalogueProducts(conn);
-}
-
-// Safe catalogue sync for the requested sample products.
-// A product is inserted only when its name is not in the table yet, so running
-// the backend again never duplicates a row, and existing products, prices,
-// stock quantities and admin edits are never changed.
-async function syncCatalogueProducts(conn) {
-  try {
-    const [rows] = await conn.query("SELECT name FROM products");
-    const existing = new Set(rows.map((row) => String(row.name || "").trim().toLowerCase()));
-
-    // Two catalogue groups the storefront needs for trousers and custom work.
-    await conn.query(
-      "INSERT IGNORE INTO categories (id, name, slug) VALUES (8, 'Trousers & Bottom Wear', 'trousers'), (9, 'Custom Tailoring', 'custom-tailoring')"
-    );
-
-    const collections = {
-      1: "Festive Collection",
-      2: "Wedding Collection",
-      5: "Casual Collection",
-      6: "Festive Collection",
-      7: "Premium Collection",
-      8: "Office Wear",
-      9: "Premium Collection",
-    };
-
-    let inserted = 0;
-    let repairedPhotos = 0;
-    for (const item of sampleProducts) {
-      const key = item.name.trim().toLowerCase();
-      const images = Array.isArray(item.images) ? item.images : [];
-
-      if (existing.has(key)) {
-        // A sample product may have been saved before all four view photos
-        // existed. Add only the missing photos; never remove or overwrite a
-        // photo the atelier has edited, so every product ends up with four.
-        const [rows] = await conn.query(
-          "SELECT id FROM products WHERE LOWER(TRIM(name)) = ? LIMIT 1",
-          [key]
-        );
-        if (!rows.length) continue;
-
-        const productId = rows[0].id;
-        const [photoRows] = await conn.query(
-          "SELECT image_path, view, variant_color FROM product_images WHERE product_id = ?",
-          [productId]
-        );
-        const have = new Set(
-          photoRows.map((photo) => `${photo.image_path}|${photo.view || ""}`)
-        );
-        const usedColors = new Set(
-          photoRows
-            .map((photo) => (photo.variant_color || "").trim().toLowerCase())
-            .filter(Boolean)
-        );
-
-        for (const image of images) {
-          const photoKey = `${image.image_path}|${image.view || ""}`;
-          if (have.has(photoKey)) continue;
-          // One photo per colour is enforced by a unique key: keep the view
-          // photo, but drop a colour label that is already taken.
-          let variantColor = image.variant_color || null;
-          if (variantColor && usedColors.has(variantColor.trim().toLowerCase())) {
-            variantColor = null;
-          }
-          await conn.query(
-            "INSERT INTO product_images (product_id, image_path, is_primary, variant_color, view) VALUES (?, ?, ?, ?, ?)",
-            [
-              productId,
-              image.image_path,
-              image.is_primary ? 1 : 0,
-              variantColor,
-              image.view || null,
-            ]
-          );
-          have.add(photoKey);
-          if (variantColor) usedColors.add(variantColor.trim().toLowerCase());
-          repairedPhotos += 1;
-        }
-        continue;
-      }
-
-      const [result] = await conn.query(
-        `INSERT INTO products
-           (category_id, name, description, price, fabric, sizes, colors, specifications, availability, stock, is_active, gender, collection, is_featured, is_new_arrival)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'In Stock', ?, 1, 'Men', ?, ?, ?)`,
-        [
-          item.category_id,
-          item.name,
-          item.description,
-          item.price,
-          item.fabric,
-          item.sizes,
-          item.colors,
-          JSON.stringify({
-            subcategory: item.subcategory,
-            materialDetails: `Recorded base material: ${item.fabric}.`,
-            fitDimensions: `Listed sizes: ${item.sizes}.`,
-            isSuggested: true,
-          }),
-          item.stock,
-          collections[item.category_id] || "Office Wear",
-          // Spread the badges so the featured and new-arrival shelves fill up.
-          inserted % 4 === 0 ? 1 : 0,
-          inserted % 3 === 0 ? 1 : 0,
-        ]
-      );
-
-      const productId = result.insertId;
-      await conn.query("UPDATE products SET sku = CONCAT('TNT-', LPAD(id, 3, '0')) WHERE id = ?", [productId]);
-
-      for (const image of images) {
-        await conn.query(
-          "INSERT INTO product_images (product_id, image_path, is_primary, variant_color, view) VALUES (?, ?, ?, ?, ?)",
-          [
-            productId,
-            image.image_path,
-            image.is_primary ? 1 : 0,
-            image.variant_color || null,
-            image.view || null,
-          ]
-        );
-      }
-
-      existing.add(key);
-      inserted += 1;
-    }
-
-    if (inserted > 0) {
-      console.log(`Added ${inserted} sample catalogue products (all in stock).`);
-    }
-    if (repairedPhotos > 0) {
-      console.log(`Added ${repairedPhotos} missing view photos to existing sample products.`);
-    }
-  } catch (error) {
-    console.warn("Sample catalogue sync skipped:", error.message);
-  }
 }
 
 // Give existing catalogue rows sensible SKU, gender, collection, stock and
@@ -547,6 +373,25 @@ async function backfillProductMetadata(conn) {
   `);
 }
 
+async function syncPermanentServiceImages(conn) {
+  for (const service of permanentServiceImages) {
+    const imageFile = path.join(__dirname, "..", "public", service.image.replace(/^\/+/, ""));
+    if (!fs.existsSync(imageFile)) {
+      throw new Error(`Missing local service image for ${service.slug}: ${imageFile}`);
+    }
+    await conn.query(
+      "UPDATE services SET image = ? WHERE slug = ? AND (image IS NULL OR image = '')",
+      [service.image, service.slug]
+    );
+  }
+}
+
+async function syncCatalogueProducts(conn) {
+  // Catalogue seeding is disabled so an explicitly emptied store stays empty.
+  // This prevents the default sample inventory from being recreated on restart.
+  return;
+}
+
 async function ensureMysqlReady() {
   try {
     mysqlPool = mysql.createPool({
@@ -574,43 +419,10 @@ async function ensureMysqlReady() {
       ) ENGINE=InnoDB
     `);
 
-    // Seed products if empty
-    const [[{ cnt }]] = await conn.query("SELECT COUNT(*) AS cnt FROM products");
-    if (cnt === 0) {
-      for (const cat of catalog.categories) {
-        await conn.query(
-          "INSERT IGNORE INTO categories (id, name, slug) VALUES (?, ?, ?)",
-          [cat.id, cat.name, cat.slug]
-        );
-      }
-      for (const item of catalog.products) {
-        const [res] = await conn.query(
-          `INSERT INTO products (category_id, name, description, price, fabric, sizes, colors, specifications, availability)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-          [
-            item.category_id,
-            item.name,
-            item.description,
-            item.price,
-            item.fabric,
-            item.sizes,
-            item.colors,
-            JSON.stringify(item.specifications || {}),
-            item.availability || "In Stock",
-          ]
-        );
-        const productId = res.insertId;
-        for (const img of item.image_entries || []) {
-          await conn.query(
-            "INSERT INTO product_images (product_id, image_path, is_primary, variant_color) VALUES (?, ?, ?, ?)",
-            [productId, img.image_path, img.is_primary ? 1 : 0, img.variant_color]
-          );
-        }
-      }
-      console.log("Seeded 35 TANTU products and 105 photos into MySQL.");
-    }
-
     await ensureCommerceSchema(conn);
+    await syncPermanentServiceImages(conn);
+    await syncCatalogueProducts(conn);
+    await backfillProductMetadata(conn);
 
     conn.release();
     mysqlReady = true;
@@ -858,7 +670,7 @@ async function fetchProductsHandler(req, res) {
         const includeOutOfStock = String(req.query.includeOutOfStock || "") === "1";
         const [rows] = await mysqlPool.query(
           `SELECT p.*, c.name AS category_name, c.slug AS category_slug
-           FROM products p JOIN categories c ON p.category_id = c.id
+           FROM products p LEFT JOIN categories c ON p.category_id = c.id
            WHERE p.id = ?${includeOutOfStock ? "" : " AND IFNULL(p.stock, 0) > 0"}`,
           [id]
         );
@@ -881,8 +693,8 @@ async function fetchProductsHandler(req, res) {
           where.push("p.category_id = ?");
           params.push(Number(categoryParam));
         } else {
-          where.push("c.slug = ?");
-          params.push(String(categoryParam));
+          where.push("(LOWER(c.slug) = LOWER(?) OR LOWER(c.name) = LOWER(?))");
+          params.push(String(categoryParam), String(categoryParam));
         }
       }
       const genderParam = String(req.query.gender || "").trim();
@@ -936,7 +748,7 @@ async function fetchProductsHandler(req, res) {
       else orderBy = "p.is_featured DESC, p.id ASC";
 
       let sql =
-        "SELECT p.*, c.name AS category_name, c.slug AS category_slug FROM products p JOIN categories c ON p.category_id = c.id";
+        "SELECT p.*, c.name AS category_name, c.slug AS category_slug FROM products p LEFT JOIN categories c ON p.category_id = c.id";
       sql += " WHERE " + where.join(" AND ");
       sql += " ORDER BY " + orderBy;
       const limitParam = parseInt(req.query.limit || "50", 10);
@@ -961,41 +773,32 @@ async function fetchProductsHandler(req, res) {
     }
   }
 
-  // Memory fallback
+  // No fallback products: when MySQL is unavailable or empty, the storefront
+  // remains empty instead of reintroducing removed sample inventory.
+  const fallbackProducts = [];
   if (idParam) {
-    const found = memoryProducts.find((p) => String(p.id) === String(idParam));
-    if (!found) return res.status(404).json({ error: "Product not found." });
-    // Convert image_entries to imageRecords format for normalizeProductRow
-    const imageRecords = (found.image_entries || []).map((e) => ({
-      image_path: e.image_path,
-      is_primary: e.is_primary ? 1 : 0,
-      variant_color: e.variant_color || null,
-      view: e.view || null,
-    }));
-    return res.json(normalizeProductRow(found, imageRecords));
+    const id = parseInt(idParam, 10);
+    const product = fallbackProducts.find((item) => Number(item.id) === id);
+    if (!product) return res.status(404).json({ error: "Product not found." });
+    return res.json(normalizeProductRow(product, product.images || []));
   }
-  let filtered = memoryProducts;
-  if (String(req.query.includeOutOfStock || "") !== "1") {
-    filtered = filtered.filter((p) => Number(p.stock || 0) > 0 && p.is_active !== 0);
-  }
+
+  let rows = fallbackProducts.filter((item) => Number(item.stock ?? item.stock_quantity ?? 0) > 0);
   if (categoryParam) {
-    filtered = filtered.filter((p) => String(p.category_id) === String(categoryParam));
-  }
-  if (searchParam) {
-    const q = searchParam.toLowerCase();
-    filtered = filtered.filter(
-      (p) => p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q)
+    rows = rows.filter((item) =>
+      String(item.category || item.category_name || "").toLowerCase() === categoryParam.toLowerCase()
     );
   }
-  return res.json(filtered.map((p) => {
-    const imageRecords = (p.image_entries || []).map((e) => ({
-      image_path: e.image_path,
-      is_primary: e.is_primary ? 1 : 0,
-      variant_color: e.variant_color || null,
-      view: e.view || null,
-    }));
-    return normalizeProductRow(p, imageRecords);
-  }));
+  if (searchParam) {
+    const needle = searchParam.toLowerCase();
+    rows = rows.filter((item) =>
+      [item.name, item.sku, item.description, item.fabric, item.colors, item.category]
+        .filter(Boolean)
+        .some((value) => String(value).toLowerCase().includes(needle))
+    );
+  }
+
+  return res.json(rows.map((item) => normalizeProductRow(item, item.images || [])));
 }
 
 app.get("/api/products.php", fetchProductsHandler);
@@ -1054,7 +857,7 @@ async function servicesHandler(req, res) {
   if (mysqlReady) {
     try {
       const [rows] = await mysqlPool.query(
-        "SELECT id, title, slug, description, short_description, turnaround, highlight, sort_order FROM services WHERE is_active = 1 ORDER BY sort_order, id"
+        "SELECT id, title, slug, description, short_description, turnaround, highlight, image, sort_order FROM services WHERE is_active = 1 ORDER BY sort_order, id"
       );
       return res.json(rows);
     } catch (error) {
@@ -1734,6 +1537,22 @@ async function adminDeleteProduct(req, res) {
     return res.status(503).json({ message: "MySQL database must be running to delete products." });
   }
   const id = parseInt(req.body?.id || "0", 10);
+  if (!id) {
+    try {
+      const [imgs] = await mysqlPool.query("SELECT image_path FROM product_images");
+      await mysqlPool.query("DELETE FROM wishlist_items");
+      await mysqlPool.query("DELETE FROM cart_items");
+      const [del] = await mysqlPool.query("DELETE FROM products");
+      for (const img of imgs) removeUploadedFile(img.image_path);
+      return res.json({
+        message: `${del.affectedRows} product${del.affectedRows === 1 ? "" : "s"} deleted.`,
+        deleted: del.affectedRows,
+      });
+    } catch (error) {
+      console.error("Delete all products error:", error);
+      return res.status(500).json({ message: "Could not delete all products.", error: error.message });
+    }
+  }
   if (id < 1) return res.status(400).json({ message: "A valid product ID is required." });
 
   const [[{ cnt }]] = await mysqlPool.query(

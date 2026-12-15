@@ -42,6 +42,7 @@ function QuickView({ product, onClose }) {
         if (!response.ok) throw new Error(data.message || data.error || "Could not load this product.");
         if (active) {
           setDetail(data);
+          setColour(uniqueCommaSeparatedValues(data.colors || data.available_colors)[0] || "");
           const firstImage =
             data.image || data.front_image || (Array.isArray(data.images) ? data.images[0] : "") || "";
           setActiveImage(firstImage);
@@ -147,6 +148,24 @@ function QuickView({ product, onClose }) {
 
         <div className="row g-0">
           <div className="col-md-6">
+            <div className="qv-gallery">
+              {images.length > 1 && (
+                <div className="qv-thumbs qv-thumbs-side" aria-label="Product images">
+                  {images.map((img, idx) => (
+                    <button
+                      key={img + "-" + idx}
+                      type="button"
+                      className={"qv-thumb" + (activeImage === img ? " active" : "")}
+                      onClick={() => setActiveImage(img)}
+                      onMouseEnter={() => setActiveImage(img)}
+                      aria-label={"View image " + (idx + 1)}
+                      aria-pressed={activeImage === img}
+                    >
+                      <img src={productImageUrl(img)} alt="" loading="lazy" />
+                    </button>
+                  ))}
+                </div>
+              )}
             <div className="qv-media">
               {activeImage || p.image ? (
                 <img
@@ -167,21 +186,7 @@ function QuickView({ product, onClose }) {
                 {saved ? "♥" : "♡"}
               </button>
             </div>
-            {images.length > 1 && (
-              <div className="qv-thumbs" aria-label="Product images">
-                {images.slice(0, 6).map((img, idx) => (
-                  <button
-                    key={img + "-" + idx}
-                    type="button"
-                    className={"qv-thumb" + (activeImage === img ? " active" : "")}
-                    onClick={() => setActiveImage(img)}
-                    aria-label={"View image " + (idx + 1)}
-                  >
-                    <img src={productImageUrl(img)} alt="" loading="lazy" />
-                  </button>
-                ))}
-              </div>
-            )}
+            </div>
           </div>
 
           <div className="col-md-6">
@@ -236,24 +241,52 @@ function QuickView({ product, onClose }) {
 
               {colours.length > 0 && (
                 <div className="qv-block">
-                  <span className="qv-label">Colour</span>
+                  <span className="qv-label">
+                    Colour{colour ? <span className="qv-colour-selected">: {colour}</span> : ""}
+                  </span>
                   <div className="qv-options">
-                    {colours.map((option) => (
+                    {colours.map((option) => {
+                      const thumb =
+                        p.color_images?.[option] ||
+                        (Array.isArray(p.image_entries)
+                          ? p.image_entries.find(
+                              (entry) =>
+                                entry.image_path &&
+                                String(entry.variant_color || "").trim().toLowerCase() ===
+                                  String(option).trim().toLowerCase()
+                            )?.image_path
+                          : "");
+                      return (
                       <button
                         key={option}
                         type="button"
                         className={"pd-option qv-colour" + (colour === option ? " selected" : "")}
                         onClick={() => {
                           setColour(option);
-                          const variantImage = p.color_images?.[option];
+                          const variantImage =
+                            p.color_images?.[option] ||
+                            (Array.isArray(p.image_entries)
+                              ? p.image_entries.find(
+                                  (entry) =>
+                                    entry.image_path &&
+                                    String(entry.variant_color || "").trim().toLowerCase() ===
+                                      String(option).trim().toLowerCase()
+                                )?.image_path
+                              : "");
                           if (variantImage) setActiveImage(variantImage);
                         }}
                         aria-pressed={colour === option}
+                        title={option}
                       >
-                        <span className="pc-colour-dot" style={swatchStyle(option)} />
+                        {thumb ? (
+                          <img className="qv-colour-thumb" src={productImageUrl(thumb)} alt="" loading="lazy" />
+                        ) : (
+                          <span className="pc-colour-dot" style={swatchStyle(option)} />
+                        )}
                         {option}
                       </button>
-                    ))}
+                      );
+                    })}
                   </div>
                 </div>
               )}

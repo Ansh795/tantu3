@@ -6,14 +6,9 @@ module.exports = {
       "slug": "wedding-wear"
     },
     {
-      "id": 4,
-      "name": "Premium Shirts",
-      "slug": "shirts"
-    },
-    {
-      "id": 5,
-      "name": "Ethnic Wear",
-      "slug": "ethnic-wear"
+      "id": 1,
+      "name": "Ethnic Suits",
+      "slug": "ethnic-suits"
     },
     {
       "id": 6,
@@ -21,555 +16,2719 @@ module.exports = {
       "slug": "jackets"
     },
     {
-      "id": 7,
-      "name": "Fashion Accessories",
-      "slug": "accessories"
+      "id": 3,
+      "name": "Bespoke Suits",
+      "slug": "bespoke-suits"
     },
     {
-      "id": 8,
-      "name": "Trousers & Bottom Wear",
-      "slug": "trousers"
+      "id": 4,
+      "name": "Premium Shirts",
+      "slug": "premium-shirts"
     },
     {
-      "id": 9,
-      "name": "Custom Tailoring",
-      "slug": "custom-tailoring"
+      "id": 5,
+      "name": "Ethnic Wear",
+      "slug": "ethnic-wear"
     }
   ],
   "products": [
     {
-      "id": 6,
-      "category_id": 2,
-      "category": "Wedding Wear",
-      "category_name": "Wedding Wear",
-      "category_slug": "wedding-wear",
-      "name": "Ivory Zari Silk Sherwani",
-      "description": "Crafted in raw silk with subtle gold threadwork, this bespoke sherwani balances ceremonial detail with a composed silhouette. Made to order for wedding celebrations.",
-      "price": 26000,
-      "fabric": "Raw silk",
-      "sizes": "S,M,L,XL,XXL",
-      "colors": "Ivory,Gold,Maroon",
+      "id": 1,
+      "category_id": 6,
+      "category": "Designer Jackets",
+      "category_name": "Designer Jackets",
+      "category_slug": "jackets",
+      "name": "VASTRAMAY Men Mirror Work Jodhpuri Jacket | Viscose Slim Fit Ethnic Wear with Mandarin Collar | Festive Ethnic Outfit",
+      "description": "Viscose Jodhpuri jacket with detailed mirror-work embellishments and a mandarin collar. A slim-fit ethnic layer for weddings, receptions and festive occasions. Dry clean only.",
+      "price": 3904,
+      "fabric": "Viscose",
+      "sizes": "S,M,L,XL,2XL,3XL,4XL,5XL,6XL,7XL",
+      "colors": "Onion Pink",
       "specifications": {
-        "materialDetails": "Recorded base material: Raw silk. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "Ivory": "Ivory shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Gold": "Gold shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Maroon": "Maroon shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
-        },
-        "buttonsHardware": "Suggested antique-metal, tonal or fabric-covered buttons to suit the garment and selected colourway. Confirm button material, count and finish with the atelier.",
-        "necklineClosure": "Suggested stand collar and front closure for ceremonial wear. Confirm exact collar and fastening with the atelier.",
-        "liningConstruction": "Suggested tailored lining for structure and comfort. Confirm lining coverage, lining fibre, seam finishing and internal construction with the atelier.",
-        "fitDimensions": "Listed sizes: S,M,L,XL,XXL. Suggested made-to-measure fit; confirm chest, shoulder, sleeve, waist and garment length during fitting.",
-        "craftsmanship": "Draft finish: ceremonial zari or metallic-thread detailing, based on the catalogue style. Confirm embroidery technique, coverage and thread composition before publishing.",
-        "careInstructions": "Suggested care: specialist dry cleaning is the cautious option for silk, velvet or embellished finishes. Follow the final care label and confirm cleaning instructions for the chosen fabric.",
+        "materialDetails": "Viscose",
+        "fitDimensions": "Sizes: S,M,L,XL,2XL,3XL,4XL,5XL,6XL,7XL",
         "isSuggested": true
       },
-      "availability": "Made to Order",
-      "image": "/images/products/pexels-12730011.jpg",
+      "availability": "In Stock",
+      "stock_quantity": 10,
+      "image": "/images/products/vastamay-mirror-work-jodhpuri-1.jpg",
       "images": [
-        "/images/products/pexels-12730011.jpg",
-        "/images/products/pexels-18694185.jpg",
-        "/images/products/pexels-20021569.jpg",
-        "/images/products/pexels-12668929.jpg"
-      ],
-      "color_images": {
-        "Ivory": "/images/products/pexels-12730011.jpg",
-        "Gold": "/images/products/pexels-18694185.jpg",
-        "Maroon": "/images/products/pexels-12668929.jpg"
-      },
-      "image_entries": [
         {
-          "image_path": "/images/products/pexels-12730011.jpg",
-          "is_primary": true,
-          "variant_color": "Ivory",
+          "image_path": "/images/products/vastamay-mirror-work-jodhpuri-1.jpg",
+          "is_primary": 1,
+          "variant_color": null,
           "view": "front"
         },
         {
-          "image_path": "/images/products/pexels-18694185.jpg",
-          "is_primary": false,
-          "variant_color": "Gold",
+          "image_path": "/images/products/vastamay-mirror-work-jodhpuri-2.jpg",
+          "is_primary": 0,
+          "variant_color": null,
           "view": "back"
         },
         {
-          "image_path": "/images/products/pexels-20021569.jpg",
-          "is_primary": false,
+          "image_path": "/images/products/vastamay-mirror-work-jodhpuri-3.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/vastamay-mirror-work-jodhpuri-4.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/vastamay-mirror-work-jodhpuri-5.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": null
+        },
+        {
+          "image_path": "/images/products/vastamay-mirror-work-jodhpuri-6.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": null
+        },
+        {
+          "image_path": "/images/products/vastamay-mirror-work-jodhpuri-7.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": null
+        }
+      ],
+      "color_images": {},
+      "image_entries": [
+        {
+          "image_path": "/images/products/vastamay-mirror-work-jodhpuri-1.jpg",
+          "is_primary": 1,
+          "variant_color": null,
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/vastamay-mirror-work-jodhpuri-2.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/vastamay-mirror-work-jodhpuri-3.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/vastamay-mirror-work-jodhpuri-4.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/vastamay-mirror-work-jodhpuri-5.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": null
+        },
+        {
+          "image_path": "/images/products/vastamay-mirror-work-jodhpuri-6.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": null
+        },
+        {
+          "image_path": "/images/products/vastamay-mirror-work-jodhpuri-7.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": null
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "category_id": 6,
+      "category": "Designer Jackets",
+      "category_name": "Designer Jackets",
+      "category_slug": "jackets",
+      "name": "KISAH Men's Pure Cotton Printed Nehru Jacket | Ethnic Waistcoat Perfect for Festive and Wedding",
+      "description": "Pure-cotton printed Nehru jacket with button closure and a collared neck, made to layer over a kurta for wedding-guest looks and festive family functions. Dry cleaning is recommended.",
+      "price": 2070,
+      "fabric": "Pure Cotton",
+      "sizes": "XS,S,M,L,XL,2XL,3XL,4XL,5XL",
+      "colors": "Multicolour",
+      "specifications": {
+        "materialDetails": "Pure Cotton",
+        "fitDimensions": "Sizes: XS,S,M,L,XL,2XL,3XL,4XL,5XL",
+        "isSuggested": true
+      },
+      "availability": "In Stock",
+      "stock_quantity": 1,
+      "image": "/images/products/kisah-cotton-printed-nehru-jacket-1.jpg",
+      "images": [
+        {
+          "image_path": "/images/products/kisah-cotton-printed-nehru-jacket-1.jpg",
+          "is_primary": 1,
+          "variant_color": null,
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/kisah-cotton-printed-nehru-jacket-2.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/kisah-cotton-printed-nehru-jacket-3.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": "left_shoulder"
+        }
+      ],
+      "color_images": {},
+      "image_entries": [
+        {
+          "image_path": "/images/products/kisah-cotton-printed-nehru-jacket-1.jpg",
+          "is_primary": 1,
+          "variant_color": null,
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/kisah-cotton-printed-nehru-jacket-2.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/kisah-cotton-printed-nehru-jacket-3.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": "left_shoulder"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "category_id": 6,
+      "category": "Designer Jackets",
+      "category_name": "Designer Jackets",
+      "category_slug": "jackets",
+      "name": "Amazon Brand - Symbol Blazer Jacket for Men",
+      "description": "Solid, lightweight knit blazer in 100% polyester with a shawl collar and double-button front. Regular fit with full sleeves, for casual occasions.",
+      "price": 1199,
+      "fabric": "Polyester",
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "colors": "Olive",
+      "specifications": {
+        "materialDetails": "Polyester",
+        "fitDimensions": "Sizes: S,M,L,XL,2XL,3XL,4XL",
+        "isSuggested": true
+      },
+      "availability": "In Stock",
+      "stock_quantity": 10,
+      "image": "/images/products/symbol-knit-blazer-jacket-1.jpg",
+      "images": [
+        {
+          "image_path": "/images/products/symbol-knit-blazer-jacket-1.jpg",
+          "is_primary": 1,
+          "variant_color": null,
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/symbol-knit-blazer-jacket-2.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/symbol-knit-blazer-jacket-3.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/symbol-knit-blazer-jacket-4.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/symbol-knit-blazer-jacket-5.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": null
+        },
+        {
+          "image_path": "/images/products/symbol-knit-blazer-jacket-6.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": null
+        },
+        {
+          "image_path": "/images/products/symbol-knit-blazer-jacket-7.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": null
+        }
+      ],
+      "color_images": {},
+      "image_entries": [
+        {
+          "image_path": "/images/products/symbol-knit-blazer-jacket-1.jpg",
+          "is_primary": 1,
+          "variant_color": null,
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/symbol-knit-blazer-jacket-2.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/symbol-knit-blazer-jacket-3.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/symbol-knit-blazer-jacket-4.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/symbol-knit-blazer-jacket-5.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": null
+        },
+        {
+          "image_path": "/images/products/symbol-knit-blazer-jacket-6.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": null
+        },
+        {
+          "image_path": "/images/products/symbol-knit-blazer-jacket-7.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": null
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "category_id": 6,
+      "category": "Designer Jackets",
+      "category_name": "Designer Jackets",
+      "category_slug": "jackets",
+      "name": "MTORA Men's Embroidered Nehru Jacket Shirt Pant 3-Piece Ethnic Set | Elegant embroidered detailing with a refined Mandarin collar for a sophisticated traditional appearance.",
+      "description": "Complete 3-piece ethnic set in a premium linen-silk blend: a short bandhgala-style Nehru jacket with metallic handwork embroidery on the mandarin collar and chest motif, a coordinating kurta-style shirt with metal buttons, and matching regular-fit trousers. For weddings, Diwali, Eid and receptions. Dry clean only.",
+      "price": 5500,
+      "fabric": "Linen Silk",
+      "sizes": "36,38,40,42,44,46",
+      "colors": "Camel Brown",
+      "specifications": {
+        "materialDetails": "Linen Silk",
+        "fitDimensions": "Sizes: 36,38,40,42,44,46",
+        "isSuggested": true
+      },
+      "availability": "In Stock",
+      "stock_quantity": 10,
+      "image": "/images/products/mtora-nehru-jacket-shirt-pant-set-1.jpg",
+      "images": [
+        {
+          "image_path": "/images/products/mtora-nehru-jacket-shirt-pant-set-1.jpg",
+          "is_primary": 1,
+          "variant_color": null,
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/mtora-nehru-jacket-shirt-pant-set-2.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/mtora-nehru-jacket-shirt-pant-set-3.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/mtora-nehru-jacket-shirt-pant-set-4.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/mtora-nehru-jacket-shirt-pant-set-5.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": null
+        },
+        {
+          "image_path": "/images/products/mtora-nehru-jacket-shirt-pant-set-6.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": null
+        },
+        {
+          "image_path": "/images/products/mtora-nehru-jacket-shirt-pant-set-7.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": null
+        },
+        {
+          "image_path": "/images/products/mtora-nehru-jacket-shirt-pant-set-8.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": null
+        },
+        {
+          "image_path": "/images/products/mtora-nehru-jacket-shirt-pant-set-9.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": null
+        },
+        {
+          "image_path": "/images/products/mtora-nehru-jacket-shirt-pant-set-10.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": null
+        },
+        {
+          "image_path": "/images/products/mtora-nehru-jacket-shirt-pant-set-11.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": null
+        }
+      ],
+      "color_images": {},
+      "image_entries": [
+        {
+          "image_path": "/images/products/mtora-nehru-jacket-shirt-pant-set-1.jpg",
+          "is_primary": 1,
+          "variant_color": null,
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/mtora-nehru-jacket-shirt-pant-set-2.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/mtora-nehru-jacket-shirt-pant-set-3.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/mtora-nehru-jacket-shirt-pant-set-4.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/mtora-nehru-jacket-shirt-pant-set-5.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": null
+        },
+        {
+          "image_path": "/images/products/mtora-nehru-jacket-shirt-pant-set-6.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": null
+        },
+        {
+          "image_path": "/images/products/mtora-nehru-jacket-shirt-pant-set-7.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": null
+        },
+        {
+          "image_path": "/images/products/mtora-nehru-jacket-shirt-pant-set-8.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": null
+        },
+        {
+          "image_path": "/images/products/mtora-nehru-jacket-shirt-pant-set-9.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": null
+        },
+        {
+          "image_path": "/images/products/mtora-nehru-jacket-shirt-pant-set-10.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": null
+        },
+        {
+          "image_path": "/images/products/mtora-nehru-jacket-shirt-pant-set-11.jpg",
+          "is_primary": 0,
+          "variant_color": null,
+          "view": null
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "category_id": 6,
+      "category": "Designer Jackets",
+      "category_name": "Designer Jackets",
+      "category_slug": "jackets",
+      "name": "VOXATI Men's Denim Jacket",
+      "description": "Denim cotton blend jacket with a collared neck, short length and solid pattern in a regular fit. Machine wash; colour may vary slightly.",
+      "price": 890,
+      "fabric": "Denim Cotton Blend",
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "colors": "Green,Olive,Dark Blue,Blue,Mustard,Light Green,Brown,Dark Grey,Black # 2,Blue # 2,Maroon,Black,Orange,Tan,Blue # 1,Turquoise,Grey,Khaki,Light Blue",
+      "specifications": {
+        "materialDetails": "Denim Cotton Blend",
+        "fitDimensions": "Sizes: S,M,L,XL,2XL,3XL,4XL",
+        "isSuggested": true
+      },
+      "availability": "In Stock",
+      "stock_quantity": 10,
+      "image": "/images/products/voxati-denim-green-1.jpg",
+      "images": [
+        {
+          "image_path": "/images/products/voxati-denim-green-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Green",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-green-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Green",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-green-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Green",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-green-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Green",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-green-5.jpg",
+          "is_primary": 0,
+          "variant_color": "Green",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/voxati-denim-green-6.jpg",
+          "is_primary": 0,
+          "variant_color": "Green",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/voxati-denim-olive-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Olive",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-olive-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Olive",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-olive-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Olive",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-olive-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Olive",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-dark-blue-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Dark Blue",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-dark-blue-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Dark Blue",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-dark-blue-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Dark Blue",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-dark-blue-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Dark Blue",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-blue-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Blue",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-blue-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Blue",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-blue-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Blue",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-blue-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Blue",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-mustard-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Mustard",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-mustard-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Mustard",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-mustard-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Mustard",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-mustard-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Mustard",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-light-green-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Light Green",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-light-green-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Light Green",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-light-green-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Light Green",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-light-green-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Light Green",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-brown-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Brown",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-brown-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Brown",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-brown-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Brown",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-brown-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Brown",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-dark-grey-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Dark Grey",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-dark-grey-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Dark Grey",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-dark-grey-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Dark Grey",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-dark-grey-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Dark Grey",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-black-2-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Black # 2",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-black-2-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Black # 2",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-black-2-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Black # 2",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-black-2-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Black # 2",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-blue-2-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Blue # 2",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-blue-2-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Blue # 2",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-blue-2-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Blue # 2",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-blue-2-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Blue # 2",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-maroon-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Maroon",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-maroon-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Maroon",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-maroon-3.jpg",
+          "is_primary": 0,
           "variant_color": "Maroon",
           "view": "left_shoulder"
         },
         {
-          "image_path": "/images/products/pexels-12668929.jpg",
-          "is_primary": false,
+          "image_path": "/images/products/voxati-denim-maroon-4.jpg",
+          "is_primary": 0,
           "variant_color": "Maroon",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-black-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-black-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-black-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-black-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-orange-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Orange",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-orange-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Orange",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-orange-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Orange",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-orange-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Orange",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-tan-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Tan",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-tan-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Tan",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-tan-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Tan",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-tan-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Tan",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-blue-1-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Blue # 1",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-blue-1-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Blue # 1",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-blue-1-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Blue # 1",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-blue-1-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Blue # 1",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-turquoise-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Turquoise",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-turquoise-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Turquoise",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-turquoise-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Turquoise",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-turquoise-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Turquoise",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-grey-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Grey",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-grey-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Grey",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-grey-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Grey",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-grey-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Grey",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-khaki-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Khaki",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-khaki-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Khaki",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-khaki-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Khaki",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-khaki-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Khaki",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-light-blue-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Light Blue",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-light-blue-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Light Blue",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-light-blue-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Light Blue",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-light-blue-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Light Blue",
+          "view": "right_shoulder"
+        }
+      ],
+      "color_images": {},
+      "image_entries": [
+        {
+          "image_path": "/images/products/voxati-denim-green-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Green",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-green-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Green",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-green-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Green",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-green-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Green",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-green-5.jpg",
+          "is_primary": 0,
+          "variant_color": "Green",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/voxati-denim-green-6.jpg",
+          "is_primary": 0,
+          "variant_color": "Green",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/voxati-denim-olive-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Olive",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-olive-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Olive",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-olive-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Olive",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-olive-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Olive",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-dark-blue-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Dark Blue",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-dark-blue-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Dark Blue",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-dark-blue-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Dark Blue",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-dark-blue-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Dark Blue",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-blue-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Blue",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-blue-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Blue",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-blue-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Blue",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-blue-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Blue",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-mustard-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Mustard",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-mustard-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Mustard",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-mustard-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Mustard",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-mustard-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Mustard",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-light-green-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Light Green",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-light-green-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Light Green",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-light-green-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Light Green",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-light-green-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Light Green",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-brown-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Brown",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-brown-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Brown",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-brown-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Brown",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-brown-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Brown",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-dark-grey-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Dark Grey",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-dark-grey-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Dark Grey",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-dark-grey-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Dark Grey",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-dark-grey-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Dark Grey",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-black-2-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Black # 2",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-black-2-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Black # 2",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-black-2-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Black # 2",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-black-2-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Black # 2",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-blue-2-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Blue # 2",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-blue-2-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Blue # 2",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-blue-2-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Blue # 2",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-blue-2-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Blue # 2",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-maroon-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Maroon",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-maroon-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Maroon",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-maroon-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Maroon",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-maroon-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Maroon",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-black-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-black-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-black-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-black-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-orange-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Orange",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-orange-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Orange",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-orange-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Orange",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-orange-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Orange",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-tan-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Tan",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-tan-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Tan",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-tan-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Tan",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-tan-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Tan",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-blue-1-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Blue # 1",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-blue-1-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Blue # 1",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-blue-1-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Blue # 1",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-blue-1-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Blue # 1",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-turquoise-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Turquoise",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-turquoise-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Turquoise",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-turquoise-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Turquoise",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-turquoise-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Turquoise",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-grey-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Grey",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-grey-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Grey",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-grey-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Grey",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-grey-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Grey",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-khaki-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Khaki",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-khaki-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Khaki",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-khaki-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Khaki",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-khaki-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Khaki",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-light-blue-1.jpg",
+          "is_primary": 0,
+          "variant_color": "Light Blue",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-light-blue-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Light Blue",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-light-blue-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Light Blue",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/voxati-denim-light-blue-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Light Blue",
           "view": "right_shoulder"
         }
       ]
     },
     {
-      "id": 7,
-      "category_id": 2,
-      "category": "Wedding Wear",
-      "category_name": "Wedding Wear",
-      "category_slug": "wedding-wear",
-      "name": "Royal Gold Sherwani",
-      "description": "Rich gold zari embroidery gives this silk sherwani a striking, ceremonial finish. Made to order for weddings and festive occasions.",
-      "price": 32000,
-      "fabric": "Silk",
-      "sizes": "S,M,L,XL,XXL",
-      "colors": "Gold,Ivory,Teal",
+      "id": 6,
+      "category_id": 1,
+      "category": "Ethnic Suits",
+      "category_name": "Ethnic Suits",
+      "category_slug": "ethnic-suits",
+      "name": "KISAH Men's Blended Embellished Sherwani Set | Wedding Groom Festive Traditional Occasions",
+      "description": "Complete sherwani set in premium blended fabric with embellished detailing — sherwani with churidar/pyjama and dupatta/stole, crafted for weddings, baraat and receptions. Dry clean only.",
+      "price": 9099,
+      "fabric": "Blended",
+      "sizes": "XS,S,M,L,XL,2XL,3XL,4XL,5XL",
+      "colors": "Black",
       "specifications": {
-        "materialDetails": "Recorded base material: Silk. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "Gold": "Gold shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Ivory": "Ivory shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Teal": "Teal shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
-        },
-        "buttonsHardware": "Suggested antique-metal, tonal or fabric-covered buttons to suit the garment and selected colourway. Confirm button material, count and finish with the atelier.",
-        "necklineClosure": "Suggested stand collar and front closure for ceremonial wear. Confirm exact collar and fastening with the atelier.",
-        "liningConstruction": "Suggested tailored lining for structure and comfort. Confirm lining coverage, lining fibre, seam finishing and internal construction with the atelier.",
-        "fitDimensions": "Listed sizes: S,M,L,XL,XXL. Suggested made-to-measure fit; confirm chest, shoulder, sleeve, waist and garment length during fitting.",
-        "craftsmanship": "Draft finish: clean seam finishing, balanced pressing and details matched to the selected colourway. Confirm final construction with the atelier.",
-        "careInstructions": "Suggested care: specialist dry cleaning is the cautious option for silk, velvet or embellished finishes. Follow the final care label and confirm cleaning instructions for the chosen fabric.",
+        "materialDetails": "Blended",
+        "fitDimensions": "Sizes: XS,S,M,L,XL,2XL,3XL,4XL,5XL",
         "isSuggested": true
       },
-      "availability": "Made to Order",
-      "image": "/images/products/pexels-32309585.jpg",
+      "availability": "In Stock",
+      "stock_quantity": 1,
+      "image": "/images/products/kisah-sherwani-set-black-1.jpg",
       "images": [
-        "/images/products/pexels-32309585.jpg",
-        "/images/products/pexels-20610660.jpg",
-        "/images/products/pexels-6687208.jpg",
-        "/images/products/pexels-22064749.jpg"
-      ],
-      "color_images": {
-        "Gold": "/images/products/pexels-32309585.jpg",
-        "Ivory": "/images/products/pexels-20610660.jpg",
-        "Teal": "/images/products/pexels-22064749.jpg"
-      },
-      "image_entries": [
         {
-          "image_path": "/images/products/pexels-32309585.jpg",
-          "is_primary": true,
-          "variant_color": "Gold",
+          "image_path": "/images/products/kisah-sherwani-set-black-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Black",
           "view": "front"
         },
         {
-          "image_path": "/images/products/pexels-20610660.jpg",
-          "is_primary": false,
-          "variant_color": "Ivory",
+          "image_path": "/images/products/kisah-sherwani-set-black-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
           "view": "back"
         },
         {
-          "image_path": "/images/products/pexels-6687208.jpg",
-          "is_primary": false,
-          "variant_color": "Teal",
+          "image_path": "/images/products/kisah-sherwani-set-black-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
           "view": "left_shoulder"
         },
         {
-          "image_path": "/images/products/pexels-22064749.jpg",
-          "is_primary": false,
-          "variant_color": "Teal",
+          "image_path": "/images/products/kisah-sherwani-set-black-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/kisah-sherwani-set-black-5.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
+          "view": null
+        }
+      ],
+      "color_images": {},
+      "image_entries": [
+        {
+          "image_path": "/images/products/kisah-sherwani-set-black-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Black",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/kisah-sherwani-set-black-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/kisah-sherwani-set-black-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/kisah-sherwani-set-black-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/kisah-sherwani-set-black-5.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
+          "view": null
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "category_id": 1,
+      "category": "Ethnic Suits",
+      "category_name": "Ethnic Suits",
+      "category_slug": "ethnic-suits",
+      "name": "Men's Linen Silk 3 Piece Ethnic Set | Shirt, Pant & Modi Jacket/Sleeveless Jacket | Slim Fit | Collar & Pocket Patch Hand Work | Wedding, Festive & Party Ethnic Wear",
+      "description": "Premium linen viscose 3-piece ethnic set with a sleeveless Modi jacket, long-sleeved shirt and tailored trousers. Slim fit with mandarin collar and pocket patch handwork — for weddings, festive occasions and party wear. Machine washable.",
+      "price": 5500,
+      "fabric": "Linen Viscose",
+      "sizes": "36,38,40,42,44,46",
+      "colors": "Green",
+      "specifications": {
+        "materialDetails": "Linen Viscose",
+        "fitDimensions": "Sizes: 36,38,40,42,44,46",
+        "isSuggested": true
+      },
+      "availability": "In Stock",
+      "stock_quantity": 10,
+      "image": "/images/products/mtora-linen-silk-3piece-green-1.jpg",
+      "images": [
+        {
+          "image_path": "/images/products/mtora-linen-silk-3piece-green-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Green",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/mtora-linen-silk-3piece-green-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Green",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/mtora-linen-silk-3piece-green-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Green",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/mtora-linen-silk-3piece-green-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Green",
+          "view": "right_shoulder"
+        }
+      ],
+      "color_images": {},
+      "image_entries": [
+        {
+          "image_path": "/images/products/mtora-linen-silk-3piece-green-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Green",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/mtora-linen-silk-3piece-green-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Green",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/mtora-linen-silk-3piece-green-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Green",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/mtora-linen-silk-3piece-green-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Green",
           "view": "right_shoulder"
         }
       ]
     },
     {
       "id": 8,
-      "category_id": 2,
-      "category": "Wedding Wear",
-      "category_name": "Wedding Wear",
-      "category_slug": "wedding-wear",
-      "name": "Maroon Velvet Sherwani",
-      "description": "Velvet gives this sherwani depth and a distinguished presence for wedding celebrations. Made to order with a groom-ready silhouette.",
-      "price": 29000,
-      "fabric": "Velvet",
-      "sizes": "S,M,L,XL,XXL",
-      "colors": "Maroon,Gold,Ivory",
+      "category_id": 1,
+      "category": "Ethnic Suits",
+      "category_name": "Ethnic Suits",
+      "category_slug": "ethnic-suits",
+      "name": "VASTRAMAY Men Kurta Set",
+      "description": "Premium matka silk kurta set with a textured design, collared neck and full sleeves, knee-length kurta with a pant-style pyjama. Classic style in a silk blend.",
+      "price": 3853,
+      "fabric": "Silk Blend",
+      "sizes": "S,M,L",
+      "colors": "Black",
       "specifications": {
-        "materialDetails": "Recorded base material: Velvet. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "Maroon": "Maroon shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Gold": "Gold shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Ivory": "Ivory shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
-        },
-        "buttonsHardware": "Suggested antique-metal, tonal or fabric-covered buttons to suit the garment and selected colourway. Confirm button material, count and finish with the atelier.",
-        "necklineClosure": "Suggested stand collar and front closure for ceremonial wear. Confirm exact collar and fastening with the atelier.",
-        "liningConstruction": "Suggested tailored lining for structure and comfort. Confirm lining coverage, lining fibre, seam finishing and internal construction with the atelier.",
-        "fitDimensions": "Listed sizes: S,M,L,XL,XXL. Suggested made-to-measure fit; confirm chest, shoulder, sleeve, waist and garment length during fitting.",
-        "craftsmanship": "Draft finish: clean seam finishing, balanced pressing and details matched to the selected colourway. Confirm final construction with the atelier.",
-        "careInstructions": "Suggested care: specialist dry cleaning is the cautious option for silk, velvet or embellished finishes. Follow the final care label and confirm cleaning instructions for the chosen fabric.",
+        "materialDetails": "Silk Blend",
+        "fitDimensions": "Sizes: S,M,L",
         "isSuggested": true
       },
-      "availability": "Made to Order",
-      "image": "/images/products/pexels-21926994.jpg",
+      "availability": "In Stock",
+      "stock_quantity": 10,
+      "image": "/images/products/vastamay-kurta-set-black-1.jpg",
       "images": [
-        "/images/products/pexels-21926994.jpg",
-        "/images/products/pexels-3998177.jpg",
-        "/images/products/pexels-3998093.jpg",
-        "/images/products/pexels-18694786.jpg"
-      ],
-      "color_images": {
-        "Maroon": "/images/products/pexels-21926994.jpg",
-        "Gold": "/images/products/pexels-3998177.jpg",
-        "Ivory": "/images/products/pexels-18694786.jpg"
-      },
-      "image_entries": [
         {
-          "image_path": "/images/products/pexels-21926994.jpg",
-          "is_primary": true,
-          "variant_color": "Maroon",
+          "image_path": "/images/products/vastamay-kurta-set-black-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Black",
           "view": "front"
         },
         {
-          "image_path": "/images/products/pexels-3998177.jpg",
-          "is_primary": false,
-          "variant_color": "Gold",
+          "image_path": "/images/products/vastamay-kurta-set-black-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
           "view": "back"
         },
         {
-          "image_path": "/images/products/pexels-3998093.jpg",
-          "is_primary": false,
-          "variant_color": "Ivory",
+          "image_path": "/images/products/vastamay-kurta-set-black-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
           "view": "left_shoulder"
         },
         {
-          "image_path": "/images/products/pexels-18694786.jpg",
-          "is_primary": false,
-          "variant_color": "Ivory",
+          "image_path": "/images/products/vastamay-kurta-set-black-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
           "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/vastamay-kurta-set-black-5.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/vastamay-kurta-set-black-6.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/vastamay-kurta-set-black-7.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
+          "view": null
+        }
+      ],
+      "color_images": {},
+      "image_entries": [
+        {
+          "image_path": "/images/products/vastamay-kurta-set-black-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Black",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/vastamay-kurta-set-black-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/vastamay-kurta-set-black-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/vastamay-kurta-set-black-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/vastamay-kurta-set-black-5.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/vastamay-kurta-set-black-6.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/vastamay-kurta-set-black-7.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
+          "view": null
         }
       ]
     },
     {
       "id": 9,
-      "category_id": 2,
-      "category": "Wedding Wear",
-      "category_name": "Wedding Wear",
-      "category_slug": "wedding-wear",
-      "name": "Ivory Achkan",
-      "description": "An ivory silk achkan with fine buttons and a classic, clean-lined profile. Its understated finish suits formal gatherings and festive occasions.",
-      "price": 21000,
-      "fabric": "Silk",
-      "sizes": "S,M,L,XL,XXL",
-      "colors": "Ivory,Champagne,Black",
+      "category_id": 1,
+      "category": "Ethnic Suits",
+      "category_name": "Ethnic Suits",
+      "category_slug": "ethnic-suits",
+      "name": "SANMAN ethnix by RAYMOND Men Regular Fit Jacquard Pattern Pure Polyester Mandarin Collar Full Sleeve Festive Kurta",
+      "description": "Regular-fit festive kurta in 100% polyester jacquard with a mandarin collar and full sleeves, knee length. Dry clean only.",
+      "price": 1657,
+      "fabric": "Polyester",
+      "sizes": "S,M,L,XL,2XL",
+      "colors": "Maroon",
       "specifications": {
-        "materialDetails": "Recorded base material: Silk. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "Ivory": "Ivory shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Champagne": "Champagne shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Black": "Black shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
-        },
-        "buttonsHardware": "Suggested antique-metal, tonal or fabric-covered buttons to suit the garment and selected colourway. Confirm button material, count and finish with the atelier.",
-        "necklineClosure": "Suggested stand collar and front closure for ceremonial wear. Confirm exact collar and fastening with the atelier.",
-        "liningConstruction": "Suggested tailored lining for structure and comfort. Confirm lining coverage, lining fibre, seam finishing and internal construction with the atelier.",
-        "fitDimensions": "Listed sizes: S,M,L,XL,XXL. Suggested made-to-measure fit; confirm chest, shoulder, sleeve, waist and garment length during fitting.",
-        "craftsmanship": "Draft finish: clean seam finishing, balanced pressing and details matched to the selected colourway. Confirm final construction with the atelier.",
-        "careInstructions": "Suggested care: specialist dry cleaning is the cautious option for silk, velvet or embellished finishes. Follow the final care label and confirm cleaning instructions for the chosen fabric.",
+        "materialDetails": "Polyester",
+        "fitDimensions": "Sizes: S,M,L,XL,2XL",
         "isSuggested": true
       },
       "availability": "In Stock",
-      "image": "/images/products/pexels-11749556.jpg",
+      "stock_quantity": 10,
+      "image": "/images/products/sanman-kurta-maroon-1.jpg",
       "images": [
-        "/images/products/pexels-11749556.jpg",
-        "/images/products/pexels-12779723.jpg",
-        "/images/products/pexels-6687174.jpg",
-        "/images/products/pexels-26984682.jpg"
-      ],
-      "color_images": {
-        "Ivory": "/images/products/pexels-11749556.jpg",
-        "Champagne": "/images/products/pexels-12779723.jpg",
-        "Black": "/images/products/pexels-26984682.jpg"
-      },
-      "image_entries": [
         {
-          "image_path": "/images/products/pexels-11749556.jpg",
-          "is_primary": true,
-          "variant_color": "Ivory",
+          "image_path": "/images/products/sanman-kurta-maroon-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Maroon",
           "view": "front"
         },
         {
-          "image_path": "/images/products/pexels-12779723.jpg",
-          "is_primary": false,
-          "variant_color": "Champagne",
+          "image_path": "/images/products/sanman-kurta-maroon-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Maroon",
           "view": "back"
         },
         {
-          "image_path": "/images/products/pexels-6687174.jpg",
-          "is_primary": false,
-          "variant_color": "Black",
+          "image_path": "/images/products/sanman-kurta-maroon-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Maroon",
           "view": "left_shoulder"
         },
         {
-          "image_path": "/images/products/pexels-26984682.jpg",
-          "is_primary": false,
-          "variant_color": "Black",
+          "image_path": "/images/products/sanman-kurta-maroon-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Maroon",
           "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/sanman-kurta-maroon-5.jpg",
+          "is_primary": 0,
+          "variant_color": "Maroon",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/sanman-kurta-maroon-6.jpg",
+          "is_primary": 0,
+          "variant_color": "Maroon",
+          "view": null
+        }
+      ],
+      "color_images": {},
+      "image_entries": [
+        {
+          "image_path": "/images/products/sanman-kurta-maroon-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Maroon",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/sanman-kurta-maroon-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Maroon",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/sanman-kurta-maroon-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Maroon",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/sanman-kurta-maroon-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Maroon",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/sanman-kurta-maroon-5.jpg",
+          "is_primary": 0,
+          "variant_color": "Maroon",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/sanman-kurta-maroon-6.jpg",
+          "is_primary": 0,
+          "variant_color": "Maroon",
+          "view": null
         }
       ]
     },
     {
       "id": 10,
+      "category_id": 1,
+      "category": "Ethnic Suits",
+      "category_name": "Ethnic Suits",
+      "category_slug": "ethnic-suits",
+      "name": "KISAH Men's Ethnic Wear Silk Blend Woven Design Regular Fit Olive Indo-Western Sherwani Set Indo-Western",
+      "description": "Indo-western sherwani set in a silk blend with elegant woven embroidery — mandarin-collar sherwani with matching churidar, regular fit with button closure. For weddings and celebrations. Dry clean only.",
+      "price": 5579,
+      "fabric": "Silk Blend",
+      "sizes": "36,38,40,42,44",
+      "colors": "Olive",
+      "specifications": {
+        "materialDetails": "Silk Blend",
+        "fitDimensions": "Sizes: 36,38,40,42,44",
+        "isSuggested": true
+      },
+      "availability": "In Stock",
+      "stock_quantity": 10,
+      "image": "/images/products/kisah-indo-western-olive-1.jpg",
+      "images": [
+        {
+          "image_path": "/images/products/kisah-indo-western-olive-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Olive",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/kisah-indo-western-olive-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Olive",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/kisah-indo-western-olive-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Olive",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/kisah-indo-western-olive-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Olive",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/kisah-indo-western-olive-5.jpg",
+          "is_primary": 0,
+          "variant_color": "Olive",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/kisah-indo-western-olive-6.jpg",
+          "is_primary": 0,
+          "variant_color": "Olive",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/kisah-indo-western-olive-7.jpg",
+          "is_primary": 0,
+          "variant_color": "Olive",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/kisah-indo-western-olive-8.jpg",
+          "is_primary": 0,
+          "variant_color": "Olive",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/kisah-indo-western-olive-9.jpg",
+          "is_primary": 0,
+          "variant_color": "Olive",
+          "view": null
+        }
+      ],
+      "color_images": {},
+      "image_entries": [
+        {
+          "image_path": "/images/products/kisah-indo-western-olive-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Olive",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/kisah-indo-western-olive-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Olive",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/kisah-indo-western-olive-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Olive",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/kisah-indo-western-olive-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Olive",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/kisah-indo-western-olive-5.jpg",
+          "is_primary": 0,
+          "variant_color": "Olive",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/kisah-indo-western-olive-6.jpg",
+          "is_primary": 0,
+          "variant_color": "Olive",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/kisah-indo-western-olive-7.jpg",
+          "is_primary": 0,
+          "variant_color": "Olive",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/kisah-indo-western-olive-8.jpg",
+          "is_primary": 0,
+          "variant_color": "Olive",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/kisah-indo-western-olive-9.jpg",
+          "is_primary": 0,
+          "variant_color": "Olive",
+          "view": null
+        }
+      ]
+    },
+    {
+      "id": 11,
       "category_id": 2,
       "category": "Wedding Wear",
       "category_name": "Wedding Wear",
       "category_slug": "wedding-wear",
-      "name": "Gold Threaded Sherwani",
-      "description": "Intricate gold threadwork gives this silk-blend sherwani its distinctive ceremonial character. Made to order for wedding festivities and special celebrations.",
-      "price": 30000,
-      "fabric": "Silk blend",
-      "sizes": "S,M,L,XL,XXL",
-      "colors": "Gold,Maroon,Ivory",
+      "name": "TASVA Ivory Noor Sherwani Set",
+      "description": "Ivory sherwani set comprising 1 sherwani, 1 kurta and 1 aligarhi in a poly viscose blend, for weddings, receptions, engagement ceremonies and groom celebrations. Dry clean only.",
+      "price": 24999,
+      "fabric": "Poly Viscose",
+      "sizes": "XS,S,M,L,XL,2XL,3XL",
+      "colors": "Ivory",
       "specifications": {
-        "materialDetails": "Recorded base material: Silk blend. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "Gold": "Gold shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Maroon": "Maroon shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Ivory": "Ivory shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
-        },
-        "buttonsHardware": "Suggested antique-metal, tonal or fabric-covered buttons to suit the garment and selected colourway. Confirm button material, count and finish with the atelier.",
-        "necklineClosure": "Suggested stand collar and front closure for ceremonial wear. Confirm exact collar and fastening with the atelier.",
-        "liningConstruction": "Suggested tailored lining for structure and comfort. Confirm lining coverage, lining fibre, seam finishing and internal construction with the atelier.",
-        "fitDimensions": "Listed sizes: S,M,L,XL,XXL. Suggested made-to-measure fit; confirm chest, shoulder, sleeve, waist and garment length during fitting.",
-        "craftsmanship": "Draft finish: ceremonial zari or metallic-thread detailing, based on the catalogue style. Confirm embroidery technique, coverage and thread composition before publishing.",
-        "careInstructions": "Suggested care: specialist dry cleaning is the cautious option for silk, velvet or embellished finishes. Follow the final care label and confirm cleaning instructions for the chosen fabric.",
+        "materialDetails": "Poly Viscose",
+        "fitDimensions": "Sizes: XS,S,M,L,XL,2XL,3XL",
         "isSuggested": true
       },
-      "availability": "Made to Order",
-      "image": "/images/products/pexels-35043826.jpg",
+      "availability": "In Stock",
+      "stock_quantity": 10,
+      "image": "/images/products/tasva-ivory-noor-sherwani-1.jpg",
       "images": [
-        "/images/products/pexels-35043826.jpg",
-        "/images/products/pexels-33923903.jpg",
-        "/images/products/pexels-35043829.jpg",
-        "/images/products/pexels-12632366.jpg"
-      ],
-      "color_images": {
-        "Gold": "/images/products/pexels-35043826.jpg",
-        "Maroon": "/images/products/pexels-33923903.jpg",
-        "Ivory": "/images/products/pexels-12632366.jpg"
-      },
-      "image_entries": [
         {
-          "image_path": "/images/products/pexels-35043826.jpg",
-          "is_primary": true,
-          "variant_color": "Gold",
+          "image_path": "/images/products/tasva-ivory-noor-sherwani-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Ivory",
           "view": "front"
         },
         {
-          "image_path": "/images/products/pexels-33923903.jpg",
-          "is_primary": false,
-          "variant_color": "Maroon",
+          "image_path": "/images/products/tasva-ivory-noor-sherwani-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Ivory",
           "view": "back"
         },
         {
-          "image_path": "/images/products/pexels-35043829.jpg",
-          "is_primary": false,
+          "image_path": "/images/products/tasva-ivory-noor-sherwani-3.jpg",
+          "is_primary": 0,
           "variant_color": "Ivory",
           "view": "left_shoulder"
         },
         {
-          "image_path": "/images/products/pexels-12632366.jpg",
-          "is_primary": false,
+          "image_path": "/images/products/tasva-ivory-noor-sherwani-4.jpg",
+          "is_primary": 0,
           "variant_color": "Ivory",
           "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/tasva-ivory-noor-sherwani-5.jpg",
+          "is_primary": 0,
+          "variant_color": "Ivory",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/tasva-ivory-noor-sherwani-6.jpg",
+          "is_primary": 0,
+          "variant_color": "Ivory",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/tasva-ivory-noor-sherwani-7.jpg",
+          "is_primary": 0,
+          "variant_color": "Ivory",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/tasva-ivory-noor-sherwani-8.jpg",
+          "is_primary": 0,
+          "variant_color": "Ivory",
+          "view": null
+        }
+      ],
+      "color_images": {},
+      "image_entries": [
+        {
+          "image_path": "/images/products/tasva-ivory-noor-sherwani-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Ivory",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/tasva-ivory-noor-sherwani-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Ivory",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/tasva-ivory-noor-sherwani-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Ivory",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/tasva-ivory-noor-sherwani-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Ivory",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/tasva-ivory-noor-sherwani-5.jpg",
+          "is_primary": 0,
+          "variant_color": "Ivory",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/tasva-ivory-noor-sherwani-6.jpg",
+          "is_primary": 0,
+          "variant_color": "Ivory",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/tasva-ivory-noor-sherwani-7.jpg",
+          "is_primary": 0,
+          "variant_color": "Ivory",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/tasva-ivory-noor-sherwani-8.jpg",
+          "is_primary": 0,
+          "variant_color": "Ivory",
+          "view": null
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "category_id": 2,
+      "category": "Wedding Wear",
+      "category_name": "Wedding Wear",
+      "category_slug": "wedding-wear",
+      "name": "TASVA Lilac Royal Crest Sherwani Set",
+      "description": "Lilac sherwani set comprising 1 sherwani, 1 kurta and 1 aligarhi. Dry clean only.",
+      "price": 24999,
+      "fabric": "",
+      "sizes": "XS,S,M,L,XL,2XL",
+      "colors": "Lilac",
+      "specifications": {
+        "materialDetails": "",
+        "fitDimensions": "Sizes: XS,S,M,L,XL,2XL",
+        "isSuggested": true
+      },
+      "availability": "In Stock",
+      "stock_quantity": 10,
+      "image": "/images/products/tasva-lilac-royal-crest-sherwani-1.jpg",
+      "images": [
+        {
+          "image_path": "/images/products/tasva-lilac-royal-crest-sherwani-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Lilac",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/tasva-lilac-royal-crest-sherwani-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Lilac",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/tasva-lilac-royal-crest-sherwani-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Lilac",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/tasva-lilac-royal-crest-sherwani-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Lilac",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/tasva-lilac-royal-crest-sherwani-5.jpg",
+          "is_primary": 0,
+          "variant_color": "Lilac",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/tasva-lilac-royal-crest-sherwani-6.jpg",
+          "is_primary": 0,
+          "variant_color": "Lilac",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/tasva-lilac-royal-crest-sherwani-7.jpg",
+          "is_primary": 0,
+          "variant_color": "Lilac",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/tasva-lilac-royal-crest-sherwani-8.jpg",
+          "is_primary": 0,
+          "variant_color": "Lilac",
+          "view": null
+        }
+      ],
+      "color_images": {},
+      "image_entries": [
+        {
+          "image_path": "/images/products/tasva-lilac-royal-crest-sherwani-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Lilac",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/tasva-lilac-royal-crest-sherwani-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Lilac",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/tasva-lilac-royal-crest-sherwani-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Lilac",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/tasva-lilac-royal-crest-sherwani-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Lilac",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/tasva-lilac-royal-crest-sherwani-5.jpg",
+          "is_primary": 0,
+          "variant_color": "Lilac",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/tasva-lilac-royal-crest-sherwani-6.jpg",
+          "is_primary": 0,
+          "variant_color": "Lilac",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/tasva-lilac-royal-crest-sherwani-7.jpg",
+          "is_primary": 0,
+          "variant_color": "Lilac",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/tasva-lilac-royal-crest-sherwani-8.jpg",
+          "is_primary": 0,
+          "variant_color": "Lilac",
+          "view": null
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "category_id": 2,
+      "category": "Wedding Wear",
+      "category_name": "Wedding Wear",
+      "category_slug": "wedding-wear",
+      "name": "Diamond Style Men's White Embroidered Sherwani with Pajama, Maroon Dupatta & Mala",
+      "description": "White embroidered sherwani with pajama, maroon velvet dupatta with zari border and mala, with rich embroidery work. For wedding, reception, engagement and festive wear.",
+      "price": 3480,
+      "fabric": "",
+      "sizes": "S,M,L,XL",
+      "colors": "White",
+      "specifications": {
+        "materialDetails": "",
+        "fitDimensions": "Sizes: S,M,L,XL",
+        "isSuggested": true
+      },
+      "availability": "In Stock",
+      "stock_quantity": 10,
+      "image": "/images/products/diamond-style-white-sherwani-1.jpg",
+      "images": [
+        {
+          "image_path": "/images/products/diamond-style-white-sherwani-1.jpg",
+          "is_primary": 1,
+          "variant_color": "White",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/diamond-style-white-sherwani-2.jpg",
+          "is_primary": 0,
+          "variant_color": "White",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/diamond-style-white-sherwani-3.jpg",
+          "is_primary": 0,
+          "variant_color": "White",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/diamond-style-white-sherwani-4.jpg",
+          "is_primary": 0,
+          "variant_color": "White",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/diamond-style-white-sherwani-5.jpg",
+          "is_primary": 0,
+          "variant_color": "White",
+          "view": null
+        }
+      ],
+      "color_images": {},
+      "image_entries": [
+        {
+          "image_path": "/images/products/diamond-style-white-sherwani-1.jpg",
+          "is_primary": 1,
+          "variant_color": "White",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/diamond-style-white-sherwani-2.jpg",
+          "is_primary": 0,
+          "variant_color": "White",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/diamond-style-white-sherwani-3.jpg",
+          "is_primary": 0,
+          "variant_color": "White",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/diamond-style-white-sherwani-4.jpg",
+          "is_primary": 0,
+          "variant_color": "White",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/diamond-style-white-sherwani-5.jpg",
+          "is_primary": 0,
+          "variant_color": "White",
+          "view": null
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "category_id": 2,
+      "category": "Wedding Wear",
+      "category_name": "Wedding Wear",
+      "category_slug": "wedding-wear",
+      "name": "Diamond Style Embroidered Sherwani",
+      "description": "Light gold embroidered sherwani in jacquard fabric with rich thread work, regular fit. For weddings, receptions and festive celebrations.",
+      "price": 3550,
+      "fabric": "Jacquard",
+      "sizes": "S,M,L,XL",
+      "colors": "Light Gold",
+      "specifications": {
+        "materialDetails": "Jacquard",
+        "fitDimensions": "Sizes: S,M,L,XL",
+        "isSuggested": true
+      },
+      "availability": "In Stock",
+      "stock_quantity": 10,
+      "image": "/images/products/diamond-style-light-gold-sherwani-1.jpg",
+      "images": [
+        {
+          "image_path": "/images/products/diamond-style-light-gold-sherwani-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Light Gold",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/diamond-style-light-gold-sherwani-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Light Gold",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/diamond-style-light-gold-sherwani-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Light Gold",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/diamond-style-light-gold-sherwani-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Light Gold",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/diamond-style-light-gold-sherwani-5.jpg",
+          "is_primary": 0,
+          "variant_color": "Light Gold",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/diamond-style-light-gold-sherwani-6.jpg",
+          "is_primary": 0,
+          "variant_color": "Light Gold",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/diamond-style-light-gold-sherwani-7.jpg",
+          "is_primary": 0,
+          "variant_color": "Light Gold",
+          "view": null
+        }
+      ],
+      "color_images": {},
+      "image_entries": [
+        {
+          "image_path": "/images/products/diamond-style-light-gold-sherwani-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Light Gold",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/diamond-style-light-gold-sherwani-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Light Gold",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/diamond-style-light-gold-sherwani-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Light Gold",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/diamond-style-light-gold-sherwani-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Light Gold",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/diamond-style-light-gold-sherwani-5.jpg",
+          "is_primary": 0,
+          "variant_color": "Light Gold",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/diamond-style-light-gold-sherwani-6.jpg",
+          "is_primary": 0,
+          "variant_color": "Light Gold",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/diamond-style-light-gold-sherwani-7.jpg",
+          "is_primary": 0,
+          "variant_color": "Light Gold",
+          "view": null
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "category_id": 3,
+      "category": "Bespoke Suits",
+      "category_name": "Bespoke Suits",
+      "category_slug": "bespoke-suits",
+      "name": "Denigma Men Solid Suit - Dark Blue",
+      "description": "Dark blue solid formal suit in a poly viscose blend with a regular fit and solid pattern.",
+      "price": 2301,
+      "fabric": "Poly Viscose",
+      "sizes": "34,36,38,40,42,44",
+      "colors": "Dark Blue",
+      "specifications": {
+        "materialDetails": "Poly Viscose",
+        "fitDimensions": "Sizes: 34,36,38,40,42,44",
+        "isSuggested": true
+      },
+      "availability": "In Stock",
+      "stock_quantity": 10,
+      "image": "/images/products/denigma-dark-blue-suit-1.jpg",
+      "images": [
+        {
+          "image_path": "/images/products/denigma-dark-blue-suit-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Dark Blue",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/denigma-dark-blue-suit-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Dark Blue",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/denigma-dark-blue-suit-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Dark Blue",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/denigma-dark-blue-suit-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Dark Blue",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/denigma-dark-blue-suit-5.jpg",
+          "is_primary": 0,
+          "variant_color": "Dark Blue",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/denigma-dark-blue-suit-6.jpg",
+          "is_primary": 0,
+          "variant_color": "Dark Blue",
+          "view": null
+        }
+      ],
+      "color_images": {},
+      "image_entries": [
+        {
+          "image_path": "/images/products/denigma-dark-blue-suit-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Dark Blue",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/denigma-dark-blue-suit-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Dark Blue",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/denigma-dark-blue-suit-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Dark Blue",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/denigma-dark-blue-suit-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Dark Blue",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/denigma-dark-blue-suit-5.jpg",
+          "is_primary": 0,
+          "variant_color": "Dark Blue",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/denigma-dark-blue-suit-6.jpg",
+          "is_primary": 0,
+          "variant_color": "Dark Blue",
+          "view": null
         }
       ]
     },
     {
       "id": 16,
-      "category_id": 4,
-      "category": "Premium Shirts",
-      "category_name": "Premium Shirts",
-      "category_slug": "shirts",
-      "name": "Chambray Egyptian Cotton Shirt",
-      "description": "A crisp formal shirt in Egyptian cotton, finished with mother-of-pearl buttons for a subtle touch of polish. An elevated essential for office and occasion dressing.",
-      "price": 3499,
-      "fabric": "Egyptian cotton",
-      "sizes": "38,40,42,44,46",
-      "colors": "White,Blue,Sky Blue",
+      "category_id": 3,
+      "category": "Bespoke Suits",
+      "category_name": "Bespoke Suits",
+      "category_slug": "bespoke-suits",
+      "name": "ARROW Men Pink Tailored Regular Fit Three Piece Suit Solid",
+      "description": "Pink tailored regular-fit three-piece solid suit.",
+      "price": 5399,
+      "fabric": "",
+      "sizes": "36,38,40,42,44",
+      "colors": "Pink",
       "specifications": {
-        "materialDetails": "Recorded base material: Egyptian cotton. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "White": "White shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Blue": "Blue shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Sky Blue": "Sky Blue shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
-        },
-        "buttonsHardware": "Catalogue description names mother-of-pearl buttons. Confirm button count, size and fastening details with the atelier.",
-        "necklineClosure": "Suggested formal spread collar with a front button placket. Confirm collar shape, cuff style and button placement with the atelier.",
-        "liningConstruction": "Suggested unlined construction with a finished collar, cuffs and placket. Confirm interlining and seam finishing for the selected fabric.",
-        "fitDimensions": "Listed sizes: 38,40,42,44,46. Suggested comfortable tailored fit; confirm collar, chest, sleeve and shirt length measurements.",
-        "craftsmanship": "Draft finish: clean seam finishing, balanced pressing and details matched to the selected colourway. Confirm final construction with the atelier.",
-        "careInstructions": "Suggested care: follow the final garment care label. Confirm washing, pressing and storage instructions for the chosen fabric and finish.",
+        "materialDetails": "",
+        "fitDimensions": "Sizes: 36,38,40,42,44",
         "isSuggested": true
       },
       "availability": "In Stock",
-      "image": "/images/products/pexels-13339846.jpg",
+      "stock_quantity": 10,
+      "image": "/images/products/arrow-pink-three-piece-suit-1.jpg",
       "images": [
-        "/images/products/pexels-13339846.jpg",
-        "/images/products/pexels-9558723.jpg",
-        "/images/products/pexels-8468501.jpg",
-        "/images/products/pexels-12730011.jpg"
-      ],
-      "color_images": {
-        "White": "/images/products/pexels-13339846.jpg",
-        "Blue": "/images/products/pexels-9558723.jpg",
-        "Sky Blue": "/images/products/pexels-12730011.jpg"
-      },
-      "image_entries": [
         {
-          "image_path": "/images/products/pexels-13339846.jpg",
-          "is_primary": true,
-          "variant_color": "White",
+          "image_path": "/images/products/arrow-pink-three-piece-suit-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Pink",
           "view": "front"
         },
         {
-          "image_path": "/images/products/pexels-9558723.jpg",
-          "is_primary": false,
-          "variant_color": "Blue",
+          "image_path": "/images/products/arrow-pink-three-piece-suit-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Pink",
           "view": "back"
         },
         {
-          "image_path": "/images/products/pexels-8468501.jpg",
-          "is_primary": false,
-          "variant_color": "Sky Blue",
+          "image_path": "/images/products/arrow-pink-three-piece-suit-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Pink",
           "view": "left_shoulder"
         },
         {
-          "image_path": "/images/products/pexels-12730011.jpg",
-          "is_primary": false,
-          "variant_color": "Sky Blue",
+          "image_path": "/images/products/arrow-pink-three-piece-suit-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Pink",
           "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/arrow-pink-three-piece-suit-5.jpg",
+          "is_primary": 0,
+          "variant_color": "Pink",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/arrow-pink-three-piece-suit-6.jpg",
+          "is_primary": 0,
+          "variant_color": "Pink",
+          "view": null
+        }
+      ],
+      "color_images": {},
+      "image_entries": [
+        {
+          "image_path": "/images/products/arrow-pink-three-piece-suit-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Pink",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/arrow-pink-three-piece-suit-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Pink",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/arrow-pink-three-piece-suit-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Pink",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/arrow-pink-three-piece-suit-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Pink",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/arrow-pink-three-piece-suit-5.jpg",
+          "is_primary": 0,
+          "variant_color": "Pink",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/arrow-pink-three-piece-suit-6.jpg",
+          "is_primary": 0,
+          "variant_color": "Pink",
+          "view": null
         }
       ]
     },
     {
       "id": 17,
-      "category_id": 4,
-      "category": "Premium Shirts",
-      "category_name": "Premium Shirts",
-      "category_slug": "shirts",
-      "name": "Premium Oxford Shirt",
-      "description": "Classic Oxford cotton and a button-down collar define this dependable, polished shirt. Easy to style for work or smart-casual occasions.",
-      "price": 2600,
-      "fabric": "Oxford cotton",
-      "sizes": "38,40,42,44,46",
-      "colors": "White,Light Blue,Pale Pink",
+      "category_id": 3,
+      "category": "Bespoke Suits",
+      "category_name": "Bespoke Suits",
+      "category_slug": "bespoke-suits",
+      "name": "ARROW 3-piece Solid Men Suit - Grey",
+      "description": "Grey solid three-piece formal suit in a poly viscose blend with a tailored fit.",
+      "price": 6199,
+      "fabric": "Poly Viscose",
+      "sizes": "36,40,42,44,46",
+      "colors": "Grey",
       "specifications": {
-        "materialDetails": "Recorded base material: Oxford cotton. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "White": "White shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Light Blue": "Light Blue shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Pale Pink": "Pale Pink shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
-        },
-        "buttonsHardware": "Suggested tonal shirt buttons selected to complement each colourway. Button material, count and finish require atelier confirmation.",
-        "necklineClosure": "Suggested button-down collar and front button placket, consistent with the catalogue description. Confirm collar shape and button placement.",
-        "liningConstruction": "Suggested unlined construction with a finished collar, cuffs and placket. Confirm interlining and seam finishing for the selected fabric.",
-        "fitDimensions": "Listed sizes: 38,40,42,44,46. Suggested comfortable tailored fit; confirm collar, chest, sleeve and shirt length measurements.",
-        "craftsmanship": "Draft finish: clean seam finishing, balanced pressing and details matched to the selected colourway. Confirm final construction with the atelier.",
-        "careInstructions": "Suggested care: follow the final garment care label. Confirm washing, pressing and storage instructions for the chosen fabric and finish.",
+        "materialDetails": "Poly Viscose",
+        "fitDimensions": "Sizes: 36,40,42,44,46",
         "isSuggested": true
       },
       "availability": "In Stock",
-      "image": "/images/products/pexels-14072176.jpg",
+      "stock_quantity": 10,
+      "image": "/images/products/arrow-grey-3piece-suit-1.jpg",
       "images": [
-        "/images/products/pexels-14072176.jpg",
-        "/images/products/pexels-4443831.jpg",
-        "/images/products/pexels-35415004.jpg",
-        "/images/products/pexels-18694185.jpg"
-      ],
-      "color_images": {
-        "White": "/images/products/pexels-14072176.jpg",
-        "Light Blue": "/images/products/pexels-4443831.jpg",
-        "Pale Pink": "/images/products/pexels-18694185.jpg"
-      },
-      "image_entries": [
         {
-          "image_path": "/images/products/pexels-14072176.jpg",
-          "is_primary": true,
-          "variant_color": "White",
+          "image_path": "/images/products/arrow-grey-3piece-suit-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Grey",
           "view": "front"
         },
         {
-          "image_path": "/images/products/pexels-4443831.jpg",
-          "is_primary": false,
-          "variant_color": "Light Blue",
+          "image_path": "/images/products/arrow-grey-3piece-suit-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Grey",
           "view": "back"
         },
         {
-          "image_path": "/images/products/pexels-35415004.jpg",
-          "is_primary": false,
-          "variant_color": "Pale Pink",
+          "image_path": "/images/products/arrow-grey-3piece-suit-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Grey",
           "view": "left_shoulder"
         },
         {
-          "image_path": "/images/products/pexels-18694185.jpg",
-          "is_primary": false,
-          "variant_color": "Pale Pink",
+          "image_path": "/images/products/arrow-grey-3piece-suit-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Grey",
+          "view": "right_shoulder"
+        }
+      ],
+      "color_images": {},
+      "image_entries": [
+        {
+          "image_path": "/images/products/arrow-grey-3piece-suit-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Grey",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/arrow-grey-3piece-suit-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Grey",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/arrow-grey-3piece-suit-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Grey",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/arrow-grey-3piece-suit-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Grey",
           "view": "right_shoulder"
         }
       ]
     },
     {
       "id": 18,
-      "category_id": 4,
-      "category": "Premium Shirts",
-      "category_name": "Premium Shirts",
-      "category_slug": "shirts",
-      "name": "Linen White Shirt",
-      "description": "Breathable linen lends this shirt a light, relaxed feel for warm-weather dressing. Its clean profile moves easily from casual gatherings to smart-casual occasions.",
-      "price": 2200,
-      "fabric": "Linen",
-      "sizes": "38,40,42,44,46",
-      "colors": "White,Beige,Burgundy",
+      "category_id": 3,
+      "category": "Bespoke Suits",
+      "category_name": "Bespoke Suits",
+      "category_slug": "bespoke-suits",
+      "name": "Denigma Men Solid Suit - Black",
+      "description": "Black solid formal suit in a poly viscose blend with a regular fit and solid pattern.",
+      "price": 2301,
+      "fabric": "Poly Viscose",
+      "sizes": "34,36,38,42,44",
+      "colors": "Black",
       "specifications": {
-        "materialDetails": "Recorded base material: Linen. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "White": "White shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Beige": "Beige shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Burgundy": "Burgundy shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
-        },
-        "buttonsHardware": "Suggested tonal shirt buttons selected to complement each colourway. Button material, count and finish require atelier confirmation.",
-        "necklineClosure": "Suggested formal spread collar with a front button placket. Confirm collar shape, cuff style and button placement with the atelier.",
-        "liningConstruction": "Suggested unlined construction with a finished collar, cuffs and placket. Confirm interlining and seam finishing for the selected fabric.",
-        "fitDimensions": "Listed sizes: 38,40,42,44,46. Suggested comfortable tailored fit; confirm collar, chest, sleeve and shirt length measurements.",
-        "craftsmanship": "Draft finish: clean seam finishing, balanced pressing and details matched to the selected colourway. Confirm final construction with the atelier.",
-        "careInstructions": "Suggested care: follow the final garment care label. Confirm washing, pressing and storage instructions for the chosen fabric and finish.",
+        "materialDetails": "Poly Viscose",
+        "fitDimensions": "Sizes: 34,36,38,42,44",
         "isSuggested": true
       },
       "availability": "In Stock",
-      "image": "/images/products/pexels-11527807.jpg",
+      "stock_quantity": 10,
+      "image": "/images/products/denigma-black-suit-1.jpg",
       "images": [
-        "/images/products/pexels-11527807.jpg",
-        "/images/products/pexels-17251247.jpg",
-        "/images/products/pexels-16970481.jpg",
-        "/images/products/pexels-20021569.jpg"
-      ],
-      "color_images": {
-        "White": "/images/products/pexels-11527807.jpg",
-        "Beige": "/images/products/pexels-17251247.jpg",
-        "Burgundy": "/images/products/pexels-20021569.jpg"
-      },
-      "image_entries": [
         {
-          "image_path": "/images/products/pexels-11527807.jpg",
-          "is_primary": true,
-          "variant_color": "White",
+          "image_path": "/images/products/denigma-black-suit-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Black",
           "view": "front"
         },
         {
-          "image_path": "/images/products/pexels-17251247.jpg",
-          "is_primary": false,
-          "variant_color": "Beige",
+          "image_path": "/images/products/denigma-black-suit-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
           "view": "back"
         },
         {
-          "image_path": "/images/products/pexels-16970481.jpg",
-          "is_primary": false,
-          "variant_color": "Burgundy",
+          "image_path": "/images/products/denigma-black-suit-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
           "view": "left_shoulder"
         },
         {
-          "image_path": "/images/products/pexels-20021569.jpg",
-          "is_primary": false,
-          "variant_color": "Burgundy",
+          "image_path": "/images/products/denigma-black-suit-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
           "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/denigma-black-suit-5.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
+          "view": null
+        }
+      ],
+      "color_images": {},
+      "image_entries": [
+        {
+          "image_path": "/images/products/denigma-black-suit-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Black",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/denigma-black-suit-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/denigma-black-suit-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/denigma-black-suit-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/denigma-black-suit-5.jpg",
+          "is_primary": 0,
+          "variant_color": "Black",
+          "view": null
         }
       ]
     },
@@ -578,65 +2737,84 @@ module.exports = {
       "category_id": 4,
       "category": "Premium Shirts",
       "category_name": "Premium Shirts",
-      "category_slug": "shirts",
-      "name": "Silk Formal Shirt",
-      "description": "Softly lustrous silk brings this formal shirt a smooth, elevated finish. Made to order for occasions that call for understated polish.",
-      "price": 4200,
-      "fabric": "Silk",
-      "sizes": "38,40,42,44,46",
-      "colors": "Ivory,Black,Crimson",
+      "category_slug": "premium-shirts",
+      "name": "ARROW Men Solid Formal Brown Shirt",
+      "description": "Solid formal shirt in pure cotton with a spread collar and full sleeves, slim fit.",
+      "price": 1099,
+      "fabric": "Pure Cotton",
+      "sizes": "38,39,40,42,44,46",
+      "colors": "Brown",
       "specifications": {
-        "materialDetails": "Recorded base material: Silk. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "Ivory": "Ivory shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Black": "Black shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Crimson": "Crimson shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
-        },
-        "buttonsHardware": "Suggested tonal shirt buttons selected to complement each colourway. Button material, count and finish require atelier confirmation.",
-        "necklineClosure": "Suggested formal spread collar with a front button placket. Confirm collar shape, cuff style and button placement with the atelier.",
-        "liningConstruction": "Suggested unlined construction with a finished collar, cuffs and placket. Confirm interlining and seam finishing for the selected fabric.",
-        "fitDimensions": "Listed sizes: 38,40,42,44,46. Suggested comfortable tailored fit; confirm collar, chest, sleeve and shirt length measurements.",
-        "craftsmanship": "Draft finish: clean seam finishing, balanced pressing and details matched to the selected colourway. Confirm final construction with the atelier.",
-        "careInstructions": "Suggested care: specialist dry cleaning is the cautious option for silk, velvet or embellished finishes. Follow the final care label and confirm cleaning instructions for the chosen fabric.",
+        "materialDetails": "Pure Cotton",
+        "fitDimensions": "Sizes: 38,39,40,42,44,46",
         "isSuggested": true
       },
-      "availability": "Made to Order",
-      "image": "/images/products/pexels-34946649.jpg",
+      "availability": "In Stock",
+      "stock_quantity": 10,
+      "image": "/images/products/arrow-brown-formal-shirt-1.jpg",
       "images": [
-        "/images/products/pexels-34946649.jpg",
-        "/images/products/pexels-37218519.jpg",
-        "/images/products/pexels-11515400.jpg",
-        "/images/products/pexels-32309585.jpg"
-      ],
-      "color_images": {
-        "Ivory": "/images/products/pexels-34946649.jpg",
-        "Black": "/images/products/pexels-37218519.jpg",
-        "Crimson": "/images/products/pexels-32309585.jpg"
-      },
-      "image_entries": [
         {
-          "image_path": "/images/products/pexels-34946649.jpg",
-          "is_primary": true,
-          "variant_color": "Ivory",
+          "image_path": "/images/products/arrow-brown-formal-shirt-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Brown",
           "view": "front"
         },
         {
-          "image_path": "/images/products/pexels-37218519.jpg",
-          "is_primary": false,
-          "variant_color": "Black",
+          "image_path": "/images/products/arrow-brown-formal-shirt-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Brown",
           "view": "back"
         },
         {
-          "image_path": "/images/products/pexels-11515400.jpg",
-          "is_primary": false,
-          "variant_color": "Crimson",
+          "image_path": "/images/products/arrow-brown-formal-shirt-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Brown",
           "view": "left_shoulder"
         },
         {
-          "image_path": "/images/products/pexels-32309585.jpg",
-          "is_primary": false,
-          "variant_color": "Crimson",
+          "image_path": "/images/products/arrow-brown-formal-shirt-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Brown",
           "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/arrow-brown-formal-shirt-5.jpg",
+          "is_primary": 0,
+          "variant_color": "Brown",
+          "view": null
+        }
+      ],
+      "color_images": {},
+      "image_entries": [
+        {
+          "image_path": "/images/products/arrow-brown-formal-shirt-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Brown",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/arrow-brown-formal-shirt-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Brown",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/arrow-brown-formal-shirt-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Brown",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/arrow-brown-formal-shirt-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Brown",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/arrow-brown-formal-shirt-5.jpg",
+          "is_primary": 0,
+          "variant_color": "Brown",
+          "view": null
         }
       ]
     },
@@ -645,132 +2823,182 @@ module.exports = {
       "category_id": 4,
       "category": "Premium Shirts",
       "category_name": "Premium Shirts",
-      "category_slug": "shirts",
-      "name": "Striped Cotton Shirt",
-      "description": "Crisp cotton and a distinctive stripe bring a smart, confident character to this office-ready shirt. A considered pattern for weekday and smart-casual wardrobes.",
-      "price": 2400,
-      "fabric": "Cotton",
-      "sizes": "38,40,42,44,46",
-      "colors": "Blue/White,Grey/White,Charcoal/Orange/White",
+      "category_slug": "premium-shirts",
+      "name": "Arrow Sport Men Solid Casual Pink Shirt",
+      "description": "Solid casual shirt in pure cotton with a button-down collar and full sleeves, slim fit.",
+      "price": 1074,
+      "fabric": "Pure Cotton",
+      "sizes": "38,39,40,42,44,46",
+      "colors": "Pink",
       "specifications": {
-        "materialDetails": "Recorded base material: Cotton. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "Blue/White": "Pattern option Blue/White; confirm pattern scale and exact colour balance against a physical swatch.",
-          "Grey/White": "Pattern option Grey/White; confirm pattern scale and exact colour balance against a physical swatch.",
-          "Charcoal/Orange/White": "Pattern option Charcoal/Orange/White; confirm pattern scale and exact colour balance against a physical swatch."
-        },
-        "buttonsHardware": "Suggested tonal shirt buttons selected to complement each colourway. Button material, count and finish require atelier confirmation.",
-        "necklineClosure": "Suggested formal spread collar with a front button placket. Confirm collar shape, cuff style and button placement with the atelier.",
-        "liningConstruction": "Suggested unlined construction with a finished collar, cuffs and placket. Confirm interlining and seam finishing for the selected fabric.",
-        "fitDimensions": "Listed sizes: 38,40,42,44,46. Suggested comfortable tailored fit; confirm collar, chest, sleeve and shirt length measurements.",
-        "craftsmanship": "Draft finish: pattern alignment at seams and a clean, pressed finish. Confirm pattern matching and fabric details with the atelier.",
-        "careInstructions": "Suggested care: follow the final garment care label. Confirm washing, pressing and storage instructions for the chosen fabric and finish.",
+        "materialDetails": "Pure Cotton",
+        "fitDimensions": "Sizes: 38,39,40,42,44,46",
         "isSuggested": true
       },
       "availability": "In Stock",
-      "image": "/images/products/pexels-7129351.jpg",
+      "stock_quantity": 10,
+      "image": "/images/products/arrow-sport-pink-shirt-1.jpg",
       "images": [
-        "/images/products/pexels-7129351.jpg",
-        "/images/products/pexels-14325513.jpg",
-        "/images/products/pexels-46212.jpg",
-        "/images/products/pexels-20610660.jpg"
-      ],
-      "color_images": {
-        "Blue/White": "/images/products/pexels-7129351.jpg",
-        "Grey/White": "/images/products/pexels-14325513.jpg",
-        "Charcoal/Orange/White": "/images/products/pexels-20610660.jpg"
-      },
-      "image_entries": [
         {
-          "image_path": "/images/products/pexels-7129351.jpg",
-          "is_primary": true,
-          "variant_color": "Blue/White",
+          "image_path": "/images/products/arrow-sport-pink-shirt-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Pink",
           "view": "front"
         },
         {
-          "image_path": "/images/products/pexels-14325513.jpg",
-          "is_primary": false,
-          "variant_color": "Grey/White",
+          "image_path": "/images/products/arrow-sport-pink-shirt-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Pink",
           "view": "back"
         },
         {
-          "image_path": "/images/products/pexels-46212.jpg",
-          "is_primary": false,
-          "variant_color": "Charcoal/Orange/White",
+          "image_path": "/images/products/arrow-sport-pink-shirt-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Pink",
           "view": "left_shoulder"
         },
         {
-          "image_path": "/images/products/pexels-20610660.jpg",
-          "is_primary": false,
-          "variant_color": "Charcoal/Orange/White",
+          "image_path": "/images/products/arrow-sport-pink-shirt-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Pink",
           "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/arrow-sport-pink-shirt-5.jpg",
+          "is_primary": 0,
+          "variant_color": "Pink",
+          "view": null
+        }
+      ],
+      "color_images": {},
+      "image_entries": [
+        {
+          "image_path": "/images/products/arrow-sport-pink-shirt-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Pink",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/arrow-sport-pink-shirt-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Pink",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/arrow-sport-pink-shirt-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Pink",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/arrow-sport-pink-shirt-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Pink",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/arrow-sport-pink-shirt-5.jpg",
+          "is_primary": 0,
+          "variant_color": "Pink",
+          "view": null
         }
       ]
     },
     {
       "id": 21,
-      "category_id": 5,
-      "category": "Ethnic Wear",
-      "category_name": "Ethnic Wear",
-      "category_slug": "ethnic-wear",
-      "name": "Beige Handloom Kurta Pyjama",
-      "description": "A handspun cotton-silk kurta-pyjama set with fine pintuck detailing and a tactile, understated finish. Made for festive gatherings and relaxed celebrations.",
-      "price": 5800,
-      "fabric": "Cotton-silk",
-      "sizes": "S,M,L,XL,XXL",
-      "colors": "Beige,Ivory,Brown",
+      "category_id": 4,
+      "category": "Premium Shirts",
+      "category_name": "Premium Shirts",
+      "category_slug": "premium-shirts",
+      "name": "ARROW Men Solid Casual White Shirt",
+      "description": "Solid white casual shirt with a mandarin collar and slim fit.",
+      "price": 1299,
+      "fabric": "",
+      "sizes": "38,39,40,42,44,46",
+      "colors": "White",
       "specifications": {
-        "materialDetails": "Recorded base material: Cotton-silk. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "Beige": "Beige shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Ivory": "Ivory shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Brown": "Brown shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
-        },
-        "buttonsHardware": "Suggested tonal or fabric-covered front buttons to complement the kurta fabric and embroidery. Confirm material, count and finish with the atelier.",
-        "necklineClosure": "Suggested mandarin collar with a front placket. Confirm collar height, placket length and fastening with the atelier.",
-        "liningConstruction": "Suggested lightweight or unlined construction for comfort. Confirm inner finishing, seam allowances and any lining needed for the chosen colourway.",
-        "fitDimensions": "Listed sizes: S,M,L,XL,XXL. Suggested straight, easy fit; confirm chest, shoulder, sleeve and kurta length measurements.",
-        "craftsmanship": "Catalogue style highlights handloom or hand-rolled finishing. Confirm the specific process, artisan details and dimensions with the atelier.",
-        "careInstructions": "Suggested care: specialist dry cleaning is the cautious option for silk, velvet or embellished finishes. Follow the final care label and confirm cleaning instructions for the chosen fabric.",
+        "materialDetails": "",
+        "fitDimensions": "Sizes: 38,39,40,42,44,46",
         "isSuggested": true
       },
       "availability": "In Stock",
-      "image": "/images/products/pexels-28758558.jpg",
+      "stock_quantity": 10,
+      "image": "/images/products/arrow-white-mandarin-shirt-1.jpg",
       "images": [
-        "/images/products/pexels-28758558.jpg",
-        "/images/products/pexels-35542188.jpg",
-        "/images/products/pexels-9816886.jpg",
-        "/images/products/pexels-6687208.jpg"
-      ],
-      "color_images": {
-        "Beige": "/images/products/pexels-28758558.jpg",
-        "Ivory": "/images/products/pexels-35542188.jpg",
-        "Brown": "/images/products/pexels-6687208.jpg"
-      },
-      "image_entries": [
         {
-          "image_path": "/images/products/pexels-28758558.jpg",
-          "is_primary": true,
-          "variant_color": "Beige",
+          "image_path": "/images/products/arrow-white-mandarin-shirt-1.jpg",
+          "is_primary": 1,
+          "variant_color": "White",
           "view": "front"
         },
         {
-          "image_path": "/images/products/pexels-35542188.jpg",
-          "is_primary": false,
-          "variant_color": "Ivory",
+          "image_path": "/images/products/arrow-white-mandarin-shirt-2.jpg",
+          "is_primary": 0,
+          "variant_color": "White",
           "view": "back"
         },
         {
-          "image_path": "/images/products/pexels-9816886.jpg",
-          "is_primary": false,
-          "variant_color": "Brown",
+          "image_path": "/images/products/arrow-white-mandarin-shirt-3.jpg",
+          "is_primary": 0,
+          "variant_color": "White",
           "view": "left_shoulder"
         },
         {
-          "image_path": "/images/products/pexels-6687208.jpg",
-          "is_primary": false,
-          "variant_color": "Brown",
+          "image_path": "/images/products/arrow-white-mandarin-shirt-4.jpg",
+          "is_primary": 0,
+          "variant_color": "White",
           "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/arrow-white-mandarin-shirt-5.jpg",
+          "is_primary": 0,
+          "variant_color": "White",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/arrow-white-mandarin-shirt-6.jpg",
+          "is_primary": 0,
+          "variant_color": "White",
+          "view": null
+        }
+      ],
+      "color_images": {},
+      "image_entries": [
+        {
+          "image_path": "/images/products/arrow-white-mandarin-shirt-1.jpg",
+          "is_primary": 1,
+          "variant_color": "White",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/arrow-white-mandarin-shirt-2.jpg",
+          "is_primary": 0,
+          "variant_color": "White",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/arrow-white-mandarin-shirt-3.jpg",
+          "is_primary": 0,
+          "variant_color": "White",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/arrow-white-mandarin-shirt-4.jpg",
+          "is_primary": 0,
+          "variant_color": "White",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/arrow-white-mandarin-shirt-5.jpg",
+          "is_primary": 0,
+          "variant_color": "White",
+          "view": null
+        },
+        {
+          "image_path": "/images/products/arrow-white-mandarin-shirt-6.jpg",
+          "is_primary": 0,
+          "variant_color": "White",
+          "view": null
         }
       ]
     },
@@ -780,935 +3008,243 @@ module.exports = {
       "category": "Ethnic Wear",
       "category_name": "Ethnic Wear",
       "category_slug": "ethnic-wear",
-      "name": "Festive Cotton Kurta",
-      "description": "This cotton kurta pairs an easy festive feel with a classic mandarin collar. A versatile choice for daytime gatherings and celebrations.",
-      "price": 2800,
-      "fabric": "Cotton",
-      "sizes": "S,M,L,XL,XXL",
-      "colors": "White,Blue,Cream",
+      "name": "DIWAS by Manyavar Men Printed Straight Kurta - Beige",
+      "description": "Printed straight kurta in art silk with a regular fit, full sleeves and knee-length cut.",
+      "price": 1124,
+      "fabric": "Art Silk",
+      "sizes": "S,M,L,XL,XXL,3XL",
+      "colors": "Beige",
       "specifications": {
-        "materialDetails": "Recorded base material: Cotton. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "White": "White shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Blue": "Blue shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Cream": "Cream shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
-        },
-        "buttonsHardware": "Suggested tonal or fabric-covered front buttons to complement the kurta fabric and embroidery. Confirm material, count and finish with the atelier.",
-        "necklineClosure": "Suggested mandarin collar with a front placket. Confirm collar height, placket length and fastening with the atelier.",
-        "liningConstruction": "Suggested lightweight or unlined construction for comfort. Confirm inner finishing, seam allowances and any lining needed for the chosen colourway.",
-        "fitDimensions": "Listed sizes: S,M,L,XL,XXL. Suggested straight, easy fit; confirm chest, shoulder, sleeve and kurta length measurements.",
-        "craftsmanship": "Draft finish: clean seam finishing, balanced pressing and details matched to the selected colourway. Confirm final construction with the atelier.",
-        "careInstructions": "Suggested care: follow the final garment care label. Confirm washing, pressing and storage instructions for the chosen fabric and finish.",
+        "materialDetails": "Art Silk",
+        "fitDimensions": "Sizes: S,M,L,XL,XXL,3XL",
         "isSuggested": true
       },
       "availability": "In Stock",
-      "image": "/images/products/pexels-16777497.jpg",
+      "stock_quantity": 10,
+      "image": "/images/products/diwas-beige-kurta-1.jpg",
       "images": [
-        "/images/products/pexels-16777497.jpg",
-        "/images/products/pexels-31340436.png",
-        "/images/products/pexels-39600327.jpg",
-        "/images/products/pexels-21926994.jpg"
-      ],
-      "color_images": {
-        "White": "/images/products/pexels-16777497.jpg",
-        "Blue": "/images/products/pexels-31340436.png",
-        "Cream": "/images/products/pexels-21926994.jpg"
-      },
-      "image_entries": [
         {
-          "image_path": "/images/products/pexels-16777497.jpg",
-          "is_primary": true,
-          "variant_color": "White",
+          "image_path": "/images/products/diwas-beige-kurta-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Beige",
           "view": "front"
         },
         {
-          "image_path": "/images/products/pexels-31340436.png",
-          "is_primary": false,
-          "variant_color": "Blue",
+          "image_path": "/images/products/diwas-beige-kurta-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Beige",
           "view": "back"
         },
         {
-          "image_path": "/images/products/pexels-39600327.jpg",
-          "is_primary": false,
-          "variant_color": "Cream",
+          "image_path": "/images/products/diwas-beige-kurta-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Beige",
           "view": "left_shoulder"
         },
         {
-          "image_path": "/images/products/pexels-21926994.jpg",
-          "is_primary": false,
-          "variant_color": "Cream",
+          "image_path": "/images/products/diwas-beige-kurta-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Beige",
           "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/diwas-beige-kurta-5.jpg",
+          "is_primary": 0,
+          "variant_color": "Beige",
+          "view": null
+        }
+      ],
+      "color_images": {},
+      "image_entries": [
+        {
+          "image_path": "/images/products/diwas-beige-kurta-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Beige",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/diwas-beige-kurta-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Beige",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/diwas-beige-kurta-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Beige",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/diwas-beige-kurta-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Beige",
+          "view": "right_shoulder"
+        },
+        {
+          "image_path": "/images/products/diwas-beige-kurta-5.jpg",
+          "is_primary": 0,
+          "variant_color": "Beige",
+          "view": null
         }
       ]
     },
     {
       "id": 23,
-      "category_id": 5,
-      "category": "Ethnic Wear",
-      "category_name": "Ethnic Wear",
-      "category_slug": "ethnic-wear",
-      "name": "Silk Kurta Pyjama",
-      "description": "A silk kurta-pyjama set with a graceful sheen, designed for celebrations and traditional occasions. Made to order for a refined festive look.",
-      "price": 7500,
-      "fabric": "Silk",
-      "sizes": "S,M,L,XL,XXL",
-      "colors": "Cream,Gold,Crimson",
+      "category_id": 4,
+      "category": "Premium Shirts",
+      "category_name": "Premium Shirts",
+      "category_slug": "premium-shirts",
+      "name": "RARE RABBIT Men Solid Casual Blue Shirt",
+      "description": "Solid casual blue shirt in a cotton blend with full sleeves.",
+      "price": 999,
+      "fabric": "Cotton Blend",
+      "sizes": "XS,S,M,L,XL,XXL,3XL",
+      "colors": "Blue",
       "specifications": {
-        "materialDetails": "Recorded base material: Silk. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "Cream": "Cream shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Gold": "Gold shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Crimson": "Crimson shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
-        },
-        "buttonsHardware": "Suggested tonal or fabric-covered front buttons to complement the kurta fabric and embroidery. Confirm material, count and finish with the atelier.",
-        "necklineClosure": "Suggested mandarin collar with a front placket. Confirm collar height, placket length and fastening with the atelier.",
-        "liningConstruction": "Suggested lightweight or unlined construction for comfort. Confirm inner finishing, seam allowances and any lining needed for the chosen colourway.",
-        "fitDimensions": "Listed sizes: S,M,L,XL,XXL. Suggested straight, easy fit; confirm chest, shoulder, sleeve and kurta length measurements.",
-        "craftsmanship": "Draft finish: clean seam finishing, balanced pressing and details matched to the selected colourway. Confirm final construction with the atelier.",
-        "careInstructions": "Suggested care: specialist dry cleaning is the cautious option for silk, velvet or embellished finishes. Follow the final care label and confirm cleaning instructions for the chosen fabric.",
+        "materialDetails": "Cotton Blend",
+        "fitDimensions": "Sizes: XS,S,M,L,XL,XXL,3XL",
         "isSuggested": true
       },
-      "availability": "Made to Order",
-      "image": "/images/products/pexels-12779717.jpg",
+      "availability": "In Stock",
+      "stock_quantity": 10,
+      "image": "/images/products/rare-rabbit-blue-shirt-1.jpg",
       "images": [
-        "/images/products/pexels-12779717.jpg",
-        "/images/products/pexels-13802843.jpg",
-        "/images/products/pexels-10322690.jpg",
-        "/images/products/pexels-3998177.jpg"
-      ],
-      "color_images": {
-        "Cream": "/images/products/pexels-12779717.jpg",
-        "Gold": "/images/products/pexels-13802843.jpg",
-        "Crimson": "/images/products/pexels-3998177.jpg"
-      },
-      "image_entries": [
         {
-          "image_path": "/images/products/pexels-12779717.jpg",
-          "is_primary": true,
-          "variant_color": "Cream",
+          "image_path": "/images/products/rare-rabbit-blue-shirt-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Blue",
           "view": "front"
         },
         {
-          "image_path": "/images/products/pexels-13802843.jpg",
-          "is_primary": false,
-          "variant_color": "Gold",
+          "image_path": "/images/products/rare-rabbit-blue-shirt-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Blue",
           "view": "back"
         },
         {
-          "image_path": "/images/products/pexels-10322690.jpg",
-          "is_primary": false,
-          "variant_color": "Crimson",
+          "image_path": "/images/products/rare-rabbit-blue-shirt-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Blue",
           "view": "left_shoulder"
         },
         {
-          "image_path": "/images/products/pexels-3998177.jpg",
-          "is_primary": false,
-          "variant_color": "Crimson",
+          "image_path": "/images/products/rare-rabbit-blue-shirt-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Blue",
+          "view": "right_shoulder"
+        }
+      ],
+      "color_images": {},
+      "image_entries": [
+        {
+          "image_path": "/images/products/rare-rabbit-blue-shirt-1.jpg",
+          "is_primary": 1,
+          "variant_color": "Blue",
+          "view": "front"
+        },
+        {
+          "image_path": "/images/products/rare-rabbit-blue-shirt-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Blue",
+          "view": "back"
+        },
+        {
+          "image_path": "/images/products/rare-rabbit-blue-shirt-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Blue",
+          "view": "left_shoulder"
+        },
+        {
+          "image_path": "/images/products/rare-rabbit-blue-shirt-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Blue",
           "view": "right_shoulder"
         }
       ]
     },
     {
       "id": 24,
-      "category_id": 5,
-      "category": "Ethnic Wear",
-      "category_name": "Ethnic Wear",
-      "category_slug": "ethnic-wear",
-      "name": "Linen Kurta Set",
-      "description": "A breathable linen kurta with churidar, designed for comfortable wear and a clean, contemporary look. A versatile choice for everyday and festive styling.",
-      "price": 4200,
-      "fabric": "Linen",
-      "sizes": "S,M,L,XL,XXL",
-      "colors": "Beige,White,Navy",
+      "category_id": 4,
+      "category": "Premium Shirts",
+      "category_name": "Premium Shirts",
+      "category_slug": "premium-shirts",
+      "name": "U.S. POLO ASSN. Men Self Design Casual Beige Shirt",
+      "description": "Self-design casual shirt in pure cotton with a spread collar and full sleeves, slim fit.",
+      "price": 1449,
+      "fabric": "Pure Cotton",
+      "sizes": "39,40,42,44,46,48",
+      "colors": "Beige",
       "specifications": {
-        "materialDetails": "Recorded base material: Linen. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "Beige": "Beige shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "White": "White shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Navy": "Navy shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
-        },
-        "buttonsHardware": "Suggested tonal or fabric-covered front buttons to complement the kurta fabric and embroidery. Confirm material, count and finish with the atelier.",
-        "necklineClosure": "Suggested mandarin collar with a front placket. Confirm collar height, placket length and fastening with the atelier.",
-        "liningConstruction": "Suggested lightweight or unlined construction for comfort. Confirm inner finishing, seam allowances and any lining needed for the chosen colourway.",
-        "fitDimensions": "Listed sizes: S,M,L,XL,XXL. Suggested straight, easy fit; confirm chest, shoulder, sleeve and kurta length measurements.",
-        "craftsmanship": "Draft finish: clean seam finishing, balanced pressing and details matched to the selected colourway. Confirm final construction with the atelier.",
-        "careInstructions": "Suggested care: follow the final garment care label. Confirm washing, pressing and storage instructions for the chosen fabric and finish.",
+        "materialDetails": "Pure Cotton",
+        "fitDimensions": "Sizes: 39,40,42,44,46,48",
         "isSuggested": true
       },
       "availability": "In Stock",
-      "image": "/images/products/pexels-26858864.jpg",
+      "stock_quantity": 10,
+      "image": "/images/products/us-polo-beige-shirt-1.jpg",
       "images": [
-        "/images/products/pexels-26858864.jpg",
-        "/images/products/pexels-17585737.jpg",
-        "/images/products/pexels-8692315.jpg",
-        "/images/products/pexels-3998093.jpg"
-      ],
-      "color_images": {
-        "Beige": "/images/products/pexels-26858864.jpg",
-        "White": "/images/products/pexels-17585737.jpg",
-        "Navy": "/images/products/pexels-3998093.jpg"
-      },
-      "image_entries": [
         {
-          "image_path": "/images/products/pexels-26858864.jpg",
-          "is_primary": true,
+          "image_path": "/images/products/us-polo-beige-shirt-1.jpg",
+          "is_primary": 1,
           "variant_color": "Beige",
           "view": "front"
         },
         {
-          "image_path": "/images/products/pexels-17585737.jpg",
-          "is_primary": false,
-          "variant_color": "White",
+          "image_path": "/images/products/us-polo-beige-shirt-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Beige",
           "view": "back"
         },
         {
-          "image_path": "/images/products/pexels-8692315.jpg",
-          "is_primary": false,
-          "variant_color": "Navy",
+          "image_path": "/images/products/us-polo-beige-shirt-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Beige",
           "view": "left_shoulder"
         },
         {
-          "image_path": "/images/products/pexels-3998093.jpg",
-          "is_primary": false,
-          "variant_color": "Navy",
-          "view": "right_shoulder"
-        }
-      ]
-    },
-    {
-      "id": 25,
-      "category_id": 5,
-      "category": "Ethnic Wear",
-      "category_name": "Ethnic Wear",
-      "category_slug": "ethnic-wear",
-      "name": "Embroidered Kurta",
-      "description": "Fine threadwork gives this cotton-silk kurta a considered, artisanal touch. Made to order for celebrations and festive dressing.",
-      "price": 6200,
-      "fabric": "Cotton-silk",
-      "sizes": "S,M,L,XL,XXL",
-      "colors": "Ivory,Maroon,Teal",
-      "specifications": {
-        "materialDetails": "Recorded base material: Cotton-silk. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "Ivory": "Ivory shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Maroon": "Maroon shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Teal": "Teal shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
+          "image_path": "/images/products/us-polo-beige-shirt-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Beige",
+          "view": null
         },
-        "buttonsHardware": "Suggested tonal or fabric-covered front buttons to complement the kurta fabric and embroidery. Confirm material, count and finish with the atelier.",
-        "necklineClosure": "Suggested mandarin collar with a front placket. Confirm collar height, placket length and fastening with the atelier.",
-        "liningConstruction": "Suggested lightweight or unlined construction for comfort. Confirm inner finishing, seam allowances and any lining needed for the chosen colourway.",
-        "fitDimensions": "Listed sizes: S,M,L,XL,XXL. Suggested straight, easy fit; confirm chest, shoulder, sleeve and kurta length measurements.",
-        "craftsmanship": "Draft finish: decorative embroidery with considered edge finishing. Confirm stitch technique, placement and thread composition with the atelier.",
-        "careInstructions": "Suggested care: specialist dry cleaning is the cautious option for silk, velvet or embellished finishes. Follow the final care label and confirm cleaning instructions for the chosen fabric.",
-        "isSuggested": true
-      },
-      "availability": "Made to Order",
-      "image": "/images/products/pexels-23696193.jpg",
-      "images": [
-        "/images/products/pexels-23696193.jpg",
-        "/images/products/pexels-31371016.jpg",
-        "/images/products/pexels-30444853.jpg",
-        "/images/products/pexels-11749556.jpg"
+        {
+          "image_path": "/images/products/us-polo-beige-shirt-5.jpg",
+          "is_primary": 0,
+          "variant_color": "Beige",
+          "view": null
+        }
       ],
-      "color_images": {
-        "Ivory": "/images/products/pexels-23696193.jpg",
-        "Maroon": "/images/products/pexels-31371016.jpg",
-        "Teal": "/images/products/pexels-11749556.jpg"
-      },
+      "color_images": {},
       "image_entries": [
         {
-          "image_path": "/images/products/pexels-23696193.jpg",
-          "is_primary": true,
-          "variant_color": "Ivory",
-          "view": "front"
-        },
-        {
-          "image_path": "/images/products/pexels-31371016.jpg",
-          "is_primary": false,
-          "variant_color": "Maroon",
-          "view": "back"
-        },
-        {
-          "image_path": "/images/products/pexels-30444853.jpg",
-          "is_primary": false,
-          "variant_color": "Teal",
-          "view": "left_shoulder"
-        },
-        {
-          "image_path": "/images/products/pexels-11749556.jpg",
-          "is_primary": false,
-          "variant_color": "Teal",
-          "view": "right_shoulder"
-        }
-      ]
-    },
-    {
-      "id": 26,
-      "category_id": 6,
-      "category": "Designer Jackets",
-      "category_name": "Designer Jackets",
-      "category_slug": "jackets",
-      "name": "Emerald Velvet Nehru Jacket",
-      "description": "Rich velvet and gold piping define this mandarin-collar Nehru jacket. Layer it over occasionwear for a distinctive, heritage-inspired finish.",
-      "price": 6999,
-      "fabric": "Velvet",
-      "sizes": "S,M,L,XL,XXL",
-      "colors": "Emerald,Black,Burgundy",
-      "specifications": {
-        "materialDetails": "Recorded base material: Velvet. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "Emerald": "Emerald shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Black": "Black shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Burgundy": "Burgundy shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
-        },
-        "buttonsHardware": "Suggested antique-metal, tonal or fabric-covered buttons to suit the garment and selected colourway. Confirm button material, count and finish with the atelier.",
-        "necklineClosure": "Suggested stand collar with a front button closure, in keeping with the Nehru or bandhgala style. Confirm collar height and fastening.",
-        "liningConstruction": "Suggested tailored lining for structure and comfort. Confirm lining coverage, lining fibre, seam finishing and internal construction with the atelier.",
-        "fitDimensions": "Listed sizes: S,M,L,XL,XXL. Suggested made-to-measure fit; confirm chest, shoulder, sleeve, waist and garment length during fitting.",
-        "craftsmanship": "Draft finish: clean seam finishing, balanced pressing and details matched to the selected colourway. Confirm final construction with the atelier.",
-        "careInstructions": "Suggested care: specialist dry cleaning is the cautious option for silk, velvet or embellished finishes. Follow the final care label and confirm cleaning instructions for the chosen fabric.",
-        "isSuggested": true
-      },
-      "availability": "In Stock",
-      "image": "/images/products/pexels-13178647.jpg",
-      "images": [
-        "/images/products/pexels-13178647.jpg",
-        "/images/products/pexels-35313435.jpg",
-        "/images/products/pexels-29945903.jpg",
-        "/images/products/pexels-12779723.jpg"
-      ],
-      "color_images": {
-        "Emerald": "/images/products/pexels-13178647.jpg",
-        "Black": "/images/products/pexels-35313435.jpg",
-        "Burgundy": "/images/products/pexels-12779723.jpg"
-      },
-      "image_entries": [
-        {
-          "image_path": "/images/products/pexels-13178647.jpg",
-          "is_primary": true,
-          "variant_color": "Emerald",
-          "view": "front"
-        },
-        {
-          "image_path": "/images/products/pexels-35313435.jpg",
-          "is_primary": false,
-          "variant_color": "Black",
-          "view": "back"
-        },
-        {
-          "image_path": "/images/products/pexels-29945903.jpg",
-          "is_primary": false,
-          "variant_color": "Burgundy",
-          "view": "left_shoulder"
-        },
-        {
-          "image_path": "/images/products/pexels-12779723.jpg",
-          "is_primary": false,
-          "variant_color": "Burgundy",
-          "view": "right_shoulder"
-        }
-      ]
-    },
-    {
-      "id": 27,
-      "category_id": 6,
-      "category": "Designer Jackets",
-      "category_name": "Designer Jackets",
-      "category_slug": "jackets",
-      "name": "Linen Blazer",
-      "description": "An unstructured linen blazer with a soft shoulder offers a lighter, more relaxed take on tailoring. Made for smart-casual and warm-weather dressing.",
-      "price": 12500,
-      "fabric": "Linen",
-      "sizes": "S,M,L,XL,XXL",
-      "colors": "Beige,Navy,Charcoal",
-      "specifications": {
-        "materialDetails": "Recorded base material: Linen. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "Beige": "Beige shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Navy": "Navy shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Charcoal": "Charcoal shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
-        },
-        "buttonsHardware": "Suggested antique-metal, tonal or fabric-covered buttons to suit the garment and selected colourway. Confirm button material, count and finish with the atelier.",
-        "necklineClosure": "Suggested notched lapel with a front closure appropriate to the jacket. Confirm lapel shape and button stance with the atelier.",
-        "liningConstruction": "Suggested breathable partial or unlined construction for warm-weather wear. Confirm lining coverage, lining fibre and seam finishing.",
-        "fitDimensions": "Listed sizes: S,M,L,XL,XXL. Suggested made-to-measure fit; confirm chest, shoulder, sleeve, waist and garment length during fitting.",
-        "craftsmanship": "Draft finish: clean seam finishing, balanced pressing and details matched to the selected colourway. Confirm final construction with the atelier.",
-        "careInstructions": "Suggested care: follow the final garment care label. Confirm washing, pressing and storage instructions for the chosen fabric and finish.",
-        "isSuggested": true
-      },
-      "availability": "In Stock",
-      "image": "/images/products/pexels-32798907.jpg",
-      "images": [
-        "/images/products/pexels-32798907.jpg",
-        "/images/products/pexels-30324798.jpg",
-        "/images/products/pexels-8276231.jpg",
-        "/images/products/pexels-6687174.jpg"
-      ],
-      "color_images": {
-        "Beige": "/images/products/pexels-32798907.jpg",
-        "Navy": "/images/products/pexels-30324798.jpg",
-        "Charcoal": "/images/products/pexels-6687174.jpg"
-      },
-      "image_entries": [
-        {
-          "image_path": "/images/products/pexels-32798907.jpg",
-          "is_primary": true,
+          "image_path": "/images/products/us-polo-beige-shirt-1.jpg",
+          "is_primary": 1,
           "variant_color": "Beige",
           "view": "front"
         },
         {
-          "image_path": "/images/products/pexels-30324798.jpg",
-          "is_primary": false,
-          "variant_color": "Navy",
+          "image_path": "/images/products/us-polo-beige-shirt-2.jpg",
+          "is_primary": 0,
+          "variant_color": "Beige",
           "view": "back"
         },
         {
-          "image_path": "/images/products/pexels-8276231.jpg",
-          "is_primary": false,
-          "variant_color": "Charcoal",
+          "image_path": "/images/products/us-polo-beige-shirt-3.jpg",
+          "is_primary": 0,
+          "variant_color": "Beige",
           "view": "left_shoulder"
         },
         {
-          "image_path": "/images/products/pexels-6687174.jpg",
-          "is_primary": false,
-          "variant_color": "Charcoal",
-          "view": "right_shoulder"
-        }
-      ]
-    },
-    {
-      "id": 28,
-      "category_id": 6,
-      "category": "Designer Jackets",
-      "category_name": "Designer Jackets",
-      "category_slug": "jackets",
-      "name": "Velvet Bandhgala Jacket",
-      "description": "Velvet gives this bandhgala jacket a rich texture and an elegant evening presence. Made to order for celebrations and special occasions.",
-      "price": 9500,
-      "fabric": "Velvet",
-      "sizes": "S,M,L,XL,XXL",
-      "colors": "Maroon,Black,Ivory",
-      "specifications": {
-        "materialDetails": "Recorded base material: Velvet. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "Maroon": "Maroon shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Black": "Black shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Ivory": "Ivory shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
-        },
-        "buttonsHardware": "Suggested antique-metal, tonal or fabric-covered buttons to suit the garment and selected colourway. Confirm button material, count and finish with the atelier.",
-        "necklineClosure": "Suggested stand collar with a front button closure, in keeping with the Nehru or bandhgala style. Confirm collar height and fastening.",
-        "liningConstruction": "Suggested tailored lining for structure and comfort. Confirm lining coverage, lining fibre, seam finishing and internal construction with the atelier.",
-        "fitDimensions": "Listed sizes: S,M,L,XL,XXL. Suggested made-to-measure fit; confirm chest, shoulder, sleeve, waist and garment length during fitting.",
-        "craftsmanship": "Draft finish: clean seam finishing, balanced pressing and details matched to the selected colourway. Confirm final construction with the atelier.",
-        "careInstructions": "Suggested care: specialist dry cleaning is the cautious option for silk, velvet or embellished finishes. Follow the final care label and confirm cleaning instructions for the chosen fabric.",
-        "isSuggested": true
-      },
-      "availability": "Made to Order",
-      "image": "/images/products/pexels-6468518.jpg",
-      "images": [
-        "/images/products/pexels-6468518.jpg",
-        "/images/products/pexels-1474581.jpg",
-        "/images/products/pexels-33049966.jpg",
-        "/images/products/pexels-35043826.jpg"
-      ],
-      "color_images": {
-        "Maroon": "/images/products/pexels-6468518.jpg",
-        "Black": "/images/products/pexels-1474581.jpg",
-        "Ivory": "/images/products/pexels-35043826.jpg"
-      },
-      "image_entries": [
-        {
-          "image_path": "/images/products/pexels-6468518.jpg",
-          "is_primary": true,
-          "variant_color": "Maroon",
-          "view": "front"
+          "image_path": "/images/products/us-polo-beige-shirt-4.jpg",
+          "is_primary": 0,
+          "variant_color": "Beige",
+          "view": null
         },
         {
-          "image_path": "/images/products/pexels-1474581.jpg",
-          "is_primary": false,
-          "variant_color": "Black",
-          "view": "back"
-        },
-        {
-          "image_path": "/images/products/pexels-33049966.jpg",
-          "is_primary": false,
-          "variant_color": "Ivory",
-          "view": "left_shoulder"
-        },
-        {
-          "image_path": "/images/products/pexels-35043826.jpg",
-          "is_primary": false,
-          "variant_color": "Ivory",
-          "view": "right_shoulder"
-        }
-      ]
-    },
-    {
-      "id": 29,
-      "category_id": 6,
-      "category": "Designer Jackets",
-      "category_name": "Designer Jackets",
-      "category_slug": "jackets",
-      "name": "Tweed Jacket",
-      "description": "Classic tweed brings tactile character to this heritage-inspired jacket. Its versatile profile layers easily for cooler days and smart-casual occasions.",
-      "price": 11000,
-      "fabric": "Tweed",
-      "sizes": "S,M,L,XL,XXL",
-      "colors": "Grey,Brown,Ochre Check",
-      "specifications": {
-        "materialDetails": "Recorded base material: Tweed. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "Grey": "Grey shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Brown": "Brown shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Ochre Check": "Pattern option Ochre Check; confirm pattern scale and exact colour balance against a physical swatch."
-        },
-        "buttonsHardware": "Suggested antique-metal, tonal or fabric-covered buttons to suit the garment and selected colourway. Confirm button material, count and finish with the atelier.",
-        "necklineClosure": "Suggested notched lapel with a front closure appropriate to the jacket. Confirm lapel shape and button stance with the atelier.",
-        "liningConstruction": "Suggested tailored lining for structure and comfort. Confirm lining coverage, lining fibre, seam finishing and internal construction with the atelier.",
-        "fitDimensions": "Listed sizes: S,M,L,XL,XXL. Suggested made-to-measure fit; confirm chest, shoulder, sleeve, waist and garment length during fitting.",
-        "craftsmanship": "Draft finish: pattern alignment at seams and a clean, pressed finish. Confirm pattern matching and fabric details with the atelier.",
-        "careInstructions": "Suggested care: follow the final garment care label. Confirm washing, pressing and storage instructions for the chosen fabric and finish.",
-        "isSuggested": true
-      },
-      "availability": "In Stock",
-      "image": "/images/products/pexels-4651548.jpg",
-      "images": [
-        "/images/products/pexels-4651548.jpg",
-        "/images/products/pexels-12937967.jpg",
-        "/images/products/pexels-4082653.jpg",
-        "/images/products/pexels-33923903.jpg"
-      ],
-      "color_images": {
-        "Grey": "/images/products/pexels-4651548.jpg",
-        "Brown": "/images/products/pexels-12937967.jpg",
-        "Ochre Check": "/images/products/pexels-33923903.jpg"
-      },
-      "image_entries": [
-        {
-          "image_path": "/images/products/pexels-4651548.jpg",
-          "is_primary": true,
-          "variant_color": "Grey",
-          "view": "front"
-        },
-        {
-          "image_path": "/images/products/pexels-12937967.jpg",
-          "is_primary": false,
-          "variant_color": "Brown",
-          "view": "back"
-        },
-        {
-          "image_path": "/images/products/pexels-4082653.jpg",
-          "is_primary": false,
-          "variant_color": "Ochre Check",
-          "view": "left_shoulder"
-        },
-        {
-          "image_path": "/images/products/pexels-33923903.jpg",
-          "is_primary": false,
-          "variant_color": "Ochre Check",
-          "view": "right_shoulder"
-        }
-      ]
-    },
-    {
-      "id": 30,
-      "category_id": 6,
-      "category": "Designer Jackets",
-      "category_name": "Designer Jackets",
-      "category_slug": "jackets",
-      "name": "Silk Nehru Jacket",
-      "description": "Silk and fine embroidery give this Nehru jacket a polished traditional finish. Made to order as a refined layer for festive and formal looks.",
-      "price": 8200,
-      "fabric": "Silk",
-      "sizes": "S,M,L,XL,XXL",
-      "colors": "Ivory,Gold,Black",
-      "specifications": {
-        "materialDetails": "Recorded base material: Silk. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "Ivory": "Ivory shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Gold": "Gold shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Black": "Black shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
-        },
-        "buttonsHardware": "Suggested antique-metal, tonal or fabric-covered buttons to suit the garment and selected colourway. Confirm button material, count and finish with the atelier.",
-        "necklineClosure": "Suggested stand collar with a front button closure, in keeping with the Nehru or bandhgala style. Confirm collar height and fastening.",
-        "liningConstruction": "Suggested tailored lining for structure and comfort. Confirm lining coverage, lining fibre, seam finishing and internal construction with the atelier.",
-        "fitDimensions": "Listed sizes: S,M,L,XL,XXL. Suggested made-to-measure fit; confirm chest, shoulder, sleeve, waist and garment length during fitting.",
-        "craftsmanship": "Draft finish: decorative embroidery with considered edge finishing. Confirm stitch technique, placement and thread composition with the atelier.",
-        "careInstructions": "Suggested care: specialist dry cleaning is the cautious option for silk, velvet or embellished finishes. Follow the final care label and confirm cleaning instructions for the chosen fabric.",
-        "isSuggested": true
-      },
-      "availability": "Made to Order",
-      "image": "/images/products/pexels-22064766.jpg",
-      "images": [
-        "/images/products/pexels-22064766.jpg",
-        "/images/products/pexels-27798776.jpg",
-        "/images/products/pexels-9474563.jpg",
-        "/images/products/pexels-35043829.jpg"
-      ],
-      "color_images": {
-        "Ivory": "/images/products/pexels-22064766.jpg",
-        "Gold": "/images/products/pexels-27798776.jpg",
-        "Black": "/images/products/pexels-35043829.jpg"
-      },
-      "image_entries": [
-        {
-          "image_path": "/images/products/pexels-22064766.jpg",
-          "is_primary": true,
-          "variant_color": "Ivory",
-          "view": "front"
-        },
-        {
-          "image_path": "/images/products/pexels-27798776.jpg",
-          "is_primary": false,
-          "variant_color": "Gold",
-          "view": "back"
-        },
-        {
-          "image_path": "/images/products/pexels-9474563.jpg",
-          "is_primary": false,
-          "variant_color": "Black",
-          "view": "left_shoulder"
-        },
-        {
-          "image_path": "/images/products/pexels-35043829.jpg",
-          "is_primary": false,
-          "variant_color": "Black",
-          "view": "right_shoulder"
-        }
-      ]
-    },
-    {
-      "id": 31,
-      "category_id": 7,
-      "category": "Fashion Accessories",
-      "category_name": "Fashion Accessories",
-      "category_slug": "accessories",
-      "name": "Heritage Silk Pocket Square",
-      "description": "A hand-rolled mulberry-silk pocket square, finished with careful detailing for a refined finishing touch. Designed to complement formal and celebratory looks.",
-      "price": 1200,
-      "fabric": "Silk",
-      "sizes": "Free Size",
-      "colors": "Champagne,Heritage Green,Burgundy",
-      "specifications": {
-        "materialDetails": "Recorded base material: Silk. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "Champagne": "Champagne shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Heritage Green": "Heritage Green shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Burgundy": "Burgundy shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
-        },
-        "buttonsHardware": "No garment buttons. Confirm accessory construction and any hardware or fastening details with the atelier.",
-        "necklineClosure": "No closure. Fold and place in a jacket pocket; confirm finished dimensions with the atelier.",
-        "liningConstruction": "Garment lining is not applicable. Confirm edge finishing, backing and accessory construction with the atelier.",
-        "fitDimensions": "Listed size: Free Size. Finished dimensions and weight are not in the catalogue; request measurements before purchase.",
-        "craftsmanship": "Draft finish: refined edge or hardware finishing suited to the accessory. Confirm dimensions and workmanship details with the atelier.",
-        "careInstructions": "Suggested care: follow the final material care label. Store dry and separately; avoid abrasive cleaners on silk, enamel or plated surfaces. Confirm care for the exact accessory materials.",
-        "isSuggested": true
-      },
-      "availability": "In Stock",
-      "image": "/images/products/pexels-29998298.jpg",
-      "images": [
-        "/images/products/pexels-29998298.jpg",
-        "/images/products/pexels-5778402.jpg",
-        "/images/products/pexels-27060266.jpg",
-        "/images/products/pexels-34793739.jpg"
-      ],
-      "color_images": {
-        "Champagne": "/images/products/pexels-29998298.jpg",
-        "Heritage Green": "/images/products/pexels-5778402.jpg",
-        "Burgundy": "/images/products/pexels-34793739.jpg"
-      },
-      "image_entries": [
-        {
-          "image_path": "/images/products/pexels-29998298.jpg",
-          "is_primary": true,
-          "variant_color": "Champagne",
-          "view": "front"
-        },
-        {
-          "image_path": "/images/products/pexels-5778402.jpg",
-          "is_primary": false,
-          "variant_color": "Heritage Green",
-          "view": "back"
-        },
-        {
-          "image_path": "/images/products/pexels-27060266.jpg",
-          "is_primary": false,
-          "variant_color": "Burgundy",
-          "view": "left_shoulder"
-        },
-        {
-          "image_path": "/images/products/pexels-34793739.jpg",
-          "is_primary": false,
-          "variant_color": "Burgundy",
-          "view": "right_shoulder"
-        }
-      ]
-    },
-    {
-      "id": 32,
-      "category_id": 7,
-      "category": "Fashion Accessories",
-      "category_name": "Fashion Accessories",
-      "category_slug": "accessories",
-      "name": "Hand-rolled Silk Necktie",
-      "description": "A grenadine-silk necktie with a textured gold weave adds depth and quiet character to a tailored look. A polished finishing detail for business and occasionwear.",
-      "price": 1800,
-      "fabric": "Silk",
-      "sizes": "Free Size",
-      "colors": "Heritage Green,Charcoal,Purple",
-      "specifications": {
-        "materialDetails": "Recorded base material: Silk. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "Heritage Green": "Heritage Green shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Charcoal": "Charcoal shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Purple": "Purple shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
-        },
-        "buttonsHardware": "No garment buttons. Confirm accessory construction and any hardware or fastening details with the atelier.",
-        "necklineClosure": "No closure; designed to be tied. Confirm finished length and blade width with the atelier.",
-        "liningConstruction": "Garment lining is not applicable. Confirm edge finishing, backing and accessory construction with the atelier.",
-        "fitDimensions": "Listed size: Free Size. Finished dimensions and weight are not in the catalogue; request measurements before purchase.",
-        "craftsmanship": "Catalogue style highlights handloom or hand-rolled finishing. Confirm the specific process, artisan details and dimensions with the atelier.",
-        "careInstructions": "Suggested care: follow the final material care label. Store dry and separately; avoid abrasive cleaners on silk, enamel or plated surfaces. Confirm care for the exact accessory materials.",
-        "isSuggested": true
-      },
-      "availability": "In Stock",
-      "image": "/images/products/pexels-19198157.jpg",
-      "images": [
-        "/images/products/pexels-19198157.jpg",
-        "/images/products/pexels-32392072.jpg",
-        "/images/products/pexels-32862212.jpg",
-        "/images/products/pexels-28557819.jpg"
-      ],
-      "color_images": {
-        "Heritage Green": "/images/products/pexels-19198157.jpg",
-        "Charcoal": "/images/products/pexels-32392072.jpg",
-        "Purple": "/images/products/pexels-28557819.jpg"
-      },
-      "image_entries": [
-        {
-          "image_path": "/images/products/pexels-19198157.jpg",
-          "is_primary": true,
-          "variant_color": "Heritage Green",
-          "view": "front"
-        },
-        {
-          "image_path": "/images/products/pexels-32392072.jpg",
-          "is_primary": false,
-          "variant_color": "Charcoal",
-          "view": "back"
-        },
-        {
-          "image_path": "/images/products/pexels-32862212.jpg",
-          "is_primary": false,
-          "variant_color": "Purple",
-          "view": "left_shoulder"
-        },
-        {
-          "image_path": "/images/products/pexels-28557819.jpg",
-          "is_primary": false,
-          "variant_color": "Purple",
-          "view": "right_shoulder"
-        }
-      ]
-    },
-    {
-      "id": 33,
-      "category_id": 7,
-      "category": "Fashion Accessories",
-      "category_name": "Fashion Accessories",
-      "category_slug": "accessories",
-      "name": "Sterling Silver Cufflinks",
-      "description": "Polished sterling-silver cufflinks are accented with enamel and gold rims for a crisp, heritage-inspired finish. A thoughtful detail for formal dressing.",
-      "price": 2500,
-      "fabric": "Sterling silver",
-      "sizes": "Free Size",
-      "colors": "Heritage Green,Gold,Silver",
-      "specifications": {
-        "materialDetails": "Recorded base material: Sterling silver. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "Heritage Green": "Heritage Green shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Gold": "Gold shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Silver": "Silver shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
-        },
-        "buttonsHardware": "Catalogue description: sterling-silver cufflinks with enamel and gold rims. Confirm hallmark, alloy, dimensions and fastening mechanism with the atelier.",
-        "necklineClosure": "Accessory fastening: cufflink closure; confirm the exact mechanism and dimensions with the atelier.",
-        "liningConstruction": "Garment lining is not applicable. Confirm edge finishing, backing and accessory construction with the atelier.",
-        "fitDimensions": "Listed size: Free Size. Finished dimensions and weight are not in the catalogue; request measurements before purchase.",
-        "craftsmanship": "Draft finish: refined edge or hardware finishing suited to the accessory. Confirm dimensions and workmanship details with the atelier.",
-        "careInstructions": "Suggested care: follow the final material care label. Store dry and separately; avoid abrasive cleaners on silk, enamel or plated surfaces. Confirm care for the exact accessory materials.",
-        "isSuggested": true
-      },
-      "availability": "In Stock",
-      "image": "/images/products/pexels-17076311.jpg",
-      "images": [
-        "/images/products/pexels-17076311.jpg",
-        "/images/products/pexels-28450645.jpg",
-        "/images/products/pexels-30027426.jpg",
-        "/images/products/pexels-30324802.jpg"
-      ],
-      "color_images": {
-        "Heritage Green": "/images/products/pexels-17076311.jpg",
-        "Gold": "/images/products/pexels-28450645.jpg",
-        "Silver": "/images/products/pexels-30324802.jpg"
-      },
-      "image_entries": [
-        {
-          "image_path": "/images/products/pexels-17076311.jpg",
-          "is_primary": true,
-          "variant_color": "Heritage Green",
-          "view": "front"
-        },
-        {
-          "image_path": "/images/products/pexels-28450645.jpg",
-          "is_primary": false,
-          "variant_color": "Gold",
-          "view": "back"
-        },
-        {
-          "image_path": "/images/products/pexels-30027426.jpg",
-          "is_primary": false,
-          "variant_color": "Silver",
-          "view": "left_shoulder"
-        },
-        {
-          "image_path": "/images/products/pexels-30324802.jpg",
-          "is_primary": false,
-          "variant_color": "Silver",
-          "view": "right_shoulder"
-        }
-      ]
-    },
-    {
-      "id": 34,
-      "category_id": 7,
-      "category": "Fashion Accessories",
-      "category_name": "Fashion Accessories",
-      "category_slug": "accessories",
-      "name": "Gold-Piped Embroidered Stole",
-      "description": "A lightweight silk stole finished with gold piping and embroidery, designed to complement festive and wedding ensembles. Its elegant drape completes traditional occasionwear.",
-      "price": 2200,
-      "fabric": "Silk",
-      "sizes": "Free Size",
-      "colors": "Heritage Green,Ivory,Multicolor",
-      "specifications": {
-        "materialDetails": "Recorded base material: Silk. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "Heritage Green": "Heritage Green shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Ivory": "Ivory shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Multicolor": "Multicolor shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
-        },
-        "buttonsHardware": "No garment buttons. Confirm accessory construction and any hardware or fastening details with the atelier.",
-        "necklineClosure": "No closure; designed to drape over the shoulder. Confirm finished length and width with the atelier.",
-        "liningConstruction": "Garment lining is not applicable. Confirm edge finishing, backing and accessory construction with the atelier.",
-        "fitDimensions": "Listed size: Free Size. Finished dimensions and weight are not in the catalogue; request measurements before purchase.",
-        "craftsmanship": "Draft finish: decorative embroidery with considered edge finishing. Confirm stitch technique, placement and thread composition with the atelier.",
-        "careInstructions": "Suggested care: follow the final material care label. Store dry and separately; avoid abrasive cleaners on silk, enamel or plated surfaces. Confirm care for the exact accessory materials.",
-        "isSuggested": true
-      },
-      "availability": "In Stock",
-      "image": "/images/products/pexels-10597443.jpg",
-      "images": [
-        "/images/products/pexels-10597443.jpg",
-        "/images/products/pexels-14564831.jpg",
-        "/images/products/pexels-11346902.jpg",
-        "/images/products/pexels-31739115.jpg"
-      ],
-      "color_images": {
-        "Heritage Green": "/images/products/pexels-10597443.jpg",
-        "Ivory": "/images/products/pexels-14564831.jpg",
-        "Multicolor": "/images/products/pexels-31739115.jpg"
-      },
-      "image_entries": [
-        {
-          "image_path": "/images/products/pexels-10597443.jpg",
-          "is_primary": true,
-          "variant_color": "Heritage Green",
-          "view": "front"
-        },
-        {
-          "image_path": "/images/products/pexels-14564831.jpg",
-          "is_primary": false,
-          "variant_color": "Ivory",
-          "view": "back"
-        },
-        {
-          "image_path": "/images/products/pexels-11346902.jpg",
-          "is_primary": false,
-          "variant_color": "Multicolor",
-          "view": "left_shoulder"
-        },
-        {
-          "image_path": "/images/products/pexels-31739115.jpg",
-          "is_primary": false,
-          "variant_color": "Multicolor",
-          "view": "right_shoulder"
-        }
-      ]
-    },
-    {
-      "id": 35,
-      "category_id": 7,
-      "category": "Fashion Accessories",
-      "category_name": "Fashion Accessories",
-      "category_slug": "accessories",
-      "name": "Gold Brooch",
-      "description": "A heritage-inspired gold-plated brooch with enamel detailing, designed to bring a polished accent to a bandhgala, sherwani or formal jacket. A distinctive finishing touch for occasionwear.",
-      "price": 3200,
-      "fabric": "Gold plated",
-      "sizes": "Free Size",
-      "colors": "Gold,Maroon,Silver",
-      "specifications": {
-        "materialDetails": "Recorded base material: Gold plated. Fibre percentages, fabric weight, weave and finish are not in the catalogue; confirm these with the atelier.",
-        "colourwayDetails": {
-          "Gold": "Gold shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Maroon": "Maroon shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch.",
-          "Silver": "Silver shade option; confirm dye tone, fabric texture and trim contrast against a physical swatch."
-        },
-        "buttonsHardware": "Catalogue description: gold-plated brooch with enamel detailing. Confirm base metal, pin clasp and plating details with the atelier.",
-        "necklineClosure": "Accessory fastening: pin-back brooch; confirm clasp construction and dimensions with the atelier.",
-        "liningConstruction": "Garment lining is not applicable. Confirm edge finishing, backing and accessory construction with the atelier.",
-        "fitDimensions": "Listed size: Free Size. Finished dimensions and weight are not in the catalogue; request measurements before purchase.",
-        "craftsmanship": "Draft finish: refined edge or hardware finishing suited to the accessory. Confirm dimensions and workmanship details with the atelier.",
-        "careInstructions": "Suggested care: follow the final material care label. Store dry and separately; avoid abrasive cleaners on silk, enamel or plated surfaces. Confirm care for the exact accessory materials.",
-        "isSuggested": true
-      },
-      "availability": "In Stock",
-      "image": "/images/products/pexels-16262628.jpg",
-      "images": [
-        "/images/products/pexels-16262628.jpg",
-        "/images/products/pexels-6259951.jpg",
-        "/images/products/pexels-6701789.jpg",
-        "/images/products/pexels-5439175.jpg"
-      ],
-      "color_images": {
-        "Gold": "/images/products/pexels-16262628.jpg",
-        "Maroon": "/images/products/pexels-6259951.jpg",
-        "Silver": "/images/products/pexels-5439175.jpg"
-      },
-      "image_entries": [
-        {
-          "image_path": "/images/products/pexels-16262628.jpg",
-          "is_primary": true,
-          "variant_color": "Gold",
-          "view": "front"
-        },
-        {
-          "image_path": "/images/products/pexels-6259951.jpg",
-          "is_primary": false,
-          "variant_color": "Maroon",
-          "view": "back"
-        },
-        {
-          "image_path": "/images/products/pexels-6701789.jpg",
-          "is_primary": false,
-          "variant_color": "Silver",
-          "view": "left_shoulder"
-        },
-        {
-          "image_path": "/images/products/pexels-5439175.jpg",
-          "is_primary": false,
-          "variant_color": "Silver",
-          "view": "right_shoulder"
+          "image_path": "/images/products/us-polo-beige-shirt-5.jpg",
+          "is_primary": 0,
+          "variant_color": "Beige",
+          "view": null
         }
       ]
     }

@@ -1,0 +1,76 @@
+.gallery-section {
+  background: #faf8f4;
+}
+
+.gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.gallery-filter-btn {
+  border: 1px solid #c9a45c;
+  background: #fff;
+  color: #3a2c14;
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.gallery-filter-btn.active {
+  background: #3a2c14;
+  color: #fff;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.gallery-card {
+  display: block;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  text-decoration: none;
+  box-shadow: 0 2px 10px rgba(58, 44, 20, 0.08);
+}
+
+.gallery-card img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-card-body {
+  display: block;
+  padding: 12px 14px 14px;
+}
+
+.gallery-card-cat {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #c9a45c;
+  margin-bottom: 4px;
+}
+
+.gallery-card-name {
+  display: block;
+  font-weight: 600;
+  color: #3a2c14;
+  line-height: 1.35;
+  margin-bottom: 4px;
+}
+
+.gallery-card-meta {
+  display: block;
+  font-size: 0.82rem;
+  color: #7a6a4d;
+}

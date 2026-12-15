@@ -99,12 +99,6 @@ const COLLECTION = [
     link: "/products?category=Ethnic%20Wear",
   },
   {
-    title: "Formal Suit",
-    image: "/images/products/pexels-17542178.jpg",
-    alt: "Men's formal tailored suit",
-    link: "/products?category=Bespoke%20Suits",
-  },
-  {
     title: "Blazer",
     image: "/images/products/pexels-13178647.jpg",
     alt: "Men's premium blazer and jacket styling",

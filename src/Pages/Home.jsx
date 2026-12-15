@@ -7,9 +7,7 @@ import CTA from "./CTA";
 import "./Home.css";
 
 const CATEGORY_TAGLINES = {
-  "Ethnic Suits": "Jodhpuri Bandhgalas & Heritage Tailoring",
   "Wedding Wear": "Bespoke Sherwanis & Groom Couture",
-  "Bespoke Suits": "Italian Wool Two-Piece & Tuxedos",
   "Designer Jackets": "Velvet Nehru Jackets & Linen Blazers",
   "Ethnic Wear": "Handloom Cotton-Silk Kurtas",
   "Premium Shirts": "Egyptian Cotton & Oxford Weaves",
@@ -205,14 +203,14 @@ function Home() {
               {
                 title: "Boardroom to Dinner",
                 image: "/images/products/pexels-34793739.jpg",
-                to: "/products?category=Bespoke%20Suits",
-                note: "Two-piece suit · Shirt · Tie",
+                to: "/products?category=Designer%20Jackets",
+                note: "Blazer · Shirt · Tie",
               },
               {
                 title: "Festive Evening",
                 image: "/images/products/pexels-11772527.jpg",
-                to: "/products?category=Ethnic%20Suits",
-                note: "Bandhgala · Kurta · Pocket square",
+                to: "/products?category=Ethnic%20Wear",
+                note: "Kurta · Nehru jacket · Pocket square",
               },
             ].map((look) => (
               <div key={look.title} className="col-md-4">

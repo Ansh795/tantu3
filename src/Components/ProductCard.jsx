@@ -1,5 +1,5 @@
 ﻿import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { productImageUrl } from "../services/api";
 import { uniqueCommaSeparatedValues } from "../utils/productOptions";
 import { swatchStyle } from "../utils/catalog";
@@ -15,6 +15,7 @@ function Badge({ product }) {
 }
 
 function ProductCard({ product, onQuickView, compact = false }) {
+  const navigate = useNavigate();
   const { isWishlisted, toggleItem } = useWishlist();
   const { addItem } = useCart();
   const [adding, setAdding] = useState(false);
@@ -23,7 +24,11 @@ function ProductCard({ product, onQuickView, compact = false }) {
   const colours = uniqueCommaSeparatedValues(product.colors || product.available_colors);
   const sizes = uniqueCommaSeparatedValues(product.sizes || product.available_sizes);
   const saved = isWishlisted(pid);
-  const photo = product.image || product.front_image || "";
+  const photo =
+    product.image ||
+    product.front_image ||
+    (Array.isArray(product.images) ? product.images[0] : "") ||
+    "";
 
   // One size and one colour means there is nothing to choose, so the card can
   // add the garment directly. Otherwise Quick View asks for the options first.
@@ -43,10 +48,12 @@ function ProductCard({ product, onQuickView, compact = false }) {
     }
   };
 
+  const openDetails = () => navigate(`/product/${pid}`);
+
   return (
     <article className={"product-card ecom-card" + (compact ? " compact" : "")}>
       <div className="pc-media">
-        <Link to={`/product/${pid}`} aria-label={`View ${product.name}`}>
+        <Link to={`/product/${pid}`} aria-label={`View ${product.name}`} onClick={openDetails}>
           {photo ? (
             <img
               src={productImageUrl(photo)}
@@ -78,7 +85,7 @@ function ProductCard({ product, onQuickView, compact = false }) {
           >
             Quick View
           </button>
-          <Link to={`/product/${pid}`} className="pc-hover-btn">
+          <Link to={`/product/${pid}`} className="pc-hover-btn" onClick={openDetails}>
             View Details
           </Link>
         </div>
@@ -86,7 +93,7 @@ function ProductCard({ product, onQuickView, compact = false }) {
 
       <div className="pc-body">
         <span className="pc-category">{product.category || product.collection}</span>
-        <Link to={`/product/${pid}`} className="pc-title-link">
+        <Link to={`/product/${pid}`} className="pc-title-link" onClick={openDetails}>
           <h3 className="pc-title">{product.name}</h3>
         </Link>
         <span className="pc-sku">SKU: {product.sku || `TNT-${pid}`}</span>
